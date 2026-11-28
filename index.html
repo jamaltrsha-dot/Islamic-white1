@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<script>
+/* IslamWhite remote update bootstrap */
+(function(){try{var raw=localStorage.getItem('islamwhite_remote_code_v1');if(!raw)return;var pack=JSON.parse(raw);if(!pack||!pack.html||!pack.version)return;var key='islamwhite_remote_loaded_v1';if(sessionStorage.getItem(key)===String(pack.version)){sessionStorage.removeItem(key);return;}sessionStorage.setItem(key,String(pack.version));document.open();document.write(pack.html);document.close();}catch(e){console.warn('Remote update cache unavailable',e)}})();
+</script>
+<meta name="theme-color" content="#0c100e">
+<title>إسلام وايت | IslamWhite</title>
+<meta name="description" content="إسلام وايت - منصة لمشاركة المحتوى النافع">
+<meta name="theme-color" content="#0c100e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%AA%3C/text%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="document.write('<scr'+'ipt src=&quot;https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js&quot;></scr'+'ipt>')"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c100e;--panel:#151c18;--panel2:#1b241f;--line:#29352e;--green:#20b879;--gold:#d8b76a;--text:#f3f6f3;--muted:#9ba99f;--danger:#ef6868;--nav:#111814f5}
+:root.light{--bg:#f3f6f3;--panel:#fff;--panel2:#e9efeb;--line:#d6e0d9;--green:#138b5b;--gold:#a57b22;--text:#17221b;--muted:#617067;--nav:#ffffffed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,Arial,sans-serif;padding-bottom:82px;transition:.2s}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.top{height:62px;position:sticky;top:0;z-index:20;background:var(--nav);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.brand{font-size:22px;font-weight:800;color:var(--gold)}.brand span{color:var(--green)}
+.iconbtn{background:var(--panel2);color:var(--text);border:1px solid var(--line);width:40px;height:40px;border-radius:13px;font-size:18px}
+main{max-width:680px;margin:auto;padding:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:13px}
+.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}
+.btn{background:var(--green);color:#07130d;border-radius:12px;padding:10px 14px;font-weight:800}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.gold{background:var(--gold);color:#1b1608}.btn.danger{background:#512323;color:#fff}.btn:disabled{opacity:.5}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;outline:none;margin:6px 0 12px}textarea{min-height:82px;resize:vertical}label{font-size:13px;color:var(--muted)}
+.auth{max-width:430px;margin:8vh auto;padding:20px}.auth h1{margin:0 0 6px}.auth .logo{font-size:42px;text-align:center;color:var(--gold)}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:25;background:var(--nav);border-top:1px solid var(--line);display:flex;justify-content:center;padding:7px max(6px,calc((100vw - 680px)/2));backdrop-filter:blur(12px)}
+.nav button{flex:1;background:transparent;color:var(--muted);padding:5px 1px;font-size:10px}.nav button b{display:block;font-size:22px;font-weight:500}.nav button.active{color:var(--green)}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--green),#345d46);display:grid;place-items:center;color:#07130d;font-weight:800;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}.postmedia{display:block;width:min(100%,500px);aspect-ratio:1/1;max-height:80vh;height:auto;object-fit:contain;background:#080b09;border-radius:12px;margin:10px auto 0}
+.actions{display:flex;gap:18px;margin-top:10px;flex-wrap:wrap}.actions button{background:none;color:var(--text);font-size:14px;padding:5px 0}.liked{color:#ff6e83!important}
+.storyrow{display:flex;gap:12px;overflow:auto;padding:5px 0 14px}.story{min-width:68px;text-align:center;font-size:11px;color:var(--muted);cursor:pointer}.story .avatar{margin:auto;border:2px solid var(--gold);width:58px;height:58px}
+.section-title{font-size:18px;font-weight:800;margin:4px 0 12px}.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+.profile-head{display:flex;align-items:center;gap:15px}.profile-head .avatar{width:76px;height:76px;font-size:24px}.stats{display:flex;justify-content:space-around;text-align:center;margin:18px 0}.stats strong{display:block;font-size:18px}
+.postgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.postgrid img,.postgrid video{width:100%;aspect-ratio:1;object-fit:cover;background:#080b09}.profile-post-item{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.profile-post-media{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#080b09}.profile-post-text{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;overflow:hidden;overflow-wrap:anywhere;background:var(--panel2);font-size:12px}.profile-post-actions{display:flex;gap:4px;padding:5px}.profile-post-actions button{flex:1;min-width:0;padding:7px 3px;border-radius:8px;font-size:11px;font-weight:700;background:var(--panel2);color:var(--text)}.profile-post-actions .profile-delete{background:#512323;color:#fff} @media(max-width:380px){.postgrid{gap:5px}.profile-post-actions button{font-size:10px}}
+.toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:130;display:none;max-width:90%;text-align:center}
+.searchline{display:flex;gap:8px}.searchline input{margin:0}.hint{font-size:12px;color:var(--muted);line-height:1.8}
+.userline{display:flex;align-items:center;gap:10px}.userline .grow{flex:1;min-width:0}
+.reels-page{width:100%;max-width:none;margin:0;padding:0}
+#reelsFeed{display:flex;flex-direction:column;gap:0;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+#reelsFeed::-webkit-scrollbar{display:none}
+.reel{height:100%;min-height:100%;max-height:none;width:100%;background:#050806;border-radius:0;position:relative;overflow:hidden;margin:0;display:flex;align-items:center;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always;isolation:isolate}
+.reel video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,100vh);width:min(100%,100dvh);height:auto;max-height:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;background:#000}
+.reel-info{position:absolute;bottom:0;right:0;left:0;background:linear-gradient(transparent,rgba(0,0,0,.18) 28%,rgba(0,0,0,.86));padding:95px 14px 18px;color:white;z-index:2;pointer-events:none}
+.reel-info>*{pointer-events:auto}.reel-info .actions{display:flex;flex-direction:column;position:absolute;right:12px;left:auto;bottom:30px;gap:16px;margin:0}.reel-info .actions button{color:white;background:#0009;border:1px solid #ffffff35;border-radius:50%;width:50px;height:50px;font-size:11px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;backdrop-filter:blur(5px)}.reel-info .actions button strong{font-size:20px}.reel-caption{max-width:76%;margin-left:65px;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
+.reel-owner-actions{display:flex;gap:8px;margin-top:10px}.reel-owner-actions button{background:#0008;color:white;border:1px solid #ffffff55;border-radius:10px;padding:7px 11px;font-size:12px}
+.reels-hint{text-align:center;padding:8px;color:var(--muted);font-size:12px}
+.comments-box{width:min(520px,100%);height:min(78vh,680px);display:flex;flex-direction:column;overflow:hidden}
+.comments-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.comments-list{flex:1;overflow:auto;padding:14px 2px;display:flex;flex-direction:column;gap:14px}
+.comment-item{display:flex;align-items:flex-start;gap:9px}.comment-body{flex:1;overflow-wrap:anywhere;line-height:1.8}.comment-compose{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:10px}.comment-compose input{flex:1;min-width:0;margin:0;border-radius:24px}.comment-compose button{width:44px;height:44px;border-radius:50%;background:var(--green);color:#07130d;font-size:20px;font-weight:bold}
+
+.story-view{position:fixed;inset:0;background:#050806f5;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.story-view img,.story-view video{max-width:100%;max-height:85vh;object-fit:contain;border-radius:12px}.story-head{position:absolute;top:20px;right:18px;left:18px;color:white;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.chat-list{display:flex;flex-direction:column;gap:8px}.chat-item{padding:12px;border-radius:14px;background:var(--panel2);display:flex;gap:10px;align-items:center;cursor:pointer}
+.chat-window{height:58vh;min-height:320px;display:flex;flex-direction:column}.chat-messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px}
+.bubble{max-width:82%;padding:9px 12px;border-radius:15px;background:var(--panel2);align-self:flex-start;overflow-wrap:anywhere}.bubble.mine{background:#176344;align-self:flex-end;color:white}
+.chat-compose{display:flex;gap:8px;align-items:center}.chat-compose input{margin:0}.chat-compose button{white-space:nowrap}
+.chat-attach{width:44px;height:44px;border-radius:12px;background:var(--panel2);color:var(--text);border:1px solid var(--line);font-size:20px;flex:none}
+.nasheed-card{display:flex;gap:12px;align-items:center}.nasheed-card audio{width:100%;margin-top:8px}.reel-sound-hint{position:absolute;top:18px;left:14px;z-index:4;background:#0009;color:#fff;border:1px solid #ffffff55;border-radius:24px;padding:8px 12px;font-size:12px}.reel video{touch-action:pan-y}.reel:after{content:"";position:absolute;inset:0;pointer-events:none;border:0}.reel-video{cursor:pointer}.reel-info{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.modal{position:fixed;inset:0;background:#000a;z-index:120;display:flex;align-items:center;justify-content:center;padding:16px}.modalbox{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.btn.active{outline:2px solid var(--gold)}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border:0}
+#page-reels{position:fixed;inset:62px 0 70px;z-index:25;background:#050806;margin:0;padding:0;display:flex;flex-direction:column}
+body.reels-mode{padding:0;overflow:hidden}
+body.reels-mode .top,body.reels-mode .nav{display:none!important}
+body.reels-mode #page-reels{inset:0;width:100%;height:100vh;height:100dvh;z-index:100}
+body.reels-mode #page-reels .reels-page{height:100%;width:100%;max-width:none}
+body.reels-mode #reelsFeed{height:100%;width:100%}
+body.reels-mode .reel{height:100vh;height:100dvh;min-height:100%;max-height:100dvh;border-radius:0}
+body.reels-mode .reel-info{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+#page-reels>.row{display:none!important}
+#page-reels .reels-page{flex:1;min-height:0}
+.post-head{display:flex;align-items:center;gap:10px;position:relative}
+.post-head-main{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.post-menu{position:relative;margin-right:auto}
+.post-menu summary{list-style:none;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--panel2);border:1px solid var(--line);font-size:23px;line-height:1}
+.post-menu summary::-webkit-details-marker{display:none}
+.post-menu[open] .post-menu-list{position:absolute;left:0;top:42px;z-index:15;min-width:135px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:0 8px 25px #0005}
+.post-menu-list button{display:block;width:100%;text-align:right;padding:9px 10px;border-radius:9px;background:transparent;color:var(--text)}
+.post-menu-list button:hover{background:var(--panel2)}
+@media(max-width:699px){#page-reels{inset:62px 0 70px}.reel{border-radius:0}}
+@media(min-width:700px){body{padding-bottom:25px}.nav{position:sticky;top:62px;bottom:auto;border:1px solid var(--line);border-radius:0 0 16px 16px;max-width:680px;margin:auto}}
+
+.reels-exit{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:30;width:42px;height:42px;border-radius:50%;background:#000a;color:#fff;border:1px solid #ffffff55;font-size:18px;backdrop-filter:blur(6px)}
+.heart-burst{position:absolute;left:50%;top:50%;font-size:120px;color:#ff6e83;pointer-events:none;z-index:5;text-shadow:0 4px 22px #000;animation:heartpop .85s ease forwards}
+@keyframes heartpop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}30%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--danger);color:#fff;border-radius:10px;font-size:10px;font-style:normal;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 5px}
+.nav button{position:relative}
+.comment-del{background:none;color:var(--danger);font-size:12px;padding:0}
+.verified{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#1fb26b;color:#fff;font-size:11px;font-weight:800;margin-inline-start:4px;vertical-align:middle;line-height:1}
+.uname{cursor:pointer}
+#publicProfileModal{align-items:stretch;justify-content:stretch;padding:0}
+#publicProfileModal .modalbox{width:100%;max-width:680px;height:100%;max-height:none;border-radius:0;margin:0 auto;overflow:auto;border:0}
+.pggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:12px}
+.pgcell{position:relative;padding:0;aspect-ratio:1;width:100%;overflow:hidden;border-radius:6px;background:var(--panel2);display:block}
+.pgcell img,.pgcell video{width:100%;height:100%;object-fit:cover;display:block;background:#080b09}
+.pgtext{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:12px;overflow:hidden;color:var(--text)}
+.pgicon{position:absolute;top:6px;left:6px;color:#fff;font-size:14px;text-shadow:0 1px 3px #000}
+#itemViewer{z-index:110;align-items:stretch;padding:0}
+#itemViewer .item-head{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;left:12px;z-index:5;display:flex;align-items:center;justify-content:space-between;color:#fff}
+#itemViewer .item-head button{background:#0009;color:#fff;border:1px solid #ffffff44;border-radius:50%;width:40px;height:40px}
+.item-body{width:100%;max-width:680px;text-align:start;overflow:auto;max-height:100%;padding:62px 12px 24px;margin:auto}
+.item-view-media{width:100%;display:flex;align-items:center;justify-content:center;background:#050806;border-radius:14px;overflow:hidden;min-height:220px}
+.item-view-media video,.item-view-media img{display:block;max-width:100%;max-height:62vh;object-fit:contain;background:#000}
+.item-view-owner{display:flex;align-items:center;gap:10px;padding:12px 2px}
+.item-view-owner .grow{flex:1;min-width:0}
+.item-view-actions{display:flex;gap:7px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.item-view-actions button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:13px}
+.item-speed{display:flex;align-items:center;gap:8px;margin:10px 0}.item-speed select{width:auto;min-width:100px;margin:0;padding:7px 10px}
+.item-caption{color:var(--text);padding:8px 2px;white-space:pre-wrap;text-align:start;overflow-wrap:anywhere}
+.item-caption{color:#fff;padding:0 12px;white-space:pre-wrap;text-align:start}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat-box{background:var(--panel2);border-radius:12px;padding:10px 4px;text-align:center}
+.stat-box strong{display:block;font-size:18px}.stat-box span{font-size:11px;color:var(--muted)}
+.shared-box{margin-top:10px}.shared-card{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--panel2)}
+#groupModal{align-items:stretch;padding:0}
+#groupModal .modalbox{width:100%;max-width:680px;height:100%;max-height:none;border-radius:0;margin:0 auto;overflow:auto;border:0}
+#statsModal .modalbox{max-height:88vh}
+.act-row{display:flex;gap:10px;align-items:center;width:100%;background:var(--panel2);border-radius:12px;padding:8px;margin-bottom:8px;text-align:start;color:var(--text)}
+.act-thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#080b09;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.act-text{font-size:11px;padding:4px;text-align:center;color:var(--text)}.act-audio{font-size:24px;color:var(--text)}
+.act-info{min-width:0;flex:1;overflow-wrap:anywhere}
+.lock-screen{position:fixed;inset:0;z-index:200;background:#050806;display:flex;align-items:center;justify-content:center;padding:16px}
+.lock-box{width:min(340px,100%);text-align:center;display:grid;gap:10px;color:#fff}
+.lock-box input{background:#111;color:#fff;text-align:center;font-size:20px}
+.clamp-btn{background:none;color:var(--green);font-size:13px;padding:0;margin-inline-start:4px;font-weight:700}
+.reel-caption .clamp-btn{color:#e7e7e7}
+.comment-img{display:block;max-width:220px;width:100%;border-radius:12px;margin-top:6px}
+.comment-attach{position:relative;font-size:20px;cursor:pointer;padding:0 6px;flex:none}
+.comment-compose{position:relative}
+.iconbtn{position:relative;transition:transform .12s,background .2s}.iconbtn:active{transform:scale(.92)}
+.iconbtn .badge{top:-5px;right:-5px;left:auto}
+:root.light body,body{transition:background .25s,color .25s}
+body{background:radial-gradient(900px 480px at 50% -180px,#18352a 0%,var(--bg) 62%) fixed}
+:root.light body{background:var(--bg)}
+.top{box-shadow:0 6px 20px #0004}
+.brand{letter-spacing:.3px}
+.card{box-shadow:0 8px 24px #0002;border-radius:20px}
+.btn{transition:transform .12s,filter .2s,opacity .2s;box-shadow:0 4px 14px #20b87930}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.97)}
+.btn.secondary{box-shadow:none}
+input,textarea,select{transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--green)!important;box-shadow:0 0 0 3px #20b87933}
+.nav{box-shadow:0 -8px 24px #0005}
+.nav button b{transition:transform .2s}
+.nav button.active b{transform:translateY(-2px) scale(1.08)}
+.postmedia{border-radius:16px}
+.avatar{box-shadow:0 0 0 2px var(--panel),0 0 0 3px #20b87955}
+.modalbox{box-shadow:0 20px 60px #000a;border-radius:22px}
+.toast{box-shadow:0 10px 30px #0008;border-color:var(--green);font-weight:700}
+.section-title{letter-spacing:.2px}
+.empty{padding:40px 14px}
+main{padding-top:16px}
+.update-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-color:var(--green);background:linear-gradient(135deg,#17392a,var(--panel))}
+.update-banner .btn{text-decoration:none;display:inline-block}
+.notif-item{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--panel2);margin-bottom:8px;cursor:pointer}
+.notif-item.unread{border-inline-start:3px solid var(--green)}
+.notif-ico{width:38px;height:38px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:18px;flex:none}
+@media (min-width:700px){.card{padding:18px}}
+
+/* تحسين لوحة الإدارة على الشاشات الصغيرة */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+#adminPanel{width:100%;min-width:0;overflow:hidden}
+#adminPanel .admin-tabs{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin:12px 0;width:100%}
+#adminPanel .admin-tabs button{display:block;width:100%;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:12px 10px;line-height:1.7}
+#adminPanel .searchline{display:flex;align-items:stretch;gap:8px;width:100%;min-width:0}
+#adminPanel .searchline input{flex:1;min-width:0}
+#adminPanel .searchline button{flex:none}
+#adminPanel input,#adminPanel textarea,#adminPanel select{max-width:100%;min-width:0}
+#adminPanel input[type=file]{display:block;width:100%;padding:10px;font-size:13px}
+#adminBroadcastTab{width:100%;min-width:0}
+@media(max-width:420px){#adminPanel.card{padding:12px}#adminPanel .row.between{align-items:flex-start;gap:8px}#adminPanel .row.between>span{white-space:nowrap}#adminPanel .searchline button{padding:9px 11px}}
+
+.profile-tabs{display:flex;gap:8px;margin:10px 0 14px}.profile-tabs button{flex:1;min-width:0}.act-entry{display:flex;align-items:center;gap:9px;padding:9px;margin-bottom:8px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}.act-open{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:right;background:transparent;color:var(--text);border:0;padding:0}.act-entry .act-remove{flex:none;padding:7px 9px;font-size:11px;background:#512323;color:white;border-radius:9px}.activity-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.activity-tabs button{width:100%;min-width:0;padding:9px 5px;font-size:12px}
+
+</style>
+</head>
+<body>
+<div class="top"><div class="brand">إسلام<span> تيوب</span></div><div class="row"><button class="iconbtn" onclick="openNotifs()" aria-label="الإشعارات">🔔<i class="badge hidden" id="notifBadge"></i></button><button class="iconbtn" onclick="showPage('search')" aria-label="بحث">⌕</button><button class="iconbtn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button><button class="iconbtn" onclick="showPage(currentUser?'profile':'login')" aria-label="حسابي أو تسجيل الدخول">♙</button></div></div>
+<div id="toast" class="toast"></div>
+
+
+
+<main id="appView" class="hidden">
+<section id="page-login" class="auth card hidden">
+ <div class="logo">☪</div><h1 style="text-align:center">أهلاً بك في إسلام وايت</h1><p class="muted" style="text-align:center">منصة لمشاركة المحتوى النافع</p>
+ <div id="loginForm"><label>البريد الإلكتروني</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com"><label>كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password"><button id="loginButton" type="button" class="btn" style="width:100%" onclick="window.signIn && window.signIn()">تسجيل الدخول</button><p id="loginStatus" class="hint" role="status" aria-live="polite"></p><p class="hint">ليس لديك حساب؟ <a href="#" onclick="toggleAuth(true);return false" style="color:var(--green)">إنشاء حساب جديد</a></p><p class="hint"><a href="#" onclick="resetPassword();return false" style="color:var(--gold)">نسيت كلمة المرور؟</a></p></div>
+ <div id="signupForm" class="hidden"><label>الاسم الظاهر</label><input id="signupName" placeholder="اسمك"><label>البريد الإلكتروني</label><input id="signupEmail" type="email" autocomplete="email"><label>كلمة المرور (6 أحرف على الأقل)</label><input id="signupPassword" type="password" autocomplete="new-password"><button class="btn" style="width:100%" onclick="signUp()">إنشاء الحساب</button><p class="hint">لديك حساب؟ <a href="#" onclick="toggleAuth(false);return false" style="color:var(--green)">تسجيل الدخول</a></p></div>
+ <p class="hint">احرص على احترام الآخرين وعدم نشر محتوى مخالف أو مؤذٍ.</p>
+</section><div id="updateBanner" class="card hidden update-banner"><div id="updateText" style="min-width:0;flex:1"></div><div class="row" style="flex-wrap:wrap"><button id="applyCodeUpdateBtn" class="btn hidden" onclick="applyCodeUpdate()">تحديث التطبيق الآن</button><a id="updateLink" class="btn" target="_blank" rel="noopener" href="#">فتح</a><button class="btn secondary" onclick="dismissUpdate()">لاحقاً</button></div></div><div id="announceBar" class="card hidden" style="border-color:var(--gold);color:var(--gold);font-weight:700;white-space:pre-wrap"></div>
+<section id="page-home"><div class="row between"><div class="section-title">القصص</div><button class="btn secondary" onclick="createStory()">＋ أضف قصة</button></div><div id="storiesRow" class="storyrow"></div><div class="row between"><div class="section-title">أحدث الريلز</div><button class="btn secondary" onclick="loadFeed()">تحديث ↻</button></div><button id="newPostsBanner" class="btn hidden" style="width:100%;margin-bottom:10px" onclick="loadFeed()">🔄 يوجد محتوى جديد، اضغط للتحديث</button><div class="searchline" style="margin:10px 0"><input id="postsSearchInput" placeholder="ابحث داخل الريلز..." onkeydown="if(event.key==='Enter')searchPosts()"><button class="btn" onclick="searchPosts()">بحث</button><button class="btn secondary" onclick="clearPostsSearch()">✕</button></div><div id="feed"></div></section>
+<section id="page-reels" class="hidden"><div class="row between"><div class="section-title">ريلز</div><span class="small muted">اسحب للأعلى للمقطع التالي</span></div><button class="reels-exit" onclick="exitReels()" aria-label="خروج من الريلز">✕</button><div id="reelsFeed" class="reels-page"></div></section>
+<section id="page-nasheeds" class="hidden"><div class="row between"><div class="section-title">🎵 الأناشيد</div><button class="btn secondary" onclick="loadNasheeds()">تحديث ↻</button></div><p class="hint">هنا تظهر الأناشيد فقط، ويمكن تشغيل المقطع الصوتي أو فيديو النشيد.</p><div class="searchline" style="margin:10px 0"><input id="nasheedSearchInput" placeholder="ابحث باسم النشيد أو وصفه..." onkeydown="if(event.key==='Enter')searchNasheeds()"><button class="btn" onclick="searchNasheeds()">بحث</button><button class="btn secondary" onclick="clearNasheedSearch()">✕</button></div><div id="nasheedsFeed"></div></section>
+<section id="page-create" class="hidden"><div class="section-title">إنشاء محتوى</div><div class="card"><label>نوع المحتوى</label><select id="publishType" onchange="updatePublishAccept()"><option value="reel">ريلز</option><option value="nasheed">نشيد</option></select><label>الوصف أو اسم المحتوى</label><textarea id="postCaption" maxlength="2200" placeholder="اكتب وصفاً أو اسم النشيد..."></textarea><label id="publishFileLabel">صورة أو فيديو (حتى 50 ميغابايت)</label><input id="postFile" type="file" accept="image/*,video/*" multiple onchange="updateFileCount()"><div id="publishPreview" class="hint" style="margin-top:8px"></div><p class="hint" id="publishHint">اختر نوع المحتوى ثم أرفق الملف المناسب. تأكد من امتلاك حق نشره.</p><button id="publishPostBtn" class="btn" style="width:100%" onclick="publishPost()">نشر الآن</button></div></section>
+<section id="page-search" class="hidden"><div class="section-title">البحث والاستكشاف</div><div class="searchline"><input id="searchInput" placeholder="ابحث عن مستخدم..." onkeydown="if(event.key==='Enter')searchUsers()"><button class="btn" onclick="searchUsers()">بحث</button></div><div class="row between" style="margin-top:18px"><div class="section-title">👥 المجموعات</div><button class="btn secondary" onclick="openCreateGroup()">＋ مجموعة</button></div><div id="groupsList"></div><div id="searchResults"></div></section>
+<section id="page-profile" class="hidden"><div class="section-title">حسابي</div><div id="myProfile" class="card"></div><div class="row between"><div class="section-title">محتوى حسابي</div><button class="btn secondary" onclick="signOut()">تسجيل الخروج</button></div><div class="profile-tabs"><button id="myPostsTab" class="btn" onclick="switchMyProfileTab('posts')">المقاطع</button><button id="myVideosTab" class="btn secondary" onclick="switchMyProfileTab('videos')">🎬 الفيديوهات</button><button id="myRepostsTab" class="btn secondary" onclick="switchMyProfileTab('reposts')">🔁 إعادة النشر</button></div><div id="myPosts" class="postgrid"></div></section>
+<section id="page-messages" class="hidden"><div id="messagesRoot"><div class="section-title">الرسائل</div><div class="card"><p class="hint">ابحث عن مستخدم وابدأ محادثة معه.</p><div id="chatList" class="chat-list"></div></div></div><div id="chatRoom" class="hidden card"><div class="row between"><div class="row"><button class="btn secondary" onclick="closeChat()">رجوع</button><b id="chatTitle">المحادثة</b></div><button class="btn secondary" onclick="loadMessages()">تحديث ↻</button></div><div id="chatMessages" class="chat-window"><div class="chat-messages" id="chatMessagesList"></div><div class="chat-compose"><button class="chat-attach" onclick="$('messageFile').click()" title="إرفاق ملف">＋</button><input id="messageInput" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn" onclick="sendMessage()">إرسال</button><input id="messageFile" class="hidden" type="file" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.txt,.zip" onchange="sendMessageFile(this)"></div></div></div></section>
+<section id="page-settings" class="hidden"><div class="section-title">الإعدادات</div><div class="card">
+ <div class="setting-row"><div><b>المظهر</b><div class="small muted">تبديل الوضع الداكن والفاتح</div></div><button class="btn secondary" onclick="toggleTheme()">تبديل المظهر</button></div>
+ <div class="setting-row"><div><b>تعديل الملف الشخصي</b><div class="small muted">الاسم والنبذة والصورة الشخصية</div></div><button class="btn secondary" onclick="editProfile()">تعديل</button></div>
+ <div class="setting-row"><div><b>تغيير كلمة المرور</b><div class="small muted">تغيير مباشر بكلمة مرور جديدة</div></div><button class="btn" onclick="openPasswordModal()">تغيير</button></div>
+ <div class="setting-row"><div><b>حسابي</b><div class="small muted" id="accountInfo">—</div></div></div>
+ <div class="setting-row"><div><b>التشغيل التلقائي للريلز</b><div class="small muted">تشغيل المقطع تلقائياً عند ظهوره</div></div><button class="btn" id="autoplayBtn" onclick="toggleAutoplay()">مفعّل</button></div>
+ <div class="setting-row"><div><b>تحديث التطبيق</b><div class="small muted">البحث عن أحدث نسخة HTML وتطبيقها من داخل التطبيق</div></div><button class="btn secondary" onclick="checkForAppUpdates()">فحص التحديثات</button></div>
+ <div class="setting-row"><div><b>نشاطاتي</b><div class="small muted">الإعجابات والتعليقات والمشاهدات وإعادة النشر، مع إمكانية إزالة نشاطك</div></div><button class="btn secondary" onclick="openActivity()">فتح النشاطات</button></div>
+ <div class="setting-row"><div><b>قفل التطبيق</b><div class="small muted" id="lockInfo"></div></div><button class="btn" id="lockBtn" onclick="openLockSetup()">تفعيل</button></div>
+ <div class="setting-row"><div><b>الإشعارات</b><div class="small muted" id="notificationsInfo">التحكم بتنبيهات الإعجابات والتعليقات والرسائل والتحديثات</div></div><button class="btn" id="notificationsBtn" onclick="toggleNotifications()">مفعّلة</button></div>
+ <div class="setting-row"><div><b>الخصوصية</b><div class="small muted">معلومات حسابك والمقاطع الظاهرة</div></div><span class="small muted">الحسابات متاحة للمستخدمين المسجلين</span></div>
+ <div class="setting-row"><div><b>تسجيل الخروج</b><div class="small muted">الخروج من هذا الجهاز</div></div><button class="btn danger" onclick="signOut()">خروج</button></div>
+
+ 
+ </div>
+ <div id="adminPanel" class="card hidden">
+  <div class="row between"><div><div class="section-title">🛡️ لوحة الإدارة</div><div class="hint">إدارة المستخدمين والمقاطع والإعدادات وتحديثات HTML وAPK</div></div><span class="small" style="color:var(--green)">للمشرفين فقط</span></div>
+  <div class="admin-tabs"><button class="btn secondary" data-admin-tab="posts" onclick="adminTab('posts')">إدارة المقاطع والمقاطع</button><button class="btn secondary" data-admin-tab="users" onclick="adminTab('users')">إدارة المستخدمين</button><button class="btn secondary" data-admin-tab="settings" onclick="adminTab('settings')">إعدادات التطبيق</button><button class="btn secondary" data-admin-tab="broadcast" onclick="adminTab('broadcast')">📣 رسالة / نسخة جديدة</button></div>
+  <div id="adminPostsTab">
+   <label>ابحث في المقاطع والمقاطع</label><div class="searchline"><input id="adminPostQuery" placeholder="اكتب كلمة من الوصف أو اسم الناشر..." onkeydown="if(event.key==='Enter')adminSearchPosts()"><button class="btn" onclick="adminSearchPosts()">بحث</button></div><div id="adminPostResults"></div>
+  </div>
+  <div id="adminUsersTab" class="hidden">
+   <label>ابحث عن مستخدم</label><div class="searchline"><input id="adminUserQuery" placeholder="اسم المستخدم..." onkeydown="if(event.key==='Enter')adminSearchUsers()"><button class="btn" onclick="adminSearchUsers()">بحث</button></div><div id="adminUserResults"></div>
+  </div>
+  <div id="adminSettingsTab" class="hidden">
+   <label>نص الإعلان (يظهر أعلى التطبيق لكل المستخدمين)</label><textarea id="setAnnounce" maxlength="500"></textarea>
+   <label style="display:flex;gap:8px;align-items:center"><input id="setAnnounceOn" type="checkbox" style="width:auto;margin:0"> تفعيل الإعلان</label>
+   <label>اسم التطبيق</label><input id="setBrand" maxlength="40">
+   <label>الميزات الظاهرة</label>
+   <div class="row" style="flex-wrap:wrap;gap:14px">
+    <label style="display:flex;gap:6px;align-items:center"><input id="fReels" type="checkbox" style="width:auto;margin:0">الريلز</label>
+    <label style="display:flex;gap:6px;align-items:center"><input id="fNasheeds" type="checkbox" style="width:auto;margin:0">الأناشيد</label>
+    <label style="display:flex;gap:6px;align-items:center"><input id="fGroups" type="checkbox" style="width:auto;margin:0">المجموعات</label>
+    <label style="display:flex;gap:6px;align-items:center"><input id="fMessages" type="checkbox" style="width:auto;margin:0">الرسائل</label>
+    <label style="display:flex;gap:6px;align-items:center"><input id="fStories" type="checkbox" style="width:auto;margin:0">القصص</label>
+   </div>
+   <button class="btn" style="width:100%;margin-top:12px" onclick="saveAppSettings()">حفظ الإعدادات للجميع</button>
+  </div>
+  <div id="adminBroadcastTab" class="hidden">
+   <label>نوع الإرسال</label>
+   <select id="bcKind" onchange="bcKindChanged()"><option value="message">رسالة فقط</option><option value="html">تحديث التطبيق HTML من داخل التطبيق</option><option value="site">رابط نسخة الموقع</option><option value="apk">نسخة جديدة APK (رفع ملف أو رابط)</option></select>
+   <label>العنوان</label><input id="bcTitle" maxlength="80" placeholder="مثال: نسخة جديدة متوفرة">
+   <label>نص الرسالة</label><textarea id="bcBody" maxlength="500"></textarea>
+   <label>رقم النسخة (اختياري)</label><input id="bcVersion" maxlength="20" placeholder="مثال: 2.1.0">
+   <label>رابط النسخة الجديدة (https)</label><input id="bcUrl" placeholder="https://...">
+   <div id="bcFileWrap"><label id="bcFileLabel">إرفاق ملف من جهازك (اختياري، حتى 200 ميغابايت)</label><input id="bcFile" type="file" accept="*/*"><p class="hint">اختر تحديث التطبيق HTML وارفع النسخة الكاملة index.html. ستُحفظ كإصدار جديد ويظهر للمستخدمين زر لتطبيقها داخل التطبيق. لا ترفع إلا كوداً موثوقاً.</p></div>
+   <button id="bcSendBtn" class="btn" style="width:100%;margin-top:8px" onclick="sendBroadcast()">إرسال للجميع</button>
+   <p class="hint">تصل الرسالة لكل المستخدمين كإشعار، ومع النسخ الجديدة يظهر لهم شريط تحديث أعلى التطبيق.</p>
+  </div>
+  <p class="hint">تُسجّل صلاحيات الإدارة في قاعدة البيانات. لا تمنح هذه الصلاحية لأي شخص إلا إذا كان مسؤولاً موثوقاً.</p>
+ </div>
+</section>
+</main>
+
+<div id="nasheedPlayer" class="card hidden" style="position:fixed;bottom:calc(70px + env(safe-area-inset-bottom));left:10px;right:10px;z-index:80;padding:10px 12px;box-shadow:0 8px 28px #0008"><div class="row between" style="gap:10px"><div style="min-width:0;flex:1"><b id="playerTitle" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">النشيد</b><div class="small muted">مشغل الأناشيد</div></div><button class="btn secondary" onclick="previousNasheed()">⏮</button><button class="btn" id="playerToggle" onclick="toggleNasheedPlayer()">▶ تشغيل</button><button class="btn secondary" onclick="nextNasheed()">⏭</button><button class="btn secondary" onclick="closeNasheedPlayer()">✕</button></div><div class="row" style="gap:8px;margin-top:8px"><span id="playerCurrent" class="small">0:00</span><input id="playerSeek" type="range" min="0" max="1000" value="0" style="flex:1" oninput="seekNasheedPlayer(this.value)"><span id="playerDuration" class="small">0:00</span></div></div>
+<nav id="bottomNav" class="nav hidden">
+<button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>الرئيسية</button>
+<button data-page="reels" onclick="showPage('reels')"><b>▣</b>ريلز</button>
+<button data-page="nasheeds" onclick="showPage('nasheeds')"><b>♫</b>أناشيد</button>
+<button data-page="create" onclick="showPage('create')"><b>⊕</b>نشر</button>
+<button data-page="messages" onclick="showPage('messages')"><b>➤</b>الرسائل<i class="badge hidden" id="msgBadge"></i></button>
+<button data-page="profile" onclick="showPage(currentUser?'profile':'login')"><b>♙</b>حسابي</button>
+</nav>
+
+<div id="storyViewer" class="story-view hidden"><div class="story-head"><b id="storyOwner"></b><button class="iconbtn" onclick="closeStory()">✕</button></div><div id="storyMedia"></div></div>
+<div id="editModal" class="modal hidden"><div class="modalbox"><div class="row between"><b>تعديل الملف الشخصي</b><button class="iconbtn" onclick="closeEdit()">✕</button></div><label>الاسم الظاهر</label><input id="editName"><label>نبذة عنك</label><textarea id="editBio"></textarea><label>الصورة الشخصية (اختياري)</label><input id="avatarFile" type="file" accept="image/*"><button class="btn" style="width:100%" onclick="saveProfile()">حفظ التعديلات</button></div></div>
+<div id="commentsModal" class="modal hidden" onclick="if(event.target===this)closeComments()"><div class="modalbox comments-box"><div class="comments-head"><b>التعليقات</b><button class="iconbtn" onclick="closeComments()">✕</button></div><div id="commentsList" class="comments-list"><div class="empty">لا توجد تعليقات</div></div><form class="comment-compose" onsubmit="sendComment(event)"><label class="comment-attach" title="إرفاق صورة">📷<input id="commentFile" type="file" accept="image/*" style="display:none" onchange="pickCommentImage(this)"></label><input id="commentInput" maxlength="1000" placeholder="أضف تعليقاً..." autocomplete="off"><button type="submit" aria-label="إرسال التعليق">➤</button><span id="commentFileName" class="small muted" style="position:absolute;bottom:-18px;right:12px"></span></form></div></div>
+<div id="publicProfileModal" class="modal hidden" onclick="if(event.target===this)closePublicProfile()"><div class="modalbox"><div class="row between"><b>الملف الشخصي</b><button class="iconbtn" onclick="closePublicProfile()">✕</button></div><div id="publicProfileContent"></div></div></div>
+<div id="editPostModal" class="modal hidden" onclick="if(event.target===this)closeEditPost()"><div class="modalbox"><div class="row between"><b>تعديل المقطع</b><button class="iconbtn" onclick="closeEditPost()">✕</button></div><label>الوصف</label><textarea id="editPostCaption" maxlength="2200" placeholder="اكتب وصف المقطع..."></textarea><label>استبدال الصورة أو الفيديو (اختياري)</label><input id="editPostFile" type="file" accept="image/*,video/*"><p class="hint">اترك اختيار الملف فارغاً للاحتفاظ بالوسائط الحالية.</p><button id="savePostEditBtn" class="btn" style="width:100%" onclick="savePostEdit()">حفظ التعديلات</button></div></div>
+<div id="passwordModal" class="modal hidden" onclick="if(event.target===this)closePasswordModal()"><div class="modalbox"><div class="row between"><b>تغيير كلمة المرور</b><button class="iconbtn" onclick="closePasswordModal()">✕</button></div><label>كلمة المرور الجديدة (6 أحرف على الأقل)</label><input id="newPassword" type="password" autocomplete="new-password"><label>تأكيد كلمة المرور</label><input id="confirmPassword" type="password" autocomplete="new-password"><button id="savePasswordBtn" class="btn" style="width:100%" onclick="changePassword()">حفظ كلمة المرور</button></div></div>
+<div id="savedModal" class="modal hidden" onclick="if(event.target===this)closeSaved()"><div class="modalbox"><div class="row between"><b>المحفوظات</b><button class="iconbtn" onclick="closeSaved()">✕</button></div><div id="savedList" style="margin-top:12px"></div></div></div>
+<div id="itemViewer" class="story-view hidden"><div class="story-head"><b id="itemOwner"></b><button class="iconbtn" onclick="closeItemViewer()">✕</button></div><div id="itemBody" class="item-body"></div></div>
+<div id="statsModal" class="modal hidden" onclick="if(event.target===this)closeStats()"><div class="modalbox"><div class="row between"><b>إحصائيات المقطع</b><button class="iconbtn" onclick="closeStats()">✕</button></div><div id="statsContent" style="margin-top:12px"></div></div></div>
+<div id="groupModal" class="modal hidden"><div class="modalbox"><div class="row between"><b id="groupTitle">المجموعة</b><button class="iconbtn" onclick="closeGroup()">✕</button></div><div id="groupContent" style="margin-top:12px"></div></div></div>
+<div id="groupCreateModal" class="modal hidden" onclick="if(event.target===this)closeCreateGroup()"><div class="modalbox"><div class="row between"><b>إنشاء مجموعة</b><button class="iconbtn" onclick="closeCreateGroup()">✕</button></div><label>اسم المجموعة</label><input id="groupName" maxlength="60"><label>وصف المجموعة</label><textarea id="groupDesc" maxlength="300"></textarea><button id="createGroupBtn" class="btn" style="width:100%" onclick="createGroup()">إنشاء المجموعة</button></div></div>
+<div id="activityModal" class="modal hidden" onclick="if(event.target===this)closeActivity()"><div class="modalbox"><div class="row between"><b id="activityTitle"></b><button class="iconbtn" onclick="closeActivity()">✕</button></div><div id="activityList" style="margin-top:12px"></div></div></div>
+<div id="lockModal" class="modal hidden" onclick="if(event.target===this)closeLockSetup()"><div class="modalbox"><div class="row between"><b>قفل التطبيق</b><button class="iconbtn" onclick="closeLockSetup()">✕</button></div><div id="lockCurrentWrap"><label>كلمة السر الحالية</label><input id="lockCurrent" type="password" inputmode="numeric"></div><label>كلمة السر الجديدة (4 أحرف أو أرقام على الأقل)</label><input id="lockNew" type="password" inputmode="numeric"><label>تأكيد كلمة السر</label><input id="lockNew2" type="password" inputmode="numeric"><button id="lockSetupBtn" class="btn" style="width:100%" onclick="saveLock()">تفعيل القفل</button><button id="lockRemoveBtn" class="btn danger hidden" style="width:100%;margin-top:8px" onclick="removeLock()">إلغاء القفل</button></div></div>
+<div id="lockScreen" class="lock-screen hidden"><div class="lock-box"><div style="font-size:42px">🔒</div><b>إسلام وايت مقفل</b><input id="lockPin" type="password" inputmode="numeric" placeholder="كلمة السر" onkeydown="if(event.key==='Enter')unlockApp()"><button class="btn" style="width:100%" onclick="unlockApp()">فتح</button><button class="btn secondary" style="width:100%" onclick="forgotLock()">نسيت كلمة السر؟</button></div></div>
+<div id="notifModal" class="modal hidden" onclick="if(event.target===this)closeNotifs()"><div class="modalbox"><div class="row between"><b>الإشعارات</b><button class="iconbtn" onclick="closeNotifs()">✕</button></div><div id="notifList" style="margin-top:12px"></div></div></div>
+<input id="storyFile" type="file" accept="image/*,video/*" class="hidden" onchange="uploadStoryFile(this)">
+
+<script>
+const SUPABASE_URL="https://rlceayqaewtehkvvdggz.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_4l9nIHdA5O0nlC7GONivlg_fC2kl3gY";
+const OFFLINE_MSG='تعذر الاتصال بالخادم. افتح التطبيق من متصفح حقيقي عبر رابط https، وليس من معاينة الملفات.';
+function offlineDb(){
+ const err={message:OFFLINE_MSG};
+ const chain=()=>new Proxy(function(){},{get:(t,k)=>k==='then'?(res)=>res({data:null,error:err,count:null}):chain(),apply:()=>chain()});
+ return{from:chain,rpc:async()=>({data:null,error:err}),channel:()=>({on(){return this},subscribe(){return this}}),removeChannel(){},
+  storage:{from:()=>({upload:async()=>({error:err}),getPublicUrl:()=>({data:{publicUrl:''}})})},
+  auth:{onAuthStateChange(){},getSession:async()=>({data:{session:null}}),getUser:async()=>({data:{user:null}}),
+   signUp:async()=>({data:{user:null,session:null},error:err}),signInWithPassword:async()=>({data:{user:null},error:err}),
+   resetPasswordForEmail:async()=>({error:err}),signOut:async()=>({error:null}),updateUser:async()=>({error:err})}};
+}
+let db=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let supabaseLoadPromise=null;
+async function ensureSupabaseClient(){
+ if(window.supabase?.createClient){
+  if(!db)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  return db;
+ }
+ if(!supabaseLoadPromise){
+  supabaseLoadPromise=(async()=>{
+   const urls=[
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+    'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'
+   ];
+   for(const src of urls){
+    try{
+     await new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src=src;script.async=true;script.onload=resolve;
+      script.onerror=()=>{script.remove();reject(new Error('تعذر تحميل مكتبة Supabase'))};
+      document.head.appendChild(script);
+     });
+     if(window.supabase?.createClient){
+      db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+      return db;
+     }
+    }catch(e){/* جرّب المصدر البديل */}
+   }
+   throw new Error('لم يتم تحميل مكتبة Supabase. تأكد من الإنترنت وتفعيل JavaScript وDOM Storage في HTML to APK Building.');
+  })().finally(()=>{if(!window.supabase?.createClient)supabaseLoadPromise=null});
+ }
+ return supabaseLoadPromise;
+}
+
+let currentUser=null,currentProfile=null,activeChat=null,activeChatProfile=null;
+let publishInProgress=false,activeCommentPostId=null,reelsObserver=null;
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3500)}
+function safeText(v=''){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeUrl(u){try{const x=new URL(String(u),location.href);return ['http:','https:','blob:'].includes(x.protocol)?x.href:''}catch(e){return ''}}
+function avatarHTML(p,size=''){return `<div class="avatar" ${size?`style="width:${size}px;height:${size}px"`:''}>${p?.avatar_url?`<img src="${safeText(p.avatar_url)}" alt="">`:safeText((p?.display_name||'م')[0])}</div>`}
+function toggleAuth(s){$('loginForm').classList.toggle('hidden',s);$('signupForm').classList.toggle('hidden',!s)}
+function showApp(ok){$('appView').classList.remove('hidden');$('bottomNav').classList.remove('hidden');}
+function showPage(page){if(!currentUser&&['create','messages','profile','settings','search'].includes(page)){page='login';toggleAuth(false)}if(page==='reels'&&history.state?.reels!==true)history.pushState({reels:true},'');if(page==='messages'&&currentUser)setUnread(0);document.body.classList.toggle('reels-mode',page==='reels');['login','home','reels','nasheeds','create','search','profile','messages','settings'].forEach(p=>$('page-'+p)?.classList.toggle('hidden',p!==page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page!=='reels')document.querySelectorAll('#reelsFeed video').forEach(v=>v.pause());if(page==='home'){loadStories();loadFeed()}if(page==='reels')loadReels();if(page==='nasheeds')loadNasheeds();if(page==='profile'&&currentUser)loadProfile();if(page==='messages'&&currentUser)loadChatList();if(page==='settings'&&currentUser){checkAdmin();renderSettings()}if(page==='search')loadGroups()}
+function mediaMarkup(url,type){url=safeUrl(url);if(!url)return '';return type?.startsWith('video/')?`<video class="postmedia" controls playsinline preload="metadata" src="${safeText(url)}"></video>`:`<img class="postmedia" src="${safeText(url)}" alt="وسائط المقطع" loading="lazy">`}
+async function startApp(){const user=currentUser;if(!user){showApp(false);return}showApp(true);await ensureProfile();await checkAdmin();subscribeMessages();subscribeLive();await loadAppSettings();if(lockEnabled())showLock();try{await loadUnread()}catch(e){console.error(e)}
+ loadLatestUpdate().catch(e=>console.error(e));
+await loadMyReposts();showPage('home');const sharedUser=new URLSearchParams(location.hash.replace(/^#/,'')).get('user');if(sharedUser){if(sharedUser===currentUser.id)showPage('profile');else openPublicProfile(sharedUser)}}
+async function ensureProfile(){const {data,error}=await db.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();if(error){toast(error.message);return}if(data){currentProfile=data;return}const display_name=currentUser.user_metadata?.display_name||currentUser.email?.split('@')[0]||'مستخدم';const {data:created,error:e}=await db.from('profiles').insert({id:currentUser.id,display_name}).select().single();if(e)toast('تعذر تجهيز الملف الشخصي: '+e.message);else currentProfile=created}
+async function loadFeed(searchText=''){
+ const box=$('feed');
+ $('newPostsBanner')?.classList.add('hidden');
+ if(!box.children.length)box.innerHTML='<div class="empty">جارٍ التحميل...</div>';
+ const [{data:posts,error},{data:follows},{data:seen}]=await Promise.all([
+  (searchText?db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,shared_post_id,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').is('group_id',null).ilike('caption','%'+searchText.replace(/[%_,()]/g,'')+'%').order('created_at',{ascending:false}).limit(150):db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,shared_post_id,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').is('group_id',null).order('created_at',{ascending:false}).limit(150)),
+  currentUser?db.from('follows').select('following_id').eq('follower_id',currentUser.id):Promise.resolve({data:[]}),
+  currentUser?db.from('post_views').select('post_id').eq('viewer_id',currentUser.id).order('created_at',{ascending:false}).limit(1000):Promise.resolve({data:[]})
+ ]);
+ if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
+ const list=posts||[];
+ if(!list.length){box.innerHTML='<div class="empty">لا توجد مقاطع بعد. كن أول من يشارك فائدة 🌿</div>';return}
+ const ids=list.map(p=>p.id);
+ const [{data:likes},{data:comments},{data:reposts}]=await Promise.all([
+  db.from('likes').select('post_id,user_id').in('post_id',ids),
+  db.from('comments').select('post_id').in('post_id',ids),
+  db.from('posts').select('shared_post_id').in('shared_post_id',ids)
+ ]);
+ const tally=(arr,key)=>(arr||[]).reduce((m,x)=>{m[x[key]]=(m[x[key]]||0)+1;return m},{});
+ const likeCount=tally(likes,'post_id'),commentCount=tally(comments,'post_id'),repostCount=tally(reposts,'shared_post_id');
+ const likedByMe=new Set(currentUser?(likes||[]).filter(l=>l.user_id===currentUser.id).map(l=>l.post_id):[]);
+ const followed=new Set((follows||[]).map(f=>f.following_id));
+ const seenSet=new Set((seen||[]).map(x=>x.post_id));
+ const now=Date.now();
+
+ // One entry per video: a repost and its original share the same key, so only the newest one shows
+ const keySeen=new Set();
+ const unique=list.filter(p=>{const key=p.shared_post_id||p.id;if(keySeen.has(key))return false;keySeen.add(key);return true});
+
+ const score=p=>{
+  const key=p.shared_post_id||p.id;
+  const hours=Math.max(0,(now-new Date(p.created_at).getTime())/3600000);
+  const freshness=18*Math.exp(-hours/36);
+  const engagement=Math.min(35,2.2*(likeCount[key]||0)+3.2*(commentCount[key]||0)+2.8*(repostCount[key]||0));
+  let value=freshness+engagement;
+  if(followed.has(p.user_id))value+=24;
+  if(p.is_featured)value+=28;
+  if(seenSet.has(key))value-=65;
+  if(currentUser&&p.user_id===currentUser.id)value+=2;
+  return value;
+ };
+ const ranked=unique.map(p=>({p,s:score(p)})).sort((a,b)=>b.s-a.s||new Date(b.p.created_at)-new Date(a.p.created_at));
+ // تنويع الحسابات: لا نعرض أكثر من مقطعين متتاليين من الحساب نفسه إذا توفرت بدائل.
+ const ordered=[];const pool=[...ranked];let lastAuthor=null,streak=0;
+ while(pool.length){let idx=pool.findIndex(x=>x.p.user_id!==lastAuthor||streak<2);if(idx<0)idx=0;const item=pool.splice(idx,1)[0];ordered.push(item.p);if(item.p.user_id===lastAuthor)streak++;else{lastAuthor=item.p.user_id;streak=1;}}
+
+ const cardHTML=p=>{
+  const prof=p.profiles||{};
+  const liked=likedByMe.has(p.id);
+  const n=likeCount[p.id]||0,c=commentCount[p.id]||0;
+  const repostTarget=p.shared_post_id||p.id;
+  const repostOn=myReposts.has(repostTarget);
+  const owner=!!currentUser&&p.user_id===currentUser.id;
+  const menu=owner?`<details class="post-menu"><summary aria-label="خيارات المقطع">⋮</summary><div class="post-menu-list"><button onclick="this.closest('details').open=false;editPost('${p.id}')">✏️ تعديل المقطع</button><button onclick="this.closest('details').open=false;openStats('${p.id}')">📊 الإحصائيات</button><button onclick="this.closest('details').open=false;deletePost('${p.id}')">🗑 حذف المقطع</button></div></details>`:'';
+  const tags=(p.is_featured?'<span class="small" style="color:var(--gold)"> ⭐ مقطع مميّز</span>':'')+(p.content_type==='reel'?'<span class="small" style="color:var(--gold)"> ▣ ريلز</span>':'');
+  return `<article class="card" id="post-${p.id}" data-post-id="${p.id}"><div class="post-head"><div class="post-head-main" onclick="openPublicProfile('${p.user_id}')" style="cursor:pointer">${avatarHTML(prof)}<div><b>${safeText(prof.display_name||'مستخدم')} ${verifiedBadge(prof)}</b>${tags}<div class="small muted">${new Date(p.created_at).toLocaleString('ar')}</div></div></div>${menu}</div>${p.caption?`<p>${clampText(p.caption)}</p>`:''}${mediaMarkup(p.media_url,p.media_type)}${p.shared_post_id?`<div class="shared-box" data-shared="${p.shared_post_id}"><div class="small muted">جارٍ تحميل المقطع الأصلي...</div></div>`:''}<div class="actions"><button data-like-post="${p.id}" data-liked="${liked}" class="${liked?'liked':''}" onclick="toggleLike('${p.id}')">${liked?'♥':'♡'} إعجاب (<span class="like-count">${n}</span>)</button><button onclick="openComments('${p.id}')">تعليقات (<span id="comment-count-${p.id}">${c}</span>)</button><button onclick="shareReel('${p.id}')">↗ مشاركة</button><button data-repost="${repostTarget}" class="${repostOn?'liked':''}" onclick="toggleRepost('${repostTarget}')">🔁 ${repostOn?'مقطع':'إعادة نشر'}</button><button data-save-post="${p.id}" class="${isSaved(p.id)?'liked':''}" onclick="toggleSave('${p.id}')">${isSaved(p.id)?'🔖 محفوظ':'🔖 حفظ'}</button></div></article>`;
+ };
+ box.innerHTML=ordered.map(cardHTML).join('');
+ hydrateShared();
+ observeFeedViews();
+}
+async function toggleLike(id){
+ if(!currentUser)return toast('سجل الدخول أولاً');
+ const buttons=[...document.querySelectorAll(`[data-like-post="${id}"]`)];if(!buttons.length)return;
+ const liked=buttons[0].dataset.liked==='true',next=!liked;
+ buttons.forEach(b=>{b.dataset.liked=String(next);b.classList.toggle('liked',next);const count=b.querySelector('.like-count');if(count)count.textContent=Math.max(0,Number(count.textContent||0)+(next?1:-1));const c=b.querySelector('.like-count')?.textContent??'';b.innerHTML=`<strong>${next?'♥':'♡'}</strong> إعجاب (<span class="like-count">${c}</span>)`});
+ const r=next?await db.from('likes').insert({post_id:id,user_id:currentUser.id}):await db.from('likes').delete().eq('post_id',id).eq('user_id',currentUser.id);
+ if(r.error){buttons.forEach(b=>{b.dataset.liked=String(liked);b.classList.toggle('liked',liked);const count=b.querySelector('.like-count');if(count)count.textContent=Math.max(0,Number(count.textContent||0)+(next?-1:1));const c=b.querySelector('.like-count')?.textContent??'';b.innerHTML=`<strong>${liked?'♥':'♡'}</strong> إعجاب (<span class="like-count">${c}</span>)`});toast(r.error.message)}
+}
+function addComment(id){openComments(id)}
+async function openComments(id){activeCommentPostId=id;$('commentsModal').classList.remove('hidden');$('commentsList').innerHTML='<div class="empty">جارٍ تحميل التعليقات...</div>';$('commentInput').value='';await loadComments(id);$('commentInput').focus()}
+function closeComments(){ $('commentsModal').classList.add('hidden');activeCommentPostId=null }
+async function loadComments(id){
+ const box=$('commentsList');const {data,error}=await db.from('comments').select('id,post_id,user_id,body,created_at,media_url,media_type').eq('post_id',id).order('created_at',{ascending:true});
+ if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
+ const rows=data||[];if(!rows.length){box.innerHTML='<div class="empty">لا توجد تعليقات بعد. كن أول من يعلّق 🌿</div>';return}
+ const ids=[...new Set(rows.map(x=>x.user_id))];const {data:people,error:pe}=await db.from('profiles').select('id,display_name,avatar_url,is_verified').in('id',ids);if(pe){box.innerHTML=`<div class="empty">${safeText(pe.message)}</div>`;return}
+ const map=new Map((people||[]).map(x=>[x.id,x]));box.innerHTML=rows.map(c=>{const u=map.get(c.user_id)||{display_name:'مستخدم'};return `<div class="comment-item">${avatarHTML(u)}<div class="comment-body"><b class="uname" onclick="openPublicProfile('${c.user_id}')">${safeText(u.display_name||'مستخدم')} ${verifiedBadge(u)}</b> ${clampText(c.body)}${c.media_url?`<img class="comment-img" src="${safeText(safeUrl(c.media_url))}" alt="" loading="lazy">`:''}<div class="small muted">${new Date(c.created_at).toLocaleString('ar')}${c.user_id===currentUser.id?` · <button class="comment-del" onclick="deleteComment('${c.id}','${id}')">حذف</button>`:''}</div></div></div>`}).join('');box.scrollTop=box.scrollHeight;
+}
+async function sendComment(e){
+ e.preventDefault();
+ if(!currentUser)return toast('سجل الدخول أولاً');
+ const input=$('commentInput'),body=input.value.trim(),id=activeCommentPostId,file=$('commentFile').files[0];
+ if(!id)return;
+ if(!body&&!file)return toast('اكتب تعليقاً أو أرفق صورة');
+ if(file&&(!file.type.startsWith('image/')||file.size>10*1024*1024))return toast('اختر صورة لا يتجاوز حجمها 10 ميغابايت');
+ const btn=document.querySelector('.comment-compose button');if(btn.disabled)return;btn.disabled=true;
+ try{
+  let media_url=null,media_type=null;
+  if(file){media_url=await uploadFile(file,'comments');media_type=normalizedMime(file)}
+  const {error}=await db.from('comments').insert({post_id:id,user_id:currentUser.id,body,media_url,media_type});
+  if(error)throw error;
+  input.value='';$('commentFile').value='';$('commentFileName').textContent='';
+  const counter=$('comment-count-'+id);if(counter)counter.textContent=Number(counter.textContent||0)+1;
+  await loadComments(id);toast('تم إرسال التعليق ✓');
+ }catch(err){toast('تعذر إرسال التعليق: '+(err.message||err))}
+ finally{btn.disabled=false}
+}
+function pickCommentImage(input){
+ const f=input.files[0];
+ $('commentFileName').textContent=f?'📷 '+f.name:'';
+}
+async function deletePost(id){if(!currentUser)return toast('سجل الدخول أولاً');if(!confirm('هل تريد حذف مقطعك نهائياً؟'))return;const {data,error}=await db.from('posts').delete().eq('id',id).eq('user_id',currentUser.id).select('id');if(error)return toast(error.message);if(!data?.length)return toast('لم يتم الحذف؛ يمكنك حذف مقاطعك فقط');toast('تم حذف مقطعك');await Promise.all([loadFeed(),loadProfile()]);if(!$('page-reels').classList.contains('hidden'))await loadReels()}
+function normalizedMime(file){const n=(file.name||'').toLowerCase(),t=(file.type||'').toLowerCase();if(n.endsWith('.html')||n.endsWith('.htm'))return 'text/html';if(n.endsWith('.m4a')||t==='audio/x-m4a'||t==='audio/m4a')return 'audio/mp4';if(n.endsWith('.mp3')||t==='audio/mp3')return 'audio/mpeg';if(n.endsWith('.wav'))return 'audio/wav';if(n.endsWith('.ogg')||t==='audio/ogg; codecs=opus')return 'audio/ogg';if(n.endsWith('.aac'))return 'audio/aac';return file.type||'application/octet-stream'}
+async function uploadFile(file,folder){const ext=(file.name.split('.').pop()||'bin').replace(/[^a-zA-Z0-9]/g,'');const path=`${currentUser.id}/${folder}/${crypto.randomUUID()}.${ext}`;const {error}=await db.storage.from('islam-media').upload(path,file,{upsert:false,contentType:normalizedMime(file)});if(error)throw error;return db.storage.from('islam-media').getPublicUrl(path).data.publicUrl}
+let editingPostId=null;
+function closeEditPost(){editingPostId=null;$('editPostModal').classList.add('hidden')}
+async function editPost(id){
+ if(!currentUser)return toast('سجل الدخول أولاً');
+ const {data:post,error}=await db.from('posts').select('id,user_id,caption').eq('id',id).maybeSingle();
+ if(error)return toast(error.message);if(!post)return toast('المقطع غير موجود');
+ if(post.user_id!==currentUser.id)return toast('لا يمكنك تعديل مقطع شخص آخر');
+ editingPostId=id;$('editPostCaption').value=post.caption||'';$('editPostFile').value='';$('editPostModal').classList.remove('hidden');
+}
+async function savePostEdit(){
+ if(!editingPostId||!currentUser)return;
+ const btn=$('savePostEditBtn'),caption=$('editPostCaption').value.trim(),file=$('editPostFile').files[0];
+ if(file&&(file.size>50*1024*1024||(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))))return toast('اختر صورة أو فيديو لا يتجاوز 50 ميغابايت');
+ btn.disabled=true;btn.textContent='جارٍ الحفظ...';
+ try{
+  const updates={caption};
+  if(file){updates.media_url=await uploadFile(file,'posts');updates.media_type=normalizedMime(file)}
+  const {data,error}=await db.from('posts').update(updates).eq('id',editingPostId).eq('user_id',currentUser.id).select('id').maybeSingle();
+  if(error)throw error;if(!data)throw new Error('لم يتم التعديل؛ تأكد أنك صاحب المقطع');
+  const id=editingPostId;closeEditPost();toast('تم تعديل المقطع بنجاح ✓');
+  await Promise.all([loadFeed(),loadProfile()]);
+  if(!$('page-reels').classList.contains('hidden'))await loadReels();
+ }catch(e){toast('تعذر تعديل المقطع: '+(e.message||e))}
+ finally{btn.disabled=false;btn.textContent='حفظ التعديلات'}
+}
+
+function updatePublishAccept(){const kind=$('publishType').value,input=$('postFile'),label=$('publishFileLabel'),hint=$('publishHint');if(kind==='nasheed'){input.accept='audio/*,video/*,.m4a,.mp3,.wav,.ogg';label.textContent='ملف صوتي أو فيديو نشيد';hint.textContent='قسم الأناشيد يقبل الملفات الصوتية والفيديوهات المخصصة للأناشيد فقط.'}else if(kind==='reel'){input.accept='video/*';label.textContent='فيديو الريلز فقط';hint.textContent='ارفع فيديو عمودياً ليظهر في صفحة الريلز.'}else{input.accept='video/*';label.textContent='فيديو الريلز فقط';hint.textContent='اختر فيديو ريلز للنشر.'}}
+function isAudioOrVideo(f){return f.type.startsWith('audio/')||f.type.startsWith('video/')||/\.(m4a|mp3|wav|ogg|aac|flac|mp4|webm|mov)$/i.test(f.name)}
+function updateFileCount(){
+ const files=[...$('postFile').files],n=files.length,preview=$('publishPreview');
+ if(preview){
+  preview.innerHTML='';
+  if(n===1&&files[0].type.startsWith('audio/')){
+   const f=files[0],url=URL.createObjectURL(f);
+   preview.innerHTML=`<div>🎧 ${safeText(f.name)} · ${(f.size/1024/1024).toFixed(1)} MB</div><audio controls preload="metadata" src="${url}" style="width:100%;margin-top:8px"></audio>`;
+  }else if(n){preview.innerHTML=files.map(f=>`<div>📎 ${safeText(f.name)} · ${(f.size/1024/1024).toFixed(1)} MB</div>`).join('')}
+ }
+ if(n>1)$('publishHint').textContent=`تم اختيار ${n} ملفات، وسيُنشر كل ملف كمقطع منفصل بنفس الوصف.`;
+ else if(!n)updatePublishAccept();
+}
+async function fileSha256(file){
+ if(!globalThis.crypto?.subtle)throw new Error('ميزة التحقق من تكرار الملفات غير مدعومة في بيئة التشغيل الحالية. حدّث WebView أو افتح التطبيق عبر HTTPS.');
+ const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+ return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function storagePathFromPublicUrl(url){
+ const marker='/storage/v1/object/public/islam-media/';
+ const i=(url||'').indexOf(marker);
+ return i>=0?decodeURIComponent(url.slice(i+marker.length)):null;
+}
+async function removeUploadedFile(url){
+ const path=storagePathFromPublicUrl(url);
+ if(path){const {error}=await db.storage.from('islam-media').remove([path]);if(error)console.warn('تعذر تنظيف ملف مكرر من التخزين:',error.message)}
+}
+async function publishPost(){
+ if(publishInProgress)return toast('جاري نشر المحتوى، انتظر قليلاً...');
+ const caption=$('postCaption').value.trim(),files=[...$('postFile').files],btn=$('publishPostBtn'),kind=$('publishType').value;
+ if(!currentUser)return toast('سجّل الدخول أولاً');
+ if(!files.length)return toast('اختر فيديو أو ملفاً صوتياً للنشر');
+ if(files.length>20)return toast('يمكن اختيار 20 ملفاً كحد أقصى في المرة الواحدة');
+ if(kind==='reel'&&files.some(f=>!f.type.startsWith('video/')))return toast('الريلز يحتاج إلى ملفات فيديو فقط');
+ if(kind==='nasheed'&&files.some(f=>!isAudioOrVideo(f)))return toast('اختر ملفات صوتية أو فيديو نشيد فقط');
+ if(!['reel','nasheed'].includes(kind))return toast('نوع المحتوى غير مدعوم؛ اختر ريلز أو نشيداً');
+ if(files.some(f=>f.size>50*1024*1024))return toast('حجم كل ملف يجب ألا يتجاوز 50 ميغابايت');
+ publishInProgress=true;
+ const folder=kind==='nasheed'?'nasheeds':'posts';
+ const targets=files.length?files:[null];
+ let done=0,duplicates=0;const failures=[],batchHashes=new Set();
+ try{
+  for(let i=0;i<targets.length;i++){
+   const file=targets[i];
+   if(btn){btn.disabled=true;btn.textContent=`جارٍ التحقق والنشر ${i+1} من ${targets.length}...`;}
+   try{
+    let url=null,type=null,hash=null;
+    if(file){
+     hash=await fileSha256(file);
+     if(batchHashes.has(hash)){duplicates++;continue;}
+     batchHashes.add(hash);
+     const {data:existing,error:checkError}=await db.from('posts').select('id').eq('user_id',currentUser.id).eq('media_hash',hash).limit(1).maybeSingle();
+     if(checkError)throw new Error(checkError.message.includes('media_hash')?'يلزم تشغيل كود SQL المرفق مرة واحدة لتفعيل منع تكرار المقاطع.':checkError.message);
+     if(existing){duplicates++;continue;}
+     url=await uploadFile(file,folder);type=normalizedMime(file);
+    }
+    const payload={user_id:currentUser.id,caption:caption||(file?file.name:''),media_url:url,media_type:type,content_type:kind,media_hash:hash};
+    const {error}=await db.from('posts').insert(payload);
+    if(error){if(url)await removeUploadedFile(url);if(error.code==='23505'){duplicates++;continue;}throw error;}
+    done++;
+   }catch(fileError){failures.push((file?.name||'محتوى نصي')+': '+(fileError.message||fileError));}
+  }
+  if(done>0||(!files.length&&failures.length===0)){
+   $('postCaption').value='';$('postFile').value='';$('publishPreview').innerHTML='';$('publishType').value='reel';updatePublishAccept();
+   if(kind==='nasheed'){showPage('nasheeds');await loadNasheeds();}
+   else showPage(kind==='reel'?'reels':'home');
+  }
+  if(failures.length)toast(`نُشر ${done}، تم تجاوز ${duplicates} مكرر، وفشل ${failures.length}. أول خطأ: ${failures[0]}`);
+  else if(duplicates&&done)toast(`تم نشر ${done} بنجاح، وتم منع ${duplicates} نسخة مكررة ✓`);
+  else if(duplicates&&!done)toast('هذا المقطع مقطع مسبقاً في حسابك؛ لم ننشر نسخة ثانية ✓');
+  else toast(targets.length>1?`تم نشر ${done} ملفات بنجاح ✓`:(kind==='nasheed'?'تم نشر النشيد بنجاح 🎵':'تم نشر المحتوى بنجاح ✓'));
+ }finally{
+  publishInProgress=false;
+  if(btn){btn.disabled=false;btn.textContent='نشر الآن'}
+ }
+}
+
+async function loadProfile(){
+ if(!currentUser)return;myProfileTab='posts';$('myPostsTab')?.classList.remove('secondary');$('myVideosTab')?.classList.add('secondary');$('myRepostsTab')?.classList.add('secondary');
+ const [{data:p,error:profileError},{count:pc,error:countError},{count:followers,error:followersError},{count:following,error:followingError},{data:posts,error:postsError}]=await Promise.all([
+  db.from('profiles').select('*').eq('id',currentUser.id).maybeSingle(),
+  db.from('posts').select('id',{count:'exact',head:true}).eq('user_id',currentUser.id),
+  db.from('follows').select('id',{count:'exact',head:true}).eq('following_id',currentUser.id),
+  db.from('follows').select('id',{count:'exact',head:true}).eq('follower_id',currentUser.id),
+  db.from('posts').select('id,caption,media_url,media_type,content_type,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false})
+ ]);
+ if(profileError)return toast('تعذر تحميل الملف الشخصي: '+profileError.message);
+ if(postsError){$('myPosts').innerHTML=`<div class="empty">تعذر تحميل مقاطعك: ${safeText(postsError.message)}</div>`;return}
+ if(p)currentProfile=p;
+ $('myProfile').innerHTML=`<div class="profile-head">${avatarHTML(currentProfile,76)}<div><b>${safeText(currentProfile?.display_name||'مستخدم')} ${verifiedBadge(currentProfile)}</b><div class="small muted">${safeText(currentProfile?.bio||'أهلاً بك في إسلام وايت')}</div></div></div><div class="stats"><div><strong>${pc||0}</strong><span class="small muted">مقاطع</span></div><div><strong>${followers||0}</strong><span class="small muted">متابعون</span></div><div><strong>${following||0}</strong><span class="small muted">يتابع</span></div></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn" style="flex:1" onclick="shareAccount()">↗ مشاركة الحساب</button><button class="btn secondary" style="flex:1" onclick="editProfile()">✏️ تعديل الحساب</button></div>`;
+ const rows=posts||[];
+ if(!rows.length){$('myPosts').innerHTML='<div class="empty" style="grid-column:1/-1">لم تنشر أي مقاطع بعد.</div>';return}
+ $('myPosts').innerHTML=rows.map(post=>{
+  let media='';
+  if(post.media_url&&post.media_type?.startsWith('video/'))media=`<video class="profile-post-media" src="${safeText(post.media_url)}" controls playsinline preload="metadata"></video>`;
+  else if(post.media_url&&post.media_type?.startsWith('audio/'))media=`<div class="profile-post-text"><div>🎵<br>نشيد صوتي<audio src="${safeText(post.media_url)}" controls style="width:100%;margin-top:8px"></audio></div></div>`;
+  else if(post.media_url)media=`<img class="profile-post-media" src="${safeText(post.media_url)}" alt="محتوى مقطع" loading="lazy">`;
+  else media=`<div class="profile-post-text">${safeText(post.caption||'☪')}</div>`;
+  const typeLabel=post.content_type==='reel'?'ريلز':post.content_type==='nasheed'?'نشيد':'مقطع';
+  return `<article class="profile-post-item" data-profile-post="${safeText(post.id)}">${media}<div class="profile-post-actions"><button type="button" onclick="editPost('${safeText(post.id)}')">✏️ تعديل</button><button type="button" class="profile-delete" onclick="deletePost('${safeText(post.id)}')">🗑 حذف</button></div><div class="small muted" style="padding:0 7px 6px;text-align:center">${typeLabel}</div></article>`;
+ }).join('');
+}
+async function shareAccount(){
+ if(!currentUser)return toast('سجل الدخول أولاً');
+ const url=location.href.split('#')[0]+'#user='+encodeURIComponent(currentUser.id);
+ const title='حسابي على إسلام وايت';
+ const text='تابع حسابي على إسلام وايت';
+ try{
+  if(navigator.share){
+   await navigator.share({title,text,url});
+  }else if(navigator.clipboard?.writeText){
+   await navigator.clipboard.writeText(url);
+   toast('تم نسخ رابط حسابك');
+  }else{
+   const box=document.createElement('textarea');box.value=url;document.body.appendChild(box);box.select();
+   const ok=document.execCommand('copy');box.remove();
+   toast(ok?'تم نسخ رابط حسابك':'تعذّر نسخ الرابط');
+  }
+ }catch(e){if(e.name!=='AbortError')toast('تعذرت مشاركة الحساب');}
+}
+function editProfile(){$('editName').value=currentProfile?.display_name||'';$('editBio').value=currentProfile?.bio||'';$('avatarFile').value='';$('editModal').classList.remove('hidden')}
+function closeEdit(){$('editModal').classList.add('hidden')}
+async function saveProfile(){const display_name=$('editName').value.trim(),bio=$('editBio').value.trim(),file=$('avatarFile').files[0];if(!display_name)return toast('اكتب الاسم الظاهر');let avatar_url=currentProfile?.avatar_url||null;if(file){if(!file.type.startsWith('image/')||file.size>5*1024*1024)return toast('الصورة يجب أن تكون أقل من 5 ميغابايت');try{avatar_url=await uploadFile(file,'avatars')}catch(e){return toast(e.message)}}const {data,error}=await db.from('profiles').update({display_name,bio,avatar_url}).eq('id',currentUser.id).select().single();if(error)return toast(error.message);currentProfile=data;closeEdit();loadProfile();toast('تم تحديث الملف الشخصي')}
+let profileOwner=null,profileName='',profileTab='posts',profileItems=[];
+let myProfileTab='posts';
+async function switchMyProfileTab(tab){myProfileTab=tab;$('myPostsTab')?.classList.toggle('secondary',tab!=='posts');$('myVideosTab')?.classList.toggle('secondary',tab!=='videos');$('myRepostsTab')?.classList.toggle('secondary',tab!=='reposts');if(tab==='posts'){loadProfile();return;}const box=$('myPosts');box.innerHTML='<div class="empty" style="grid-column:1/-1">جارٍ التحميل...</div>';let items=[];if(tab==='videos'){const {data,error}=await db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at').eq('user_id',currentUser.id).like('media_type','video/%').order('created_at',{ascending:false}).limit(200);if(error){box.innerHTML='<div class="empty">'+safeText(error.message)+'</div>';return;}items=data||[];}else{const {data,error}=await db.from('posts').select('shared_post_id,created_at').eq('user_id',currentUser.id).not('shared_post_id','is',null).order('created_at',{ascending:false}).limit(200);if(error){box.innerHTML='<div class="empty">'+safeText(error.message)+'</div>';return;}const ids=[...new Set((data||[]).map(x=>x.shared_post_id))];items=await fetchPostsByIds(ids);}if(!items.length){box.innerHTML='<div class="empty" style="grid-column:1/-1">'+(tab==='videos'?'لا توجد فيديوهات في حسابك بعد.':'لم تقم بإعادة نشر أي محتوى بعد.')+'</div>';return;}box.innerHTML=items.map(p=>{const media=p.media_url?(p.media_type?.startsWith('video/')?`<video class="profile-post-media" src="${safeText(p.media_url)}" muted playsinline></video>`:p.media_type?.startsWith('audio/')?'<div class="profile-post-text">🎵 نشيد صوتي</div>':`<img class="profile-post-media" src="${safeText(p.media_url)}" alt="">`):`<div class="profile-post-text">${safeText((p.caption||'☪').slice(0,80))}</div>`;const owner=tab==='reposts'?`<button onclick="openPublicProfile('${safeText(p.user_id)}')">الناشر</button>`:'';const remove=tab==='reposts'?`<button class="profile-delete" onclick="removeMyRepost('${safeText(p.id)}')">إزالة</button>`:`<button onclick="openStats('${safeText(p.id)}')">إحصائيات</button>`;return `<article class="profile-post-item">${media}<div class="profile-post-actions">${owner}${remove}</div><div class="small muted" style="padding:4px;text-align:center">${safeText(p.__owner|| (p.content_type==='reel'?'ريلز':'فيديو'))}</div></article>`}).join('');}
+async function removeMyRepost(originalId){const {error}=await db.from('posts').delete().eq('user_id',currentUser.id).eq('shared_post_id',originalId);if(error)return toast(error.message);myReposts.delete(originalId);toast('تمت إزالة إعادة النشر');switchMyProfileTab('reposts');}
+
+function verifiedBadge(p){return p?.is_verified?'<span class="verified" title="حساب موثّق">✓</span>':''}
+async function openPublicProfile(id){
+ if(!id)return;
+ if(id===currentUser?.id){closePublicProfile();showPage('profile');return}
+ profileOwner=id;profileTab='posts';
+ $('publicProfileModal').classList.remove('hidden');
+ $('publicProfileContent').innerHTML='<div class="empty">جارٍ تحميل الملف الشخصي...</div>';
+ await renderPublicProfile();
+}
+function setProfileTab(t){profileTab=t;renderPublicProfile()}
+async function renderPublicProfile(){
+ const id=profileOwner,box=$('publicProfileContent');if(!id)return;
+ const [{data:p,error},{data:posts,error:pe},{count:followers},{count:following},{data:rel}]=await Promise.all([
+  db.from('profiles').select('id,display_name,avatar_url,bio,is_verified').eq('id',id).maybeSingle(),
+  db.from('posts').select('id,caption,media_url,media_type,content_type,created_at').eq('user_id',id).order('created_at',{ascending:false}).limit(300),
+  db.from('follows').select('id',{count:'exact',head:true}).eq('following_id',id),
+  db.from('follows').select('id',{count:'exact',head:true}).eq('follower_id',id),
+  db.from('follows').select('follower_id').eq('follower_id',currentUser.id).eq('following_id',id).maybeSingle()
+ ]);
+ if(error||!p){box.innerHTML='<div class="empty">تعذر تحميل الملف الشخصي</div>';return}
+ if(pe){box.innerHTML=`<div class="empty">${safeText(pe.message)}</div>`;return}
+ profileName=p.display_name||'مستخدم';
+ const all=posts||[];
+ const groups={
+  posts:all.filter(x=>x.content_type!=='reel'&&x.content_type!=='nasheed'),
+  reels:all.filter(x=>x.content_type==='reel'),
+  nasheeds:all.filter(x=>x.content_type==='nasheed')
+ };
+ profileItems=groups[profileTab];
+ const tabBtn=(t,label)=>`<button class="btn ${profileTab===t?'':'secondary'}" onclick="setProfileTab('${t}')">${label} (${groups[t].length})</button>`;
+ const cell=(x,i)=>{
+  const url=safeUrl(x.media_url);let inner;
+  if(!url)inner=`<div class="pgtext">${safeText((x.caption||'☪').slice(0,140))}</div>`;
+  else if(x.media_type?.startsWith('video/'))inner=`<video src="${safeText(url)}" muted playsinline preload="none" poster="" loading="lazy"></video><span class="pgicon">▶</span>`;
+  else if(x.media_type?.startsWith('audio/'))inner=`<div class="pgtext">♫<br>نشيد</div>`;
+  else inner=`<img src="${safeText(url)}" alt="" loading="lazy">`;
+  return `<button class="pgcell" onclick="openItemViewer(${i})">${inner}</button>`;
+ };
+ box.innerHTML=`
+  <div class="profile-head">${avatarHTML(p,76)}<div><b>${safeText(profileName)} ${verifiedBadge(p)}</b><div class="small muted">${safeText(p.bio||'')}</div></div></div>
+  <div class="stats"><div><strong>${all.length}</strong><span class="small muted">مقاطع</span></div><div><strong>${followers||0}</strong><span class="small muted">متابعون</span></div><div><strong>${following||0}</strong><span class="small muted">يتابع</span></div></div>
+  <div class="row"><button class="btn ${rel?'secondary':''}" onclick="toggleFollow('${id}',${!!rel})">${rel?'إلغاء المتابعة':'متابعة'}</button><button class="btn secondary" onclick="closePublicProfile();openChat('${id}')">رسالة</button></div>
+  <div class="row" style="flex-wrap:wrap;margin-top:14px">${tabBtn('posts','المقاطع')}${tabBtn('reels','الريلز')}${tabBtn('nasheeds','الأناشيد')}</div>
+  ${profileItems.length?`<div class="pggrid">${profileItems.map(cell).join('')}</div>`:'<div class="empty">لا يوجد محتوى في هذا القسم بعد.</div>'}`;
+}
+async function openItemViewer(i){
+ const x=profileItems[i];if(!x)return;
+ const url=safeUrl(x.media_url),isVideo=!!x.media_type?.startsWith('video/');
+ const [{data:owner},{count:likesCount},{count:commentsCount},{data:myLike},{data:followRel}]=await Promise.all([
+  db.from('profiles').select('id,display_name,avatar_url,is_verified').eq('id',x.user_id).maybeSingle(),
+  db.from('likes').select('id',{count:'exact',head:true}).eq('post_id',x.id),
+  db.from('comments').select('id',{count:'exact',head:true}).eq('post_id',x.id),
+  currentUser?db.from('likes').select('id').eq('post_id',x.id).eq('user_id',currentUser.id).maybeSingle():Promise.resolve({data:null}),
+  currentUser&&x.user_id!==currentUser.id?db.from('follows').select('follower_id').eq('follower_id',currentUser.id).eq('following_id',x.user_id).maybeSingle():Promise.resolve({data:null})
+ ]);
+ const prof=owner||{display_name:x.__owner||profileName};
+ const media=url?(isVideo?`<video id="itemViewVideo" src="${safeText(url)}" controls autoplay playsinline preload="metadata" style="width:100%"></video>`:x.media_type?.startsWith('audio/')?`<audio src="${safeText(url)}" controls autoplay style="width:100%"></audio>`:`<img src="${safeText(url)}" alt="" loading="eager">`):'<div class="pgtext">لا يوجد ملف وسائط</div>';
+ const liked=!!myLike;
+ $('itemOwner').textContent=prof.display_name||'مستخدم';
+ $('itemBody').innerHTML=`<div class="item-view-media">${media}</div>
+ <div class="item-view-owner"><div onclick="openPublicProfile('${safeText(x.user_id)}')" style="cursor:pointer">${avatarHTML(prof,42)}</div><div class="grow" onclick="openPublicProfile('${safeText(x.user_id)}')" style="cursor:pointer"><b>${safeText(prof.display_name||'مستخدم')} ${verifiedBadge(prof)}</b><div class="small muted">${new Date(x.created_at).toLocaleString('ar')}</div></div>${currentUser&&x.user_id!==currentUser.id?`<button class="btn secondary" onclick="toggleFollow('${safeText(x.user_id)}',${!!followRel})">${followRel?'إلغاء المتابعة':'متابعة'}</button>`:''}</div>
+ <div class="item-view-actions"><button data-like-post="${safeText(x.id)}" data-liked="${liked}" class="${liked?'liked':''}" onclick="toggleLike('${safeText(x.id)}')"><strong>${liked?'♥':'♡'}</strong> إعجاب (<span class="like-count">${likesCount||0}</span>)</button><button onclick="openComments('${safeText(x.id)}')">💬 التعليقات (${commentsCount||0})</button><button onclick="shareReel('${safeText(x.id)}')">↗ مشاركة</button><button data-save-post="${safeText(x.id)}" onclick="toggleSave('${safeText(x.id)}')">🔖 حفظ</button>${currentUser&&x.user_id===currentUser.id?`<button onclick="openStats('${safeText(x.id)}')">📊 الإحصائيات</button>`:''}</div>
+ ${isVideo?`<div class="item-speed"><span>سرعة التشغيل</span><select id="itemPlaybackSpeed" onchange="setItemPlaybackSpeed(this.value)"><option value="0.5">0.5× بطيء جداً</option><option value="0.75">0.75× بطيء</option><option value="1" selected>1× عادي</option><option value="1.25">1.25×</option><option value="1.5">1.5× سريع</option><option value="1.75">1.75×</option><option value="2">2× سريع جداً</option></select></div>`:''}
+ ${x.caption?`<p class="item-caption"><b>${safeText(prof.display_name||'مستخدم')}</b> ${safeText(x.caption)}</p>`:''}`;
+ $('itemViewer').classList.remove('hidden');
+}
+function setItemPlaybackSpeed(rate){const v=$('itemViewVideo');if(v){v.playbackRate=Number(rate)||1;toast('سرعة التشغيل '+(Number(rate)||1)+'×')}}
+function closeItemViewer(){const v=$('itemViewVideo');if(v)v.pause();$('itemViewer').classList.add('hidden');$('itemBody').innerHTML=''}
+function closePublicProfile(){profileOwner=null;$('publicProfileModal').classList.add('hidden')}
+async function searchUsers(){const q=$('searchInput').value.trim();if(!q)return;const box=$('searchResults');box.innerHTML='<div class="empty">جارٍ البحث...</div>';const {data,error}=await db.from('profiles').select('id,display_name,avatar_url,bio,is_verified').ilike('display_name','%'+q.replace(/[%_,()]/g,'')+'%').neq('id',currentUser.id).limit(25);if(error){box.textContent=error.message;return}if(!data?.length){box.innerHTML='<div class="empty">لا توجد نتائج</div>';return}const {data:followData}=await db.from('follows').select('following_id').eq('follower_id',currentUser.id);const followed=new Set((followData||[]).map(x=>x.following_id));box.innerHTML=data.map(p=>`<div class="card userline">${avatarHTML(p)}<div class="grow" onclick="openPublicProfile('${p.id}')" style="cursor:pointer"><b>${safeText(p.display_name)} ${verifiedBadge(p)}</b><div class="small muted">${safeText(p.bio||'')}</div></div><button class="btn secondary" onclick="toggleFollow('${p.id}',${followed.has(p.id)})">${followed.has(p.id)?'إلغاء المتابعة':'متابعة'}</button><button class="btn" onclick="openChat('${p.id}')">رسالة</button></div>`).join('')}
+async function toggleFollow(id,following){const r=following?await db.from('follows').delete().eq('follower_id',currentUser.id).eq('following_id',id):await db.from('follows').insert({follower_id:currentUser.id,following_id:id});if(r.error)toast(r.error.message);else{toast(following?'تم إلغاء المتابعة':'أصبحت تتابع هذا المستخدم');searchUsers();if(profileOwner)renderPublicProfile()}}
+async function loadReels(){
+ const box=$('reelsFeed');if(reelsObserver){reelsObserver.disconnect();reelsObserver=null}box.innerHTML='<div class="empty">جارٍ تحميل الريلز...</div>';
+ const {data,error}=await db.from('posts').select('id,user_id,caption,media_url,media_type,created_at,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').like('media_type','video/%').order('created_at',{ascending:false}).limit(150);
+ if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
+ const vids=(data||[]).filter(p=>p.media_url);if(!vids.length){box.innerHTML='<div class="empty">لا توجد مقاطع فيديو بعد. انشر فيديو ليظهر هنا.</div>';return}
+ const ids=vids.map(v=>v.id);const [{data:likes},{data:comments},{data:views},{data:follows}]=await Promise.all([
+  db.from('likes').select('post_id,user_id').in('post_id',ids),
+  db.from('comments').select('post_id').in('post_id',ids),
+  currentUser?db.from('post_views').select('post_id').eq('viewer_id',currentUser.id).in('post_id',ids):Promise.resolve({data:[]}),
+  currentUser?db.from('follows').select('following_id').eq('follower_id',currentUser.id):Promise.resolve({data:[]})
+ ]);
+ const likeRows=likes||[],commentRows=comments||[],viewed=new Set((views||[]).map(x=>x.post_id)),following=new Set((follows||[]).map(x=>x.following_id));
+ const counts=arr=>arr.reduce((m,x)=>{m[x.post_id]=(m[x.post_id]||0)+1;return m},{});
+ const lc=counts(likeRows),ccount=counts(commentRows),now=Date.now();
+ const ranked=vids.map(p=>{const hours=Math.max(0,(now-new Date(p.created_at).getTime())/3600000);let score=20*Math.exp(-hours/48)+Math.min(30,(lc[p.id]||0)*2+(ccount[p.id]||0)*3);if(following.has(p.user_id))score+=24;if(p.is_featured)score+=25;if(viewed.has(p.id))score-=75;return {p,score}}).sort((a,b)=>b.score-a.score||new Date(b.p.created_at)-new Date(a.p.created_at));
+ const reelPool=[...ranked],reelRanked=[];let lastCreator=null,creatorStreak=0;while(reelPool.length){let i=reelPool.findIndex(x=>x.p.user_id!==lastCreator||creatorStreak<2);if(i<0)i=0;const x=reelPool.splice(i,1)[0];reelRanked.push(x.p);if(x.p.user_id===lastCreator)creatorStreak++;else{lastCreator=x.p.user_id;creatorStreak=1;}}
+ const orderedReels=reelRanked;
+ box.innerHTML=orderedReels.map(p=>{const prof=p.profiles||{},ls=likeRows.filter(x=>x.post_id===p.id),liked=!!currentUser&&ls.some(x=>x.user_id===currentUser.id),cc=ccount[p.id]||0;return `<article class="reel" data-reel="${p.id}"><video class="reel-video" src="${safeText(p.media_url)}" playsinline loop preload="metadata" onclick="toggleReelPlayback(this)" ondblclick="event.preventDefault();event.stopPropagation();likeFromDoubleTap('${p.id}',this)"></video><button class="reel-sound-hint hidden" onclick="enableReelSound(this)">اضغط لتشغيل الصوت 🔊</button><div class="reel-info"><div class="row" onclick="openPublicProfile('${p.user_id}')" style="cursor:pointer"><div>${avatarHTML(prof,36)}</div><div><b>${safeText(prof.display_name||'مستخدم')} ${verifiedBadge(prof)}</b><div class="small">${new Date(p.created_at).toLocaleDateString('ar')}</div></div></div><p class="reel-caption">${clampText(p.caption||'')}</p><div class="actions"><button data-like-post="${p.id}" data-liked="${liked}" class="${liked?'liked':''}" onclick="toggleLike('${p.id}')"><strong>${liked?'♥':'♡'}</strong><span class="like-count">${ls.length}</span></button><button onclick="openComments('${p.id}')"><strong>▢</strong><span id="comment-count-${p.id}">${cc}</span></button><button onclick="shareReel('${p.id}')"><strong>↗</strong><span>مشاركة</span></button><button onclick="toggleReelMute(this)"><strong>♫</strong><span>الصوت</span></button><button data-repost="${p.id}" class="${myReposts.has(p.id)?'liked':''}" onclick="toggleRepost('${p.id}')"><strong>🔁</strong><span>${myReposts.has(p.id)?'أُعيد':'إعادة نشر'}</span></button><button data-save-post="${p.id}" class="${isSaved(p.id)?'liked':''}" onclick="toggleSave('${p.id}')"><strong>🔖</strong><span>${isSaved(p.id)?'محفوظ':'حفظ'}</span></button>${currentUser&&p.user_id===currentUser.id?`<button onclick="openStats('${p.id}')"><strong>📊</strong><span>إحصائيات</span></button>`:''}</div></div></article>`}).join('');
+ const videos=[...box.querySelectorAll('.reel-video')];
+ if('IntersectionObserver' in window){reelsObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{const v=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>=.65){recordView(v.closest('.reel')?.dataset.reel)}if(entry.isIntersecting&&entry.intersectionRatio>=.65&&localStorage.getItem('islamwhite-autoplay')!=='off'){videos.forEach(other=>{if(other!==v)other.pause()});v.play().catch(()=>{})}else v.pause()})},{threshold:[0,.35,.65,1]});videos.forEach(v=>reelsObserver.observe(v))}
+}
+function toggleReelPlayback(video){if(video.paused){video.muted=false;video.play().catch(()=>{video.muted=true;video.play().catch(()=>{});const h=video.closest('.reel').querySelector('.reel-sound-hint');if(h)h.classList.remove('hidden')})}else video.pause()}
+function enableReelSound(button){const video=button.closest('.reel').querySelector('video');video.muted=false;video.play().catch(()=>{});button.classList.add('hidden')}
+function toggleReelMute(button){const video=button.closest('.reel').querySelector('video');video.muted=!video.muted;if(!video.muted)video.play().catch(()=>{});button.innerHTML=video.muted?'<strong>♫</strong><span>الصوت</span>':'<strong>🔊</strong><span>كتم</span>'}
+async function shareReel(id){const url=location.href.split('#')[0]+'#reel-'+id;try{if(navigator.share)await navigator.share({title:'إسلام وايت',text:'شاهد هذا المقطع على إسلام وايت',url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);toast('تم نسخ رابط الصفحة')}else toast('المشاركة غير مدعومة على هذا الجهاز')}catch(e){if(e.name!=='AbortError')toast('تعذرت المشاركة')}}
+async function loadNasheeds(searchText=''){
+ const box=$('nasheedsFeed');
+ box.innerHTML='<div class="empty">جارٍ تحميل الأناشيد...</div>';
+ let nasheedQuery=db.from('posts').select('id,user_id,caption,media_url,media_type,created_at,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','nasheed');if(searchText)nasheedQuery=nasheedQuery.ilike('caption','%'+searchText.replace(/[%_,()]/g,'')+'%');const {data,error}=await nasheedQuery.order('created_at',{ascending:false}).limit(100);
+ if(error){box.innerHTML=`<div class="empty">تعذر تحميل الأناشيد: ${safeText(error.message)}<br><span class="small">إذا ظهر خطأ content_type شغّل كود تحديث عمود نوع المحتوى في Supabase.</span></div>`;return}
+ if(!data?.length){nasheedQueue=[];box.innerHTML='<div class="empty">لا توجد أناشيد بعد. يمكنك إضافة أول نشيد من صفحة النشر 🎵</div>';return}
+ nasheedQueue=data.filter(p=>{const mt=(p.media_type||'').toLowerCase(),u=(p.media_url||'').toLowerCase();return mt.startsWith('audio/')||/\.(m4a|mp3|wav|ogg|aac|flac)(\?|$)/.test(u)}).map(p=>({url:p.media_url,title:p.caption||'نشيد'}));
+ box.innerHTML=data.map(p=>{
+  const prof=p.profiles||{},mime=(p.media_type||'').toLowerCase(),url=(p.media_url||'').toLowerCase();
+  const isVideo=mime.startsWith('video/')||/\.(mp4|webm|mov|m4v)(\?|$)/.test(url);
+  const isAudio=mime.startsWith('audio/')||/\.(m4a|mp3|wav|ogg|aac|flac)(\?|$)/.test(url);
+  const media=isVideo?`<video class="postmedia" controls playsinline preload="metadata" src="${safeText(p.media_url)}"></video>`:isAudio?`<button class="btn" style="width:100%;margin-top:8px" onclick="playNasheed('${safeText(p.media_url)}','${safeText(p.caption||'نشيد')}')">▶ تشغيل النشيد</button>`:'<div class="hint">تعذر تحديد نوع ملف النشيد.</div>';
+  return `<article class="card nasheed-card"><div style="flex:1;min-width:0"><div class="row" onclick="openPublicProfile('${p.user_id}')" style="cursor:pointer">${avatarHTML(prof,38)}<div><b>${safeText(prof.display_name||'مستخدم')}</b><div class="small muted">${new Date(p.created_at).toLocaleDateString('ar')}</div></div></div><p>${clampText(p.caption||'نشيد')}</p>${media}${currentUser&&p.user_id===currentUser.id?`<button class="btn danger" style="margin-top:8px" onclick="deletePost('${p.id}')">حذف النشيد</button>`:''}</div></article>`;
+ }).join('');
+}
+
+let nasheedAudio=null, playerSeeking=false, nasheedQueue=[], nasheedQueueIndex=-1;
+function fmtAudioTime(s){if(!Number.isFinite(s))return '0:00';const m=Math.floor(s/60),sec=Math.floor(s%60);return m+':'+String(sec).padStart(2,'0')}
+function playNasheed(url,title){
+ const safe=safeUrl(url);if(!safe)return toast('رابط النشيد غير صالح');
+ const found=nasheedQueue.findIndex(x=>safeUrl(x.url)===safe);if(found>=0)nasheedQueueIndex=found;
+ if(!nasheedAudio){
+  nasheedAudio=new Audio();nasheedAudio.preload='metadata';
+  nasheedAudio.addEventListener('timeupdate',()=>{if(!$('playerSeek'))return;$('playerCurrent').textContent=fmtAudioTime(nasheedAudio.currentTime);if(!playerSeeking&&Number.isFinite(nasheedAudio.duration)&&nasheedAudio.duration>0)$('playerSeek').value=Math.round(nasheedAudio.currentTime/nasheedAudio.duration*1000)});
+  nasheedAudio.addEventListener('loadedmetadata',()=>{$('playerDuration').textContent=fmtAudioTime(nasheedAudio.duration)});
+  nasheedAudio.addEventListener('ended',()=>{if(nasheedQueueIndex>=0&&nasheedQueueIndex<nasheedQueue.length-1)nextNasheed();else{$('playerToggle').textContent='▶ تشغيل';$('playerSeek').value=0}});
+  nasheedAudio.addEventListener('play',()=>{$('playerToggle').textContent='Ⅱ إيقاف مؤقت'});
+  nasheedAudio.addEventListener('pause',()=>{$('playerToggle').textContent='▶ تشغيل'});
+ }
+ if(nasheedAudio.src!==safe){nasheedAudio.src=safe;$('playerSeek').value=0;$('playerCurrent').textContent='0:00';$('playerDuration').textContent='0:00'}
+ $('playerTitle').textContent=title||'نشيد';$('nasheedPlayer').classList.remove('hidden');
+ nasheedAudio.play().catch(()=>toast('اضغط تشغيل للسماح بتشغيل النشيد'));
+}
+function playQueueItem(index){
+ if(index<0||index>=nasheedQueue.length)return toast('لا يوجد نشيد آخر في قائمة التشغيل');
+ nasheedQueueIndex=index;const item=nasheedQueue[index];playNasheed(item.url,item.title);
+}
+function nextNasheed(){if(nasheedQueueIndex<0)return toast('اختر نشيداً أولاً');playQueueItem(nasheedQueueIndex+1)}
+function previousNasheed(){if(nasheedQueueIndex<0)return toast('اختر نشيداً أولاً');if(nasheedAudio&&nasheedAudio.currentTime>3){nasheedAudio.currentTime=0;return}playQueueItem(nasheedQueueIndex-1)}
+function toggleNasheedPlayer(){if(!nasheedAudio)return;if(nasheedAudio.paused)nasheedAudio.play().catch(()=>{});else nasheedAudio.pause()}
+function seekNasheedPlayer(value){if(!nasheedAudio||!Number.isFinite(nasheedAudio.duration))return;playerSeeking=true;nasheedAudio.currentTime=nasheedAudio.duration*(Number(value)/1000);$('playerCurrent').textContent=fmtAudioTime(nasheedAudio.currentTime);playerSeeking=false}
+function closeNasheedPlayer(){if(nasheedAudio){nasheedAudio.pause();nasheedAudio=null}$('nasheedPlayer').classList.add('hidden')}
+function searchPosts(){loadFeed(($('postsSearchInput')?.value||'').trim())}
+function clearPostsSearch(){if($('postsSearchInput'))$('postsSearchInput').value='';loadFeed('')}
+function searchNasheeds(){loadNasheeds(($('nasheedSearchInput')?.value||'').trim())}
+function clearNasheedSearch(){if($('nasheedSearchInput'))$('nasheedSearchInput').value='';loadNasheeds('')}
+
+function createStory(){$('storyFile').click()}
+async function uploadStoryFile(input){const file=input.files[0];input.value='';if(!file)return;if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))return toast('اختر صورة أو فيديو');if(file.size>30*1024*1024)return toast('حجم القصة يجب ألا يتجاوز 30 ميغابايت');try{const media_url=await uploadFile(file,'stories');const {error}=await db.from('stories').insert({user_id:currentUser.id,media_url,media_type:file.type});if(error)toast('لم يتم حفظ القصة: '+error.message);else{toast('تم نشر القصة لمدة 24 ساعة');loadStories()}}catch(e){toast('فشل رفع القصة: '+e.message)}}
+async function loadStories(){if(!currentUser)return;const {data,error}=await db.from('stories').select('id,user_id,media_url,media_type,created_at,profiles(display_name,avatar_url)').gt('created_at',new Date(Date.now()-86400000).toISOString()).order('created_at',{ascending:false}).limit(60);const row=$('storiesRow');if(error){row.innerHTML='<span class="small muted">أضف جدول القصص من كود SQL الإضافي</span>';return}row.innerHTML=`<div class="story" onclick="createStory()"><div class="avatar">＋</div>قصتك</div>`+(data||[]).map(s=>`<div class="story" onclick="viewStory('${s.id}','${safeText(s.media_url)}','${safeText(s.media_type)}','${safeText(s.profiles?.display_name||'مستخدم')}')">${avatarHTML(s.profiles,58)}${safeText(s.profiles?.display_name||'مستخدم')}</div>`).join('')}
+function viewStory(id,url,type,name){$('storyOwner').textContent=name;$('storyMedia').innerHTML=type?.startsWith('video/')?`<video src="${safeText(url)}" controls autoplay playsinline></video>`:`<img src="${safeText(url)}" alt="قصة">`;$('storyViewer').classList.remove('hidden')}
+function closeStory(){$('storyViewer').classList.add('hidden');$('storyMedia').innerHTML=''}
+async function loadChatList(){const box=$('chatList');box.innerHTML='<div class="empty">جارٍ تحميل المحادثات...</div>';const {data,error}=await db.from('messages').select('sender_id,receiver_id,body,created_at').or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order('created_at',{ascending:false}).limit(100);if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}const ids=[...new Set((data||[]).map(m=>m.sender_id===currentUser.id?m.receiver_id:m.sender_id))];if(!ids.length){box.innerHTML='<div class="empty">لا توجد محادثات بعد. ابحث عن مستخدم لبدء محادثة.</div>';return}const {data:people}=await db.from('profiles').select('id,display_name,avatar_url,is_verified').in('id',ids);const map=new Map((people||[]).map(p=>[p.id,p]));box.innerHTML=ids.map(id=>{const p=map.get(id)||{display_name:'مستخدم'};const last=data.find(m=>m.sender_id===id||m.receiver_id===id);return `<div class="chat-item" onclick="openChat('${id}')">${avatarHTML(p)}<div><b>${safeText(p.display_name)}</b><div class="small muted">${safeText((last?.body||'').startsWith('[[ATTACHMENT]]')?'📎 مرفق':(last?.body||''))}</div></div></div>`}).join('')}
+async function openChat(id){const {data:p,error}=await db.from('profiles').select('id,display_name,avatar_url,is_verified').eq('id',id).single();if(error)return toast(error.message);activeChat=id;activeChatProfile=p;$('messagesRoot').classList.add('hidden');$('chatRoom').classList.remove('hidden');$('chatTitle').textContent=p.display_name;$('page-messages').classList.remove('hidden');await loadMessages()}
+function closeChat(){activeChat=null;activeChatProfile=null;$('chatRoom').classList.add('hidden');$('messagesRoot').classList.remove('hidden');loadChatList()}
+function messageBodyHTML(body){if(!body.startsWith('[[ATTACHMENT]]'))return safeText(body);try{const a=JSON.parse(body.slice(14)),su=safeUrl(a.url);if(!su)return 'مرفق غير صالح';const url=safeText(su),name=safeText(a.name||'ملف مرفق');let view='';if((a.type||'').startsWith('image/'))view=`<a href="${url}" target="_blank" rel="noopener"><img src="${url}" style="max-width:220px;max-height:240px;border-radius:12px;display:block" alt="مرفق"></a>`;else if((a.type||'').startsWith('video/'))view=`<video controls playsinline preload="metadata" src="${url}" style="width:min(260px,100%);max-height:300px;border-radius:12px"></video>`;else if((a.type||'').startsWith('audio/'))view=`<audio controls preload="none" src="${url}" style="width:min(260px,100%)"></audio>`;else view=`<a href="${url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">📎 ${name} · فتح الملف</a>`;return `<div>${view}<div class="small">${name}</div></div>`}catch(e){return 'مرفق'}}
+async function loadMessages(){if(!activeChat)return;const box=$('chatMessagesList');const {data,error}=await db.from('messages').select('*').or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${activeChat}),and(sender_id.eq.${activeChat},receiver_id.eq.${currentUser.id})`).order('created_at',{ascending:true}).limit(200);if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}box.innerHTML=(data||[]).map(m=>`<div class="bubble ${m.sender_id===currentUser.id?'mine':''}">${messageBodyHTML(m.body||'')}<div class="small" style="opacity:.7">${new Date(m.created_at).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})}</div></div>`).join('');box.scrollTop=box.scrollHeight}
+async function sendMessage(){const body=$('messageInput').value.trim();if(!body||!activeChat)return;const {error}=await db.from('messages').insert({sender_id:currentUser.id,receiver_id:activeChat,body});if(error)return toast(error.message);$('messageInput').value='';await loadMessages()}
+async function sendMessageFile(input){const file=input.files[0];input.value='';if(!file||!activeChat)return;if(file.size>50*1024*1024)return toast('حجم الملف يجب ألا يتجاوز 50 ميغابايت');try{toast('جارٍ رفع الملف...');const url=await uploadFile(file,'messages'),payload='[[ATTACHMENT]]'+JSON.stringify({url,name:file.name,type:normalizedMime(file)});const {error}=await db.from('messages').insert({sender_id:currentUser.id,receiver_id:activeChat,body:payload});if(error)throw error;await loadMessages();toast('تم إرسال المرفق ✓')}catch(e){toast('تعذر إرسال الملف: '+(e.message||e))}}
+
+
+let unreadCount=0;
+function setUnread(n){unreadCount=Math.max(0,n);const b=$('msgBadge');if(!b)return;b.textContent=unreadCount>99?'99+':unreadCount;b.classList.toggle('hidden',unreadCount===0)}
+function exitReels(){if(history.state?.reels)history.back();else showPage('home')}
+window.addEventListener('popstate',()=>{if(!$('page-reels').classList.contains('hidden'))showPage('home')});
+function burstHeart(el){const r=el.closest('.reel')||el.parentElement;const h=document.createElement('div');h.className='heart-burst';h.textContent='♥';r.appendChild(h);setTimeout(()=>h.remove(),850)}
+function likeFromDoubleTap(id,video){burstHeart(video);const btn=document.querySelector(`[data-like-post="${id}"]`);if(btn?.dataset.liked!=='true')toggleLike(id)}
+async function deleteComment(commentId,postId){
+ if(!currentUser)return;if(!confirm('حذف هذا التعليق؟'))return;
+ const {data,error}=await db.from('comments').delete().eq('id',commentId).eq('user_id',currentUser.id).select('id');
+ if(error)return toast(error.message);if(!data?.length)return toast('لا يمكنك حذف هذا التعليق');
+ const counter=$('comment-count-'+postId);if(counter)counter.textContent=Math.max(0,Number(counter.textContent||0)-1);
+ await loadComments(postId);toast('تم حذف التعليق');
+}
+const SAVE_KEY='islamwhite-saved';
+function savedIds(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'[]')}catch(e){return []}}
+function isSaved(id){return savedIds().includes(id)}
+function toggleSave(id){
+ const ids=savedIds(),i=ids.indexOf(id);
+ if(i>=0){ids.splice(i,1);toast('تمت الإزالة من المحفوظات')}else{ids.unshift(id);toast('تم الحفظ 🔖')}
+ localStorage.setItem(SAVE_KEY,JSON.stringify(ids));
+ const on=i<0;
+ document.querySelectorAll(`[data-save-post="${id}"]`).forEach(b=>{
+  b.classList.toggle('liked',on);
+  b.innerHTML=b.closest('.reel')?`<strong>🔖</strong><span>${on?'محفوظ':'حفظ'}</span>`:(on?'🔖 محفوظ':'🔖 حفظ');
+ });
+}
+async function openSaved(){
+ $('savedModal').classList.remove('hidden');
+ const box=$('savedList'),ids=savedIds();
+ if(!ids.length){box.innerHTML='<div class="empty">لا توجد مقاطع محفوظة بعد</div>';return}
+ box.innerHTML='<div class="empty">جارٍ التحميل...</div>';
+ const {data,error}=await db.from('posts').select('id,caption,media_url,media_type,content_type').in('id',ids);
+ if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
+ const map=new Map((data||[]).map(p=>[p.id,p]));
+ const html=ids.filter(i=>map.has(i)).map(i=>{
+  const p=map.get(i),url=safeUrl(p.media_url);
+  const media=url?(p.media_type?.startsWith('video/')?`<video class="postmedia" src="${safeText(url)}" controls playsinline preload="metadata"></video>`:`<img class="postmedia" src="${safeText(url)}" alt="" loading="lazy">`):`<p>${safeText(p.caption||'☪')}</p>`;
+  const kind=p.content_type==='reel'?'ريلز':p.content_type==='nasheed'?'نشيد':'مقطع';
+  return `<div class="card"><div class="row between"><span class="small muted">${kind}</span><button class="btn danger" onclick="toggleSave('${p.id}');openSaved()">إزالة</button></div>${media}${url&&p.caption?`<p>${safeText(p.caption)}</p>`:''}</div>`;
+ }).join('');
+ box.innerHTML=html||'<div class="empty">لا توجد مقاطع محفوظة متاحة</div>';
+}
+function closeSaved(){$('savedModal').classList.add('hidden')}
+function openPasswordModal(){$('newPassword').value='';$('confirmPassword').value='';$('passwordModal').classList.remove('hidden')}
+function closePasswordModal(){$('passwordModal').classList.add('hidden')}
+async function changePassword(){
+ const a=$('newPassword').value,b=$('confirmPassword').value;
+ if(a.length<6)return toast('كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+ if(a!==b)return toast('كلمتا المرور غير متطابقتين');
+ const btn=$('savePasswordBtn');btn.disabled=true;
+ const {error}=await db.auth.updateUser({password:a});
+ btn.disabled=false;
+ if(error){const m=(error.message||'').toLowerCase();if(m.includes('different'))return toast('كلمة المرور الجديدة يجب أن تختلف عن القديمة');return toast(m.includes('reauth')||m.includes('nonce')?'Supabase يطلب تأكيداً إضافياً. عطّل Secure password change من Authentication > Settings في لوحة Supabase':'تعذر تغيير كلمة المرور: '+error.message)}
+ closePasswordModal();toast('تم تغيير كلمة المرور بنجاح ✓');
+}
+function renderSettings(){
+ const created=currentUser?.created_at?new Date(currentUser.created_at).toLocaleDateString('ar'):'';
+ $('accountInfo').textContent=(currentUser?.email||'')+(created?' · منذ '+created:'');
+ const on=localStorage.getItem('islamwhite-autoplay')!=='off';
+ $('autoplayBtn').textContent=on?'مفعّل':'معطّل';
+ $('autoplayBtn').className='btn'+(on?'':' secondary');renderNotificationsSetting();renderLockRow();
+}
+function toggleAutoplay(){
+ const on=localStorage.getItem('islamwhite-autoplay')!=='off';
+ localStorage.setItem('islamwhite-autoplay',on?'off':'on');
+ renderSettings();toast(on?'تم تعطيل التشغيل التلقائي':'تم تفعيل التشغيل التلقائي');
+}
+let viewedThisSession=new Set();
+async function recordView(id){
+ if(!currentUser||!id||viewedThisSession.has(id))return;
+ viewedThisSession.add(id);
+ await db.from('post_views').upsert({post_id:id,viewer_id:currentUser.id},{onConflict:'post_id,viewer_id',ignoreDuplicates:true});
+}
+
+let myReposts=new Set();
+const repostBusy=new Set();
+async function loadMyReposts(){
+ if(!currentUser){myReposts=new Set();return;}
+ const {data,error}=await db.from('posts').select('shared_post_id').eq('user_id',currentUser.id).not('shared_post_id','is',null).limit(2000);
+ if(error){console.warn('تعذر تحميل إعادات النشر:',error.message);return;}
+ myReposts=new Set((data||[]).map(x=>x.shared_post_id).filter(Boolean));
+}
+async function toggleRepost(id){
+ if(!currentUser)return toast('سجل الدخول أولاً');
+ if(!id||repostBusy.has(id))return;
+ repostBusy.add(id);
+ const buttons=[...document.querySelectorAll(`[data-repost="${id}"]`)];
+ buttons.forEach(b=>b.disabled=true);
+ try{
+  // تأكيد الحالة من قاعدة البيانات حتى لا تعتمد على ذاكرة الصفحة فقط.
+  const {data:existing,error:checkError}=await db.from('posts').select('id').eq('user_id',currentUser.id).eq('shared_post_id',id).limit(1);
+  if(checkError)throw checkError;
+  const on=!!(existing&&existing.length);
+  if(on){
+   const {error}=await db.from('posts').delete().eq('user_id',currentUser.id).eq('shared_post_id',id);
+   if(error)throw error;
+   myReposts.delete(id);
+  }else{
+   const {error}=await db.from('posts').insert({user_id:currentUser.id,caption:'',content_type:'post',shared_post_id:id});
+   if(error)throw error;
+   myReposts.add(id);
+  }
+  document.querySelectorAll(`[data-repost="${id}"]`).forEach(b=>{
+   b.classList.toggle('liked',!on);
+   b.innerHTML=b.closest('.reel')?`<strong>🔁</strong><span>${!on?'أُعيد':'إعادة نشر'}</span>`:`🔁 ${!on?'مقطع':'إعادة نشر'}`;
+  });
+  toast(on?'تم إلغاء إعادة النشر':'تم حفظ إعادة النشر في حسابك ✓');
+ }catch(e){toast('تعذرت إعادة النشر: '+(e.message||'خطأ غير معروف'));}
+ finally{repostBusy.delete(id);document.querySelectorAll(`[data-repost="${id}"]`).forEach(b=>b.disabled=false);}
+}
+async function hydrateShared(){
+ const boxes=[...document.querySelectorAll('[data-shared]')];if(!boxes.length)return;
+ const ids=[...new Set(boxes.map(b=>b.dataset.shared))];
+ const {data}=await db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').in('id',ids);
+ const map=new Map((data||[]).map(x=>[x.id,x]));
+ boxes.forEach(b=>{
+  const o=map.get(b.dataset.shared);
+  if(!o){b.innerHTML='<div class="small muted">المقطع الأصلي لم يعد متاحاً</div>';return}
+  const pr=o.profiles||{};
+  b.innerHTML=`<div class="shared-card"><div class="row" style="margin-bottom:6px">${avatarHTML(pr,30)}<b onclick="openPublicProfile('${o.user_id}')" style="cursor:pointer">${safeText(pr.display_name||'مستخدم')} ${verifiedBadge(pr)}</b></div>${o.caption?`<p>${clampText(o.caption)}</p>`:''}${mediaMarkup(o.media_url,o.media_type)}</div>`;
+ });
+}
+
+let statsLists={likes:'',views:''};
+async function openStats(id){
+ $('statsModal').classList.remove('hidden');
+ const box=$('statsContent');box.innerHTML='<div class="empty">جارٍ التحميل...</div>';
+ const [{data:post},{data:likes},{data:views,count:viewCount},{count:comments},{count:reposts}]=await Promise.all([
+  db.from('posts').select('id,user_id').eq('id',id).maybeSingle(),
+  db.from('likes').select('user_id').eq('post_id',id),
+  db.from('post_views').select('viewer_id',{count:'exact'}).eq('post_id',id).order('created_at',{ascending:false}).limit(300),
+  db.from('comments').select('id',{count:'exact',head:true}).eq('post_id',id),
+  db.from('posts').select('id',{count:'exact',head:true}).eq('shared_post_id',id)
+ ]);
+ if(!post||post.user_id!==currentUser.id){box.innerHTML='<div class="empty">هذه الإحصائيات متاحة لصاحب المقطع فقط</div>';return}
+ const viewerRows=(views||[]).filter(v=>v.viewer_id!==currentUser.id);
+ const likeRows=likes||[];
+ const ids=[...new Set([...likeRows.map(l=>l.user_id),...viewerRows.map(v=>v.viewer_id)])];
+ const {data:people}=ids.length?await db.from('profiles').select('id,display_name,avatar_url,is_verified').in('id',ids):{data:[]};
+ const pm=new Map((people||[]).map(x=>[x.id,x]));
+ const row=uid=>{const u=pm.get(uid)||{display_name:'مستخدم'};return `<div class="chat-item" onclick="closeStats();openPublicProfile('${uid}')">${avatarHTML(u,36)}<div><b>${safeText(u.display_name||'مستخدم')} ${verifiedBadge(u)}</b></div></div>`};
+ statsLists.likes=likeRows.map(l=>row(l.user_id)).join('')||'<div class="small muted">لا توجد إعجابات بعد</div>';
+ statsLists.views=viewerRows.map(v=>row(v.viewer_id)).join('')||'<div class="small muted">لا توجد مشاهدات بعد</div>';
+ box.innerHTML=`<div class="stats-grid">
+  <div class="stat-box"><strong>${viewCount||0}</strong><span>مشاهدة</span></div>
+  <div class="stat-box"><strong>${likeRows.length}</strong><span>إعجاب</span></div>
+  <div class="stat-box"><strong>${comments||0}</strong><span>تعليق</span></div>
+  <div class="stat-box"><strong>${reposts||0}</strong><span>إعادة نشر</span></div></div>
+  <div class="row" style="margin-bottom:10px"><button class="btn" id="stLikes" onclick="showStatsList('likes')">من أعجبه (${likeRows.length})</button><button class="btn secondary" id="stViews" onclick="showStatsList('views')">المشاهدات (${viewerRows.length})</button></div>
+  <div id="statsList"></div>`;
+ showStatsList('likes');
+}
+function showStatsList(t){
+ const l=$('statsList');if(!l)return;
+ l.innerHTML=statsLists[t];
+ $('stLikes')?.classList.toggle('secondary',t!=='likes');
+ $('stViews')?.classList.toggle('secondary',t!=='views');
+}
+function closeStats(){$('statsModal').classList.add('hidden')}
+
+let currentGroupId=null;
+async function loadGroups(){
+ const box=$('groupsList');if(!box||!currentUser)return;
+ box.innerHTML='<div class="empty">جارٍ تحميل المجموعات...</div>';
+ const {data:groups,error}=await db.from('groups').select('id,name,description,created_by,created_at').order('created_at',{ascending:false}).limit(50);
+ if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
+ if(!groups?.length){box.innerHTML='<div class="empty">لا توجد مجموعات بعد. أنشئ أول مجموعة 👥</div>';return}
+ const {data:mem}=await db.from('group_members').select('group_id,user_id').in('group_id',groups.map(g=>g.id));
+ box.innerHTML=groups.map(g=>{
+  const members=(mem||[]).filter(m=>m.group_id===g.id);
+  const joined=members.some(m=>m.user_id===currentUser.id);
+  return `<article class="card"><div class="row between"><div style="min-width:0;flex:1"><b>${safeText(g.name)}</b><div class="small muted">${safeText(g.description||'')}</div><div class="small muted">👥 ${members.length} عضو</div></div><button class="btn ${joined?'secondary':''}" onclick="openGroup('${g.id}')">${joined?'فتح':'عرض'}</button></div></article>`;
+ }).join('');
+}
+function openCreateGroup(){
+ if(!currentUser)return;
+ $('groupName').value='';$('groupDesc').value='';
+ $('groupCreateModal').classList.remove('hidden');
+}
+function closeCreateGroup(){$('groupCreateModal').classList.add('hidden')}
+async function createGroup(){
+ const name=$('groupName').value.trim(),description=$('groupDesc').value.trim();
+ if(!name)return toast('اكتب اسم المجموعة');
+ const btn=$('createGroupBtn');btn.disabled=true;
+ const {data:g,error}=await db.from('groups').insert({name,description,created_by:currentUser.id}).select('id').single();
+ if(error){btn.disabled=false;return toast(error.message)}
+ await db.from('group_members').insert({group_id:g.id,user_id:currentUser.id});
+ btn.disabled=false;closeCreateGroup();toast('تم إنشاء المجموعة 👥');
+ await loadGroups();openGroup(g.id);
+}
+async function openGroup(id){
+ currentGroupId=id;
+ $('groupModal').classList.remove('hidden');
+ $('groupContent').innerHTML='<div class="empty">جارٍ التحميل...</div>';
+ await renderGroup();
+}
+function closeGroup(){currentGroupId=null;$('groupModal').classList.add('hidden');loadGroups()}
+function groupPostHTML(p){
+ const pr=p.profiles||{};
+ return `<article class="card"><div class="post-head"><div class="post-head-main" onclick="openPublicProfile('${p.user_id}')" style="cursor:pointer">${avatarHTML(pr,38)}<div><b>${safeText(pr.display_name||'مستخدم')} ${verifiedBadge(pr)}</b><div class="small muted">${new Date(p.created_at).toLocaleString('ar')}</div></div></div>${p.user_id===currentUser.id?`<button class="btn danger" onclick="deleteGroupPost('${p.id}')">حذف</button>`:''}</div>${p.caption?`<p>${clampText(p.caption)}</p>`:''}${mediaMarkup(p.media_url,p.media_type)}</article>`;
+}
+async function renderGroup(){
+ const id=currentGroupId,box=$('groupContent');if(!id)return;
+ const [{data:g},{data:members},{data:posts}]=await Promise.all([
+  db.from('groups').select('id,name,description,created_by').eq('id',id).maybeSingle(),
+  db.from('group_members').select('user_id').eq('group_id',id),
+  db.from('posts').select('id,user_id,caption,media_url,media_type,created_at,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('group_id',id).order('created_at',{ascending:false}).limit(100)
+ ]);
+ if(!g){box.innerHTML='<div class="empty">تعذر تحميل المجموعة</div>';return}
+ $('groupTitle').textContent=g.name;
+ const joined=(members||[]).some(m=>m.user_id===currentUser.id);
+ const isCreator=g.created_by===currentUser.id;
+ const action=joined
+  ?(isCreator?'':'<button class="btn secondary" onclick="leaveGroup()">مغادرة</button>')
+  :'<button class="btn" onclick="joinGroup()">انضمام</button>';
+ box.innerHTML=`
+  <p class="muted">${safeText(g.description||'')}</p>
+  <div class="row between"><span class="small muted">👥 ${(members||[]).length} عضو</span>${action}</div>
+  ${joined
+    ?`<div class="card" style="margin-top:12px"><textarea id="groupPostText" maxlength="2200" placeholder="اكتب شيئاً للمجموعة..."></textarea><input id="groupPostFile" type="file" accept="image/*,video/*"><button id="groupPublishBtn" class="btn" style="width:100%" onclick="publishGroupPost()">نشر في المجموعة</button></div>`
+    :'<p class="hint">انضم إلى المجموعة لتتمكن من النشر فيها.</p>'}
+  <div style="margin-top:12px">${(posts||[]).length?(posts||[]).map(groupPostHTML).join(''):'<div class="empty">لا توجد مقاطع في المجموعة بعد</div>'}</div>`;
+}
+async function joinGroup(){
+ const {error}=await db.from('group_members').insert({group_id:currentGroupId,user_id:currentUser.id});
+ if(error)return toast(error.message);
+ toast('أهلاً بك في المجموعة 👥');await renderGroup();
+}
+async function leaveGroup(){
+ if(!confirm('مغادرة المجموعة؟'))return;
+ const {error}=await db.from('group_members').delete().eq('group_id',currentGroupId).eq('user_id',currentUser.id);
+ if(error)return toast(error.message);
+ toast('تمت مغادرة المجموعة');await renderGroup();
+}
+async function publishGroupPost(){
+ const caption=$('groupPostText').value.trim(),file=$('groupPostFile').files[0];
+ if(!caption&&!file)return toast('اكتب شيئاً أو اختر ملفاً');
+ if(file&&(file.size>50*1024*1024||(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))))return toast('اختر صورة أو فيديو لا يتجاوز 50 ميغابايت');
+ const btn=$('groupPublishBtn');btn.disabled=true;btn.textContent='جارٍ النشر...';
+ try{
+  let url=null,type=null;
+  if(file){url=await uploadFile(file,'groups');type=normalizedMime(file)}
+  const {error}=await db.from('posts').insert({user_id:currentUser.id,caption,media_url:url,media_type:type,content_type:'post',group_id:currentGroupId});
+  if(error)throw error;
+  toast('تم النشر في المجموعة ✓');await renderGroup();
+ }catch(e){toast('تعذر النشر: '+(e.message||e));btn.disabled=false;btn.textContent='نشر في المجموعة'}
+}
+async function deleteGroupPost(id){
+ if(!confirm('حذف هذا المقطع؟'))return;
+ const {error}=await db.from('posts').delete().eq('id',id).eq('user_id',currentUser.id);
+ if(error)return toast(error.message);
+ toast('تم الحذف');await renderGroup();
+}
+
+let activityItems=[],activityCurrentKind='likes',activityCommentMap=new Map();
+async function fetchPostsByIds(ids){
+ if(!ids.length)return [];
+ const {data}=await db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at').in('id',ids);
+ const posts=data||[];const uids=[...new Set(posts.map(p=>p.user_id))];
+ const {data:people}=uids.length?await db.from('profiles').select('id,display_name').in('id',uids):{data:[]};
+ const names=new Map((people||[]).map(x=>[x.id,x.display_name]));const m=new Map(posts.map(x=>{x.__owner=names.get(x.user_id)||'مستخدم';return [x.id,x]}));
+ return ids.map(i=>m.get(i)).filter(Boolean);
+}
+async function openActivity(kind='likes'){
+ if(!currentUser)return; $('activityModal').classList.remove('hidden');
+ $('activityTitle').textContent='نشاطاتي';
+ $('activityList').innerHTML=`<div class="activity-tabs"><button class="btn" onclick="renderActivity('likes')">❤️ الإعجابات</button><button class="btn secondary" onclick="renderActivity('reposts')">🔁 إعادة النشر</button><button class="btn secondary" onclick="renderActivity('comments')">💬 التعليقات</button><button class="btn secondary" onclick="renderActivity('watched')">▶ المشاهدات</button><button class="btn secondary" onclick="renderActivity('saved')">🔖 المحفوظات</button></div><div id="activityResults"><div class="empty">جارٍ التحميل...</div></div>`;
+ await renderActivity(kind);
+}
+async function renderActivity(kind){
+ activityCurrentKind=kind;const result=$('activityResults');if(!result)return;result.innerHTML='<div class="empty">جارٍ التحميل...</div>';
+ const titles={reposts:'🔁 إعادة النشر',likes:'❤️ الإعجابات',comments:'💬 التعليقات',watched:'▶ المشاهدات',saved:'🔖 المحفوظات'};
+ document.querySelectorAll('.activity-tabs button').forEach((b,i)=>b.classList.toggle('secondary',['likes','reposts','comments','watched','saved'][i]!==kind));
+ let ids=[],rows=[];activityCommentMap.clear();
+ if(kind==='reposts'){await loadMyReposts();ids=[...myReposts];}
+ else if(kind==='likes'){const {data,error}=await db.from('likes').select('post_id,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(200);if(error)return result.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;rows=data||[];ids=rows.map(x=>x.post_id);}
+ else if(kind==='comments'){const {data,error}=await db.from('comments').select('id,post_id,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(200);if(error)return result.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;rows=data||[];rows.forEach(x=>{if(!activityCommentMap.has(x.post_id))activityCommentMap.set(x.post_id,[]);activityCommentMap.get(x.post_id).push(x.id)});ids=rows.map(x=>x.post_id);}
+ else if(kind==='watched'){const {data,error}=await db.from('post_views').select('post_id,created_at').eq('viewer_id',currentUser.id).order('created_at',{ascending:false}).limit(200);if(error)return result.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;rows=data||[];ids=rows.map(x=>x.post_id);}
+ else if(kind==='saved'){ids=savedIds();}
+ ids=[...new Set(ids)];const items=await fetchPostsByIds(ids);activityItems=items;
+ if(!items.length){result.innerHTML='<div class="empty">لا يوجد نشاط في هذا القسم بعد.</div>';return;}
+ result.innerHTML=`<div class="small muted" style="margin-bottom:8px">${titles[kind]} · ${items.length}</div>`+items.map((x,i)=>{
+  const url=safeUrl(x.media_url);const thumb=!url?`<div class="act-thumb act-text">${safeText((x.caption||'☪').slice(0,40))}</div>`:x.media_type?.startsWith('video/')?`<video class="act-thumb" src="${safeText(url)}" muted preload="metadata"></video>`:x.media_type?.startsWith('audio/')?'<div class="act-thumb act-audio">♫</div>':`<img class="act-thumb" src="${safeText(url)}" alt="">`;
+  const kindLabel=x.content_type==='reel'?'ريلز':x.content_type==='nasheed'?'نشيد':'مقطع';const action=kind==='saved'?`<button class="act-remove" onclick="removeActivity('saved','${x.id}')">إزالة الحفظ</button>`:kind==='likes'?`<button class="act-remove" onclick="removeActivity('likes','${x.id}')">إزالة الإعجاب</button>`:kind==='reposts'?`<button class="act-remove" onclick="removeActivity('reposts','${x.id}')">إلغاء النشر</button>`:kind==='comments'?`<button class="act-remove" onclick="removeActivity('comments','${x.id}')">حذف تعليقي</button>`:`<button class="act-remove" onclick="removeActivity('watched','${x.id}')">إزالة</button>`;
+  return `<div class="act-entry"><button class="act-open" onclick="openActivityItem(${i})">${thumb}<span class="act-info"><span class="small muted">${kindLabel} · ${safeText(x.__owner)}</span><span>${safeText((x.caption||'').slice(0,80))}</span></span></button>${action}</div>`;
+ }).join('');
+}
+async function removeActivity(kind,id){
+ let q;
+ if(kind==='likes')q=db.from('likes').delete().eq('user_id',currentUser.id).eq('post_id',id);
+ else if(kind==='reposts')q=db.from('posts').delete().eq('user_id',currentUser.id).eq('shared_post_id',id);
+ else if(kind==='watched')q=db.from('post_views').delete().eq('viewer_id',currentUser.id).eq('post_id',id);
+ else if(kind==='saved'){const ids=savedIds().filter(x=>x!==id);localStorage.setItem(SAVE_KEY,JSON.stringify(ids));toast('تمت إزالة الحفظ');return renderActivity(kind);}
+ else if(kind==='comments'){const commentId=(activityCommentMap.get(id)||[])[0];if(!commentId)return toast('لم يتم العثور على التعليق');q=db.from('comments').delete().eq('id',commentId).eq('user_id',currentUser.id);}
+ const {error}=await q;if(error)return toast('تعذر إزالة النشاط: '+error.message);
+ if(kind==='reposts')myReposts.delete(id);toast('تم تحديث نشاطاتك');await renderActivity(kind);
+}
+function openActivityItem(i){profileItems=activityItems;openItemViewer(i)}
+function closeActivity(){$('activityModal').classList.add('hidden')}
+
+const LOCK_KEY='islamwhite-lock';
+let appLocked=false;
+function lockData(){try{return JSON.parse(localStorage.getItem(LOCK_KEY)||'null')}catch(e){return null}}
+function lockEnabled(){return !!lockData()}
+async function sha256(text){
+ if(window.crypto&&crypto.subtle){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+ let h=5381;for(const ch of text)h=((h<<5)+h+ch.charCodeAt(0))|0;return 'x'+(h>>>0).toString(16);
+}
+async function hashPin(pin,salt){return sha256(salt+':'+pin)}
+function showLock(){if(!lockEnabled()||!currentUser)return;appLocked=true;$('lockScreen').classList.remove('hidden');$('lockPin').value='';setTimeout(()=>$('lockPin').focus(),50)}
+async function unlockApp(){
+ const d=lockData();if(!d)return;
+ if(await hashPin($('lockPin').value,d.salt)!==d.hash)return toast('كلمة السر غير صحيحة');
+ appLocked=false;$('lockScreen').classList.add('hidden');
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(lockEnabled())appLocked=true}else if(appLocked)showLock()});
+function renderLockRow(){
+ const on=lockEnabled();
+ $('lockBtn').textContent=on?'تعديل':'تفعيل';
+ $('lockInfo').textContent=on?'القفل مفعّل على هذا الجهاز':'كلمة سر لفتح التطبيق على هذا الجهاز';
+}
+function openLockSetup(){
+ const on=lockEnabled();
+ $('lockCurrentWrap').classList.toggle('hidden',!on);
+ $('lockCurrent').value='';$('lockNew').value='';$('lockNew2').value='';
+ $('lockSetupBtn').textContent=on?'تغيير كلمة السر':'تفعيل القفل';
+ $('lockRemoveBtn').classList.toggle('hidden',!on);
+ $('lockModal').classList.remove('hidden');
+}
+function closeLockSetup(){$('lockModal').classList.add('hidden')}
+async function saveLock(){
+ const d=lockData(),nw=$('lockNew').value,nw2=$('lockNew2').value;
+ if(d&&await hashPin($('lockCurrent').value,d.salt)!==d.hash)return toast('كلمة السر الحالية غير صحيحة');
+ if(nw.length<4)return toast('كلمة السر يجب أن تكون 4 أحرف أو أرقام على الأقل');
+ if(nw!==nw2)return toast('كلمتا السر غير متطابقتين');
+ const salt=Math.random().toString(36).slice(2)+Date.now().toString(36);
+ localStorage.setItem(LOCK_KEY,JSON.stringify({salt,hash:await hashPin(nw,salt)}));
+ closeLockSetup();renderLockRow();toast('تم تفعيل قفل التطبيق 🔒');
+}
+async function removeLock(){
+ const d=lockData();if(!d)return;
+ if(await hashPin($('lockCurrent').value,d.salt)!==d.hash)return toast('كلمة السر الحالية غير صحيحة');
+ localStorage.removeItem(LOCK_KEY);appLocked=false;$('lockScreen').classList.add('hidden');
+ closeLockSetup();renderLockRow();toast('تم إلغاء القفل');
+}
+
+function clampText(raw,words=3){
+ const t=String(raw??'');
+ const parts=t.trim().split(/\s+/).filter(Boolean);
+ if(parts.length<=words)return safeText(t).replace(/\n/g,'<br>');
+ const short=safeText(parts.slice(0,words).join(' '));
+ const full=safeText(t).replace(/\n/g,'<br>');
+ return `<span class="clamp"><span class="clamp-short">${short} …</span><span class="clamp-full hidden">${full}</span> <button class="clamp-btn" onclick="toggleClamp(this)">اقرأ المزيد</button></span>`;
+}
+function toggleClamp(btn){
+ const w=btn.parentElement;
+ const full=w.querySelector('.clamp-full'),short=w.querySelector('.clamp-short');
+ const open=full.classList.contains('hidden');
+ full.classList.toggle('hidden',!open);
+ short.classList.toggle('hidden',open);
+ btn.textContent=open?'عرض أقل':'اقرأ المزيد';
+}
+
+let feedObserver=null;
+function observeFeedViews(){
+ if(feedObserver)feedObserver.disconnect();
+ if(!('IntersectionObserver' in window))return;
+ const timers=new Map();
+ feedObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+   const id=e.target.dataset.postId;
+   if(e.isIntersecting&&e.intersectionRatio>=.6){
+    if(!timers.has(id))timers.set(id,setTimeout(()=>{recordView(id);timers.delete(id)},1500));
+   }else{clearTimeout(timers.get(id));timers.delete(id)}
+  });
+ },{threshold:[0,.6]});
+ document.querySelectorAll('#feed article[data-post-id]').forEach(el=>feedObserver.observe(el));
+}
+
+let liveChannel=null;
+function subscribeLive(){
+ if(liveChannel||!currentUser)return;
+ const refreshCounts=async id=>{
+  const [{count:likesCount},{count:commentsCount}]=await Promise.all([
+   db.from('likes').select('post_id',{count:'exact',head:true}).eq('post_id',id),
+   db.from('comments').select('post_id',{count:'exact',head:true}).eq('post_id',id)
+  ]);
+  document.querySelectorAll(`[data-like-post="${id}"] .like-count`).forEach(el=>el.textContent=likesCount||0);
+  const cc=$('comment-count-'+id);if(cc)cc.textContent=commentsCount||0;
+ };
+ liveChannel=db.channel('islamwhite-live')
+  .on('postgres_changes',{event:'*',schema:'public',table:'likes'},p=>{const id=p.new?.post_id||p.old?.post_id;if(id)refreshCounts(id)})
+  .on('postgres_changes',{event:'*',schema:'public',table:'comments'},p=>{const id=p.new?.post_id||p.old?.post_id;if(id)refreshCounts(id)})
+  .on('postgres_changes',{event:'*',schema:'public',table:'app_settings'},()=>loadAppSettings())
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications'},p=>onNewNotification(p.new))
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'posts'},p=>{
+   if(p.new?.user_id!==currentUser.id&&!$('page-home').classList.contains('hidden'))$('newPostsBanner').classList.remove('hidden');
+  })
+  .subscribe();
+}
+
+let appSettings={announcement:{text:'',active:false},brand:{name:'إسلام وايت'},features:{reels:true,nasheeds:true,groups:true,messages:true,stories:true}};
+async function loadAppSettings(){
+ const {data,error}=await db.from('app_settings').select('key,value');
+ if(error||!data)return;
+ data.forEach(r=>{appSettings[r.key]={...(appSettings[r.key]||{}),...(r.value||{})}});
+ applyAppSettings();
+}
+function applyAppSettings(){
+ const a=appSettings.announcement,bar=$('announceBar');
+ if(bar){bar.textContent=a.text||'';bar.classList.toggle('hidden',!(a.active&&a.text))}
+ const name=appSettings.brand.name||'إسلام وايت';
+ const brand=document.querySelector('.brand');if(brand)brand.textContent=name;
+ document.title=name;
+ const f=appSettings.features;
+ const navOff={reels:'reels',nasheeds:'nasheeds',messages:'messages'};
+ Object.entries(navOff).forEach(([k,page])=>{
+  document.querySelectorAll(`.nav button[data-page="${page}"]`).forEach(b=>b.classList.toggle('hidden',f[k]===false));
+ });
+ $('storiesRow')?.classList.toggle('hidden',f.stories===false);
+ if($('groupsList')){
+  $('groupsList').classList.toggle('hidden',f.groups===false);
+  $('groupsList').previousElementSibling?.classList.toggle('hidden',f.groups===false);
+ }
+}
+async function loadAdminSettings(){
+ if(!isAppAdmin)return;
+ const {data}=await db.from('app_settings').select('key,value');
+ const map=Object.fromEntries((data||[]).map(r=>[r.key,r.value||{}]));
+ const a=map.announcement||{},b=map.brand||{},f={...appSettings.features,...(map.features||{})};
+ $('setAnnounce').value=a.text||'';
+ $('setAnnounceOn').checked=!!a.active;
+ $('setBrand').value=b.name||appSettings.brand.name;
+ $('fReels').checked=f.reels!==false;
+ $('fNasheeds').checked=f.nasheeds!==false;
+ $('fGroups').checked=f.groups!==false;
+ $('fMessages').checked=f.messages!==false;
+ $('fStories').checked=f.stories!==false;
+}
+async function saveAppSettings(){
+ if(!isAppAdmin)return toast('غير مصرح');
+ const rows=[
+  {key:'announcement',value:{text:$('setAnnounce').value.trim(),active:$('setAnnounceOn').checked}},
+  {key:'brand',value:{name:$('setBrand').value.trim()||'إسلام وايت'}},
+  {key:'features',value:{
+    reels:$('fReels').checked,nasheeds:$('fNasheeds').checked,groups:$('fGroups').checked,
+    messages:$('fMessages').checked,stories:$('fStories').checked}}
+ ];
+ const {error}=await db.from('app_settings').upsert(rows,{onConflict:'key'});
+ if(error)return toast(error.message);
+ await loadAppSettings();
+ toast('تم حفظ الإعدادات للجميع ✓');
+}
+
+async function forgotLock(){
+ if(!confirm('سيتم إلغاء القفل وتسجيل خروجك، وستحتاج كلمة مرور حسابك للدخول مجدداً. متابعة؟'))return;
+ localStorage.removeItem(LOCK_KEY);
+ appLocked=false;
+ $('lockScreen').classList.add('hidden');
+ renderLockRow();
+ await db.auth.signOut();
+ currentUser=null;currentProfile=null;
+ showApp(false);
+ toast('تم إلغاء القفل، سجّل دخولك من جديد');
+}
+
+let unreadNotifs=0;
+function setNotifBadge(n){unreadNotifs=Math.max(0,n);const b=$('notifBadge');if(!b)return;b.textContent=unreadNotifs>99?'99+':unreadNotifs;b.classList.toggle('hidden',unreadNotifs===0)}
+async function loadUnread(){
+ if(!currentUser)return;
+ if(!notificationsEnabled()){setNotifBadge(0);return;}
+ const {count}=await db.from('notifications').select('id',{count:'exact',head:true}).eq('user_id',currentUser.id).eq('is_read',false);
+ setNotifBadge(count||0);
+}
+function notifIcon(t){return {like:'❤️',comment:'💬',follow:'👤',repost:'🔁',message:'📣',update:'🚀'}[t]||'🔔'}
+function timeAgo(d){const sec=(Date.now()-new Date(d).getTime())/1000;if(sec<60)return 'الآن';if(sec<3600)return Math.floor(sec/60)+' د';if(sec<86400)return Math.floor(sec/3600)+' س';return new Date(d).toLocaleDateString('ar')}
+async function openNotifs(){
+ if(!currentUser)return;
+ $('notifModal').classList.remove('hidden');
+ const box=$('notifList');box.innerHTML='<div class="empty">جارٍ التحميل...</div>';
+ const {data,error}=await db.from('notifications').select('id,type,title,body,url,actor_id,is_read,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(60);
+ if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
+ if(!data?.length){box.innerHTML='<div class="empty">لا توجد إشعارات بعد 🔔</div>';return}
+ box.innerHTML=data.map(n=>{
+  const click=n.url?`onclick="window.open('${safeText(safeUrl(n.url))}','_blank')"`:n.actor_id?`onclick="closeNotifs();openPublicProfile('${n.actor_id}')"`:'';
+  return `<div class="notif-item ${n.is_read?'':'unread'}" ${click}><div class="notif-ico">${notifIcon(n.type)}</div><div style="min-width:0;flex:1"><b>${safeText(n.title)}</b>${n.body?`<div class="small muted">${safeText(n.body)}</div>`:''}<div class="small muted">${timeAgo(n.created_at)}</div></div></div>`;
+ }).join('');
+ if(data.some(n=>!n.is_read)){
+  await db.from('notifications').update({is_read:true}).eq('user_id',currentUser.id).eq('is_read',false);
+  setNotifBadge(0);
+ }
+}
+function closeNotifs(){$('notifModal').classList.add('hidden')}
+function showBrowserNotification(title,body){
+ try{if('Notification' in window&&Notification.permission==='granted')new Notification(title,{body:body||''})}catch(e){}
+}
+function notificationsEnabled(){return localStorage.getItem('islamwhite-notifications')!=='off'}
+function renderNotificationsSetting(){
+ const on=notificationsEnabled(),btn=$('notificationsBtn'),info=$('notificationsInfo');
+ if(btn){btn.textContent=on?'مفعّلة':'متوقفة';btn.className='btn'+(on?'':' secondary')}
+ if(info)info.textContent=on?'ستصلك تنبيهات التطبيق. يمكنك إيقافها في أي وقت':'الإشعارات متوقفة على هذا الجهاز، ويمكنك تشغيلها متى أردت';
+}
+async function toggleNotifications(){
+ const currentlyOn=notificationsEnabled();
+ if(currentlyOn){
+  localStorage.setItem('islamwhite-notifications','off');
+  setNotifBadge(0);renderNotificationsSetting();
+  toast('تم إيقاف الإشعارات على هذا الجهاز');
+  return;
+ }
+ localStorage.setItem('islamwhite-notifications','on');
+ let permission='unsupported';
+ try{
+  if('Notification' in window){
+   permission=Notification.permission;
+   if(permission==='default')permission=await Notification.requestPermission();
+  }
+ }catch(e){console.warn('Notification permission:',e)}
+ renderNotificationsSetting();
+ try{await loadUnread()}catch(e){}
+ if(permission==='denied')toast('تم تشغيل تنبيهات التطبيق، لكن إشعارات الجهاز محظورة من إعدادات المتصفح أو الهاتف');
+ else if(permission==='unsupported')toast('تم تشغيل تنبيهات التطبيق داخل إسلام وايت');
+ else toast('تم تشغيل الإشعارات 🔔');
+}
+function onNewNotification(n){
+ if(!n||!currentUser||n.user_id!==currentUser.id)return;
+ if(!notificationsEnabled())return;
+ setNotifBadge(unreadNotifs+1);
+ toast(`${notifIcon(n.type)} ${n.title}`);
+ showBrowserNotification(n.title,n.body);
+ if(n.type==='update')showUpdate({id:n.ref_id||n.id,title:n.title,body:n.body,url:n.url,version:''});
+}
+
+function showUpdate(b){
+ if(!b||!b.id||localStorage.getItem('islamwhite-seen-update')===String(b.id))return;
+ const box=$('updateBanner');box.dataset.id=b.id;box.dataset.code=b.code?'1':'0';box.dataset.url=b.url||'';
+ $('updateText').innerHTML=`<b>${safeText(b.title)}</b>${b.version?` <span class="small muted">v${safeText(b.version)}</span>`:''}${b.body?`<div class="small muted">${safeText(b.body)}</div>`:''}`;
+ const link=$('updateLink'),url=safeUrl(b.url),apply=$('applyCodeUpdateBtn');
+ link.href=url||'#';link.classList.toggle('hidden',!url||!!b.code);
+ apply.classList.toggle('hidden',!b.code);
+ box.classList.remove('hidden');
+}
+
+function dismissUpdate(){
+ const id=$('updateBanner').dataset.id;
+ if(id)localStorage.setItem('islamwhite-seen-update',id);
+ $('updateBanner').classList.add('hidden');
+}
+async function getLatestHtmlRelease(){
+ const {data,error}=await db.from('app_releases').select('id,title,body,public_url,version,created_at').eq('is_active',true).order('created_at',{ascending:false}).limit(1);
+ if(error)throw error;
+ const r=data?.[0];return r?{id:String(r.id),title:r.title||'تحديث إسلام وايت',body:r.body||'',url:r.public_url,version:r.version||'',code:true,created_at:r.created_at}:null;
+}
+async function checkForAppUpdates(){
+ if(!currentUser)return toast('سجل الدخول أولاً');
+ const btn=[...document.querySelectorAll('button')].find(b=>b.getAttribute('onclick')==='checkForAppUpdates()');if(btn){btn.disabled=true;btn.textContent='جارٍ الفحص...';}
+ try{
+  let d=null;
+  try{d=await getLatestHtmlRelease()}catch(e){console.warn('HTML release check:',e.message)}
+  if(!d){
+   const {data,error}=await db.from('broadcasts').select('id,title,body,url,version,kind,created_at').in('kind',['site','apk']).order('created_at',{ascending:false}).limit(20);
+   if(error)throw error;
+   const b=(data||[]).find(x=>x.kind==='site'&&String(x.version||'').startsWith('HTML:')&&x.url)||((data||[]).find(x=>x.kind==='apk'&&x.url));
+   if(b){const isCode=b.kind==='site'&&String(b.version||'').startsWith('HTML:');d={...b,code:isCode,version:isCode?String(b.version).slice(5):b.version};}
+  }
+  if(!d){$('updateBanner').classList.add('hidden');toast('لا توجد تحديثات جديدة حالياً');return;}
+  localStorage.removeItem('islamwhite-seen-update');showUpdate(d);
+  $('updateBanner').scrollIntoView({behavior:'smooth',block:'start'});
+  toast(d.code?'يوجد تحديث HTML جاهز للتطبيق':'يوجد تحديث جديد');
+ }catch(e){toast('تعذر فحص التحديثات: '+(e.message||e));}
+ finally{if(btn){btn.disabled=false;btn.textContent='فحص التحديثات';}}
+}
+async function loadLatestUpdate(){
+ try{
+  const release=await getLatestHtmlRelease();if(release){showUpdate(release);return;}
+ }catch(e){console.warn('HTML release lookup failed',e.message)}
+ const {data,error}=await db.from('broadcasts').select('id,title,body,url,version,kind,created_at').in('kind',['site','apk']).order('created_at',{ascending:false}).limit(10);
+ if(error){console.warn('Update lookup failed',error.message);return;}
+ const d=(data||[]).find(x=>x.kind==='site'&&String(x.version||'').startsWith('HTML:')&&x.url)||((data||[]).find(x=>x.kind==='apk'&&x.url));
+ if(d){const isCode=d.kind==='site'&&String(d.version||'').startsWith('HTML:');showUpdate({...d,code:isCode,version:isCode?String(d.version).slice(5):d.version});}
+}
+
+async function applyCodeUpdate(){
+ const box=$('updateBanner'),url=safeUrl(box.dataset.url),version=box.dataset.id||String(Date.now());
+ if(box.dataset.code!=='1'||!url)return toast('رابط التحديث غير صالح');
+ if(!confirm('سيتم تحميل نسخة التطبيق الجديدة وتطبيقها الآن. متابعة؟'))return;
+ const btn=$('applyCodeUpdateBtn');btn.disabled=true;btn.textContent='جارٍ تحميل التحديث...';
+ try{
+  const freshUrl=url+(url.includes('?')?'&':'?')+'_itv='+encodeURIComponent(version)+'_'+Date.now();const response=await fetch(freshUrl,{cache:'no-store',credentials:'omit'});if(!response.ok)throw new Error('تعذر تحميل ملف التحديث من التخزين. تحقق أن ملف HTML مرفوع في islam-media وأن الرابط عام.');
+  const html=await response.text();
+  if(html.length>8*1024*1024)throw new Error('حجم ملف HTML أكبر من الحد المسموح (8 ميغابايت)');
+  if(!/<html[\s>]/i.test(html)||!html.includes('SUPABASE_URL'))throw new Error('الملف لا يبدو نسخة إسلام وايت HTML صحيحة');
+  localStorage.setItem('islamwhite_remote_code_v1',JSON.stringify({version,html,savedAt:Date.now()}));
+  sessionStorage.setItem('islamwhite_remote_loaded_v1',String(version));
+  localStorage.setItem('islamwhite-seen-update',String(box.dataset.id||''));
+  document.open();document.write(html);document.close();
+ }catch(e){btn.disabled=false;btn.textContent='تحديث التطبيق الآن';toast('فشل التحديث: '+(e.message||e))}
+}
+
+async function publishHtmlRelease(file,title,body,version){
+ if(!file)throw new Error('اختر ملف index.html من جهازك');
+ if(!/\.html?$/i.test(file.name))throw new Error('الملف يجب أن يكون بصيغة HTML');
+ if(file.size>8*1024*1024)throw new Error('حجم ملف HTML يجب ألا يتجاوز 8 ميغابايت');
+ const path=`${currentUser.id}/app-updates/${Date.now()}-${(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2))}.html`;
+ const {error:upErr}=await db.storage.from('islam-media').upload(path,file,{upsert:false,contentType:'text/html',cacheControl:'0'});
+ if(upErr)throw upErr;
+ const publicUrl=db.storage.from('islam-media').getPublicUrl(path).data.publicUrl;
+ if(!publicUrl||!/^https:\/\//i.test(publicUrl))throw new Error('تعذر إنشاء رابط النسخة المقطعة');
+ const verify=await fetch(publicUrl+(publicUrl.includes('?')?'&':'?')+'verify='+Date.now(),{cache:'no-store',credentials:'omit'});
+ if(!verify.ok)throw new Error('تم الرفع لكن تعذرت قراءة النسخة. تحقق من سياسة القراءة العامة لمجلد app-updates.');
+ const sample=await verify.text();if(!/<html[\s>]/i.test(sample)||!sample.includes('SUPABASE_URL'))throw new Error('الملف المرفوع ليس نسخة إسلام وايت HTML صحيحة');
+ const {data:release,error:insErr}=await db.from('app_releases').insert({title:title||'تحديث إسلام وايت',body:body||'',version:version||null,storage_path:path,public_url:publicUrl,is_active:true,created_by:currentUser.id}).select('id').single();
+ if(insErr)throw insErr;
+ const {error:offErr}=await db.from('app_releases').update({is_active:false}).eq('is_active',true).neq('id',release.id);
+ if(offErr)console.warn('تم نشر النسخة الجديدة، لكن تعذر إيقاف إصدار سابق:',offErr.message);
+ return publicUrl;
+}
+async function sendBroadcast(){
+ if(!isAppAdmin)return toast('غير مصرح');
+ const kind=$('bcKind').value,title=$('bcTitle').value.trim(),body=$('bcBody').value.trim(),enteredVersion=$('bcVersion').value.trim();
+ let url=$('bcUrl').value.trim();const file=$('bcFile').files[0];
+ if(kind==='html'&&!file)return toast('اختر ملف index.html أولاً');
+ if(kind!=='message'&&kind!=='html'&&!url&&!file)return toast('أضف رابط النسخة أو ارفع الملف');
+ if(kind==='site'&&file&&!/\.html?$/i.test(file.name))return toast('ارفع ملف HTML صالحاً');
+ if(file&&kind!=='html'&&file.size>200*1024*1024)return toast('حجم الملف يجب ألا يتجاوز 200 ميغابايت');
+ const btn=$('bcSendBtn');btn.disabled=true;
+ try{
+  if(kind==='html'){
+   btn.textContent='جارٍ رفع ونشر تحديث التطبيق...';
+   url=await publishHtmlRelease(file,title,body,enteredVersion);
+   toast('تم نشر تحديث التطبيق ✓ سيظهر للمستخدمين داخل التطبيق عند الفحص أو فتحه');
+  }else{
+   if(file){btn.textContent='جارٍ رفع الملف...';url=await uploadFile(file,'apps');}
+   if(url&&!/^https:\/\//i.test(url))throw new Error('الرابط يجب أن يبدأ بـ https://');
+   btn.textContent='جارٍ الإرسال...';
+   const {error}=await db.from('broadcasts').insert({title,body,kind,url:url||null,version:enteredVersion||null,created_by:currentUser.id});
+   if(error)throw error;
+   toast('تم الإرسال لكل المستخدمين ✓');
+  }
+  ['bcTitle','bcBody','bcVersion','bcUrl'].forEach(i=>$(i).value='');$('bcFile').value='';
+  if(kind==='html')await loadLatestUpdate();
+ }catch(e){toast('تعذر الإرسال: '+(e.message||e))}
+ finally{btn.disabled=false;btn.textContent='إرسال للجميع'}
+}
+function bcKindChanged(){
+ const kind=$('bcKind').value,input=$('bcFile'),label=$('bcFileLabel');
+ $('bcFileWrap').classList.remove('hidden');$('bcUrl').classList.toggle('hidden',kind==='html');$('bcUrl').previousElementSibling?.classList.toggle('hidden',kind==='html');
+ if(kind==='html'){input.accept='.html,.htm,text/html';label.textContent='اختر ملف index.html من جهازك (حتى 8 ميغابايت)'}
+ else if(kind==='apk'){input.accept='.apk,application/vnd.android.package-archive';label.textContent='اختر ملف APK من جهازك (اختياري، حتى 200 ميغابايت)'}
+ else if(kind==='site'){input.accept='.html,.htm,.zip,application/zip,text/html';label.textContent='إرفاق ملف الموقع (اختياري، حتى 200 ميغابايت)'}
+ else{input.accept='*/*';label.textContent='إرفاق ملف مع الرسالة (اختياري، حتى 200 ميغابايت)'}
+}
+
+let msgChannel=null;
+function subscribeMessages(){
+ if(msgChannel||!currentUser)return;
+ msgChannel=db.channel('islamwhite-messages').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},payload=>{
+  const m=payload.new;if(!m||![m.sender_id,m.receiver_id].includes(currentUser.id))return;
+  const chatOpen=activeChat&&!$('chatRoom').classList.contains('hidden')&&(m.sender_id===activeChat||m.receiver_id===activeChat);
+  if(chatOpen)loadMessages();
+  else if(m.receiver_id===currentUser.id){toast('رسالة جديدة 💬');setUnread(unreadCount+1)}
+ }).subscribe();
+}
+let isAppAdmin=false;
+async function checkAdmin(){
+ const panel=$('adminPanel');if(!currentUser||!panel)return;
+ const {data,error}=await db.rpc('is_app_admin');
+ isAppAdmin=!error&&data===true;
+ panel.classList.toggle('hidden',!isAppAdmin);
+ if(isAppAdmin && !$('adminPostResults').dataset.loaded){$('adminPostResults').dataset.loaded='1';adminSearchPosts()}
+}
+function adminTab(tab){
+ if(!isAppAdmin)return toast('هذه الصفحة للمشرفين فقط');
+ $('adminPostsTab').classList.toggle('hidden',tab!=='posts');
+ $('adminUsersTab').classList.toggle('hidden',tab!=='users');$('adminSettingsTab').classList.toggle('hidden',tab!=='settings');if(tab==='settings')loadAdminSettings();$('adminBroadcastTab').classList.toggle('hidden',tab!=='broadcast');document.querySelectorAll('[data-admin-tab]').forEach(b=>b.classList.toggle('active',b.dataset.adminTab===tab));if(tab==='users'&&!$('adminUserResults').dataset.loaded){$('adminUserResults').dataset.loaded='1';adminSearchUsers()}
+}
+async function adminSearchPosts(){
+ if(!isAppAdmin)return toast('غير مصرح');
+ const q=$('adminPostQuery').value.trim();
+ const box=$('adminPostResults');box.innerHTML='<div class="empty">جارٍ البحث...</div>';
+ const {data,error}=await db.rpc('admin_search_posts',{search_text:q});
+ if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
+ if(!data?.length){box.innerHTML='<div class="empty">لا توجد نتائج.</div>';return}
+ box.innerHTML=data.map(p=>`<div class="card">
+  <div class="small muted">${safeText(p.display_name||'مستخدم')} · ${new Date(p.created_at).toLocaleString('ar')}</div>
+  <p>${safeText(p.caption||'مقطع بلا وصف')}</p>
+  ${mediaMarkup(p.media_url,p.media_type)}
+  <div class="row" style="flex-wrap:wrap;margin-top:10px">
+   <button class="btn secondary" onclick="adminFeaturePost('${p.id}',${!p.is_featured})">${p.is_featured?'إزالة التمييز':'تمييز ⭐'}</button>
+   <button class="btn danger" onclick="adminDeletePost('${p.id}')">حذف المقطع</button>
+  </div></div>`).join('');
+}
+async function adminFeaturePost(id,featured){
+ const {error}=await db.rpc('admin_set_post_featured',{target_post:id,featured_value:featured});
+ if(error)return toast(error.message);toast(featured?'تم تمييز المقطع':'تمت إزالة التمييز');adminSearchPosts();
+}
+async function adminDeletePost(id){
+ if(!confirm('هل أنت متأكد من حذف هذا المقطع نهائياً؟'))return;
+ const {error}=await db.rpc('admin_delete_post',{target_post:id});
+ if(error)return toast(error.message);toast('تم حذف المقطع');adminSearchPosts();
+}
+async function adminSearchUsers(){
+ if(!isAppAdmin)return toast('غير مصرح');
+ const q=$('adminUserQuery').value.trim();
+ const box=$('adminUserResults');
+ box.innerHTML='<div class="empty">جارٍ البحث...</div>';
+ const {data,error}=await db.rpc('admin_search_users',{search_text:q});
+ if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return;}
+ if(!data?.length){box.innerHTML='<div class="empty">لا توجد نتائج.</div>';return;}
+ box.innerHTML=data.map(u=>{
+  const banned=u.banned_until&&new Date(u.banned_until)>new Date();
+  return `<div class="card">
+   <div class="row between"><div><b>${safeText(u.display_name||'مستخدم')}</b>
+    <div class="small muted">${u.is_verified?'✓ حساب موثّق':'غير موثّق'}${u.is_admin?' · 🛡️ إداري':''}</div>
+   </div><span class="small" style="color:${banned?'var(--danger)':'var(--green)'}">${banned?'محظور حتى '+new Date(u.banned_until).toLocaleString('ar'):'نشط'}</span></div>
+   <div class="row" style="flex-wrap:wrap;margin-top:10px">
+    <button class="btn secondary" onclick="adminVerifyUser('${u.id}',${!u.is_verified})">${u.is_verified?'إزالة التوثيق':'توثيق ✓'}</button>
+    <button class="btn ${u.is_admin?'danger':'gold'}" onclick="adminChangeRole('${u.id}',${!u.is_admin})">${u.is_admin?'إزالة الإدارة':'ترقية إلى إداري 🛡️'}</button>
+    ${banned?`<button class="btn secondary" onclick="adminUnbanUser('${u.id}')">رفع الحظر</button>`:`<select id="banDuration-${u.id}" style="width:auto;min-width:120px;margin:0"><option value="2 hours">ساعتان</option><option value="24 hours">24 ساعة</option><option value="2 days">يومان</option><option value="7 days">أسبوع</option><option value="30 days">شهر</option></select><button class="btn danger" onclick="adminBanUser('${u.id}')">حظر مؤقت</button>`}
+   </div></div>`;
+ }).join('');
+}
+async function adminChangeRole(userId,makeAdmin){
+ if(!isAppAdmin)return toast('غير مصرح');
+ const question=makeAdmin?'هل تريد ترقية هذا المستخدم إلى إداري؟':'هل تريد سحب صلاحية الإدارة منه؟';
+ if(!confirm(question))return;
+ const {error}=await db.rpc('admin_set_user_admin',{target_user:userId,admin_value:makeAdmin});
+ if(error)return toast(error.message);
+ toast(makeAdmin?'تمت ترقية المستخدم إلى إداري 🛡️':'تم سحب صلاحية الإدارة');
+ await adminSearchUsers();
+}
+async function adminVerifyUser(id,verified){
+ const {error}=await db.rpc('admin_set_user_verified',{target_user:id,verified_value:verified});
+ if(error)return toast(error.message);toast(verified?'تم توثيق الحساب':'تمت إزالة التوثيق');adminSearchUsers();
+}
+async function adminBanUser(id){
+ const duration=$('banDuration-'+id)?.value;if(!duration)return;
+ const reason=prompt('سبب الحظر (اختياري):')||'مخالفة إرشادات المجتمع';
+ const {error}=await db.rpc('admin_ban_user',{target_user:id,duration_text:duration,ban_reason:reason});
+ if(error)return toast(error.message);toast('تم تطبيق الحظر المؤقت');adminSearchUsers();
+}
+async function adminUnbanUser(id){
+ const {error}=await db.rpc('admin_unban_user',{target_user:id});
+ if(error)return toast(error.message);toast('تم رفع الحظر');adminSearchUsers();
+}
+
+function toggleTheme(){document.documentElement.classList.toggle('light');localStorage.setItem('islamwhite-theme',document.documentElement.classList.contains('light')?'light':'dark')}
+if(localStorage.getItem('islamwhite-theme')==='light')document.documentElement.classList.add('light');
+updatePublishAccept();
+
+// ===== Authentication (talks to the server directly, so it works even if the helper library fails) =====
+const SESSION_KEY='islamwhite-session';
+function saveSession(s){localStorage.setItem(SESSION_KEY,JSON.stringify({access_token:s.access_token,refresh_token:s.refresh_token}))}
+function loadSession(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch(e){return null}}
+function clearSession(){localStorage.removeItem(SESSION_KEY)}
+function authMsg(m){
+ const t=String(m||'');
+ if(/invalid login/i.test(t))return 'البريد أو كلمة المرور غير صحيحة';
+ if(/email not confirmed/i.test(t))return 'لم يتم تأكيد البريد بعد. افحص بريدك أولاً';
+ if(/already registered|already been registered|user already/i.test(t))return 'هذا البريد مسجل مسبقاً';
+ if(/at least 6|should be at least/i.test(t))return 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+ if(/failed to fetch|networkerror|load failed/i.test(t))return 'تعذر الاتصال بالإنترنت أو بالخادم';
+ return t||'حدث خطأ غير متوقع';
+}
+async function authRequest(path,body,token,query=''){
+ if(!navigator.onLine)throw new Error('لا يوجد اتصال بالإنترنت. فعّل الإنترنت وحاول مجدداً.');
+ if(typeof fetch!=='function')throw new Error('هذا الإصدار من WebView لا يدعم الاتصال بالخادم. حدّث Android System WebView أو Chrome.');
+ const headers={'apikey':SUPABASE_ANON_KEY,'Content-Type':'application/json','Accept':'application/json'};
+ if(token)headers.Authorization='Bearer '+token;
+ let r;
+ try{
+  r=await fetch(SUPABASE_URL+'/auth/v1/'+path+query,{
+   method:body===undefined?'GET':'POST',headers,
+   body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'
+  });
+ }catch(networkError){throw new Error('تعذر الوصول إلى Supabase. تأكد من تفعيل إذن الإنترنت في HTML to APK Building وأن WebView يسمح بالاتصال بالإنترنت. ('+(networkError?.message||'Network error')+')');}
+ const raw=await r.text();let j={};
+ try{j=raw?JSON.parse(raw):{}}catch(e){j={message:raw||'استجابة غير مفهومة من الخادم'};}
+ if(!r.ok)throw new Error(authMsg(j.msg||j.error_description||j.message||j.error||j.code||('HTTP '+r.status)));
+ return j;
+}
+async function activateSession(s){
+ saveSession(s);
+ if(db.auth&&db.auth.setSession){try{await db.auth.setSession({access_token:s.access_token,refresh_token:s.refresh_token})}catch(e){}}
+}
+let loginInProgress=false;
+async function signIn(){
+ if(loginInProgress)return;
+ const email=$('loginEmail')?.value.trim()||'',password=$('loginPassword')?.value||'';
+ const btn=$('loginButton'),status=$('loginStatus');
+ if(!email||!password){toast('أدخل البريد وكلمة المرور');if(status)status.textContent='أدخل البريد وكلمة المرور أولاً.';return;}
+ loginInProgress=true;
+ if(btn){btn.disabled=true;btn.textContent='جارٍ تسجيل الدخول...';}
+ if(status)status.textContent='جارٍ الاتصال بالخادم...';
+ try{
+  if(status)status.textContent='جارٍ تجهيز الاتصال الآمن...';
+  await ensureSupabaseClient();
+  if(status)status.textContent='جارٍ التحقق من بيانات الدخول...';
+  const s=await authRequest('token',{email,password},null,'?grant_type=password');
+  if(!s?.access_token||!s?.user)throw new Error('لم يرجع الخادم بيانات جلسة صحيحة. حاول مجدداً.');
+  await activateSession(s);currentUser=s.user;
+  await startApp();
+  if(status)status.textContent='';
+ }catch(e){
+  const message=e?.message||'تعذر تسجيل الدخول.';
+  if(status)status.textContent=message;
+  toast(message);
+ }finally{
+  loginInProgress=false;
+  if(btn){btn.disabled=false;btn.textContent='تسجيل الدخول';}
+ }
+}
+window.signIn=signIn;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>bcKindChanged());else bcKindChanged();
+['loginEmail','loginPassword'].forEach(id=>$(id)?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();signIn()}}));
+async function signUp(){
+ const name=$('signupName').value.trim(),email=$('signupEmail').value.trim(),password=$('signupPassword').value;
+ if(!name||!email||password.length<6)return toast('أدخل الاسم والبريد وكلمة مرور من 6 أحرف على الأقل');
+ try{
+  const s=await authRequest('signup',{email,password,data:{display_name:name}});
+  if(s.access_token){await activateSession(s);currentUser=s.user;await startApp()}
+  else toast('تم إنشاء الحساب. افحص بريدك لتأكيد التسجيل ثم سجّل الدخول.');
+ }catch(e){toast(e.message)}
+}
+async function resetPassword(){
+ const email=$('loginEmail').value.trim()||prompt('أدخل بريدك الإلكتروني');
+ if(!email)return;
+ try{
+  await authRequest('recover',{email},null,'?redirect_to='+encodeURIComponent(location.href.split('#')[0]));
+  toast('إذا كان البريد مسجلاً، سيصلك رابط إعادة تعيين كلمة المرور.');
+ }catch(e){toast(e.message)}
+}
+async function signOut(){
+ const s=loadSession();
+ if(s&&s.access_token){try{await authRequest('logout',{},s.access_token)}catch(e){}}
+ try{await db.auth.signOut()}catch(e){}
+ if(msgChannel){db.removeChannel(msgChannel);msgChannel=null}
+ if(liveChannel){db.removeChannel(liveChannel);liveChannel=null}
+ clearSession();isAppAdmin=false;currentUser=null;currentProfile=null;activeChat=null;
+ showApp(true);showPage('home');toast('تم تسجيل الخروج');
+}
+(async()=>{
+ let s=null;
+ try{await ensureSupabaseClient();const {data}=await db.auth.getSession();s=data?.session||null}catch(e){showApp(false);return}
+ if(!s)s=loadSession();
+ if(!s||!s.access_token){currentUser=null;showApp(true);showPage('home');return}
+ try{
+  currentUser=await authRequest('user',undefined,s.access_token);
+  await activateSession(s);await startApp();
+ }catch(e){
+  try{
+   const r=await authRequest('token',{refresh_token:s.refresh_token},null,'?grant_type=refresh_token');
+   await activateSession(r);currentUser=r.user;await startApp();
+  }catch(e2){clearSession();currentUser=null;showApp(true);showPage('home')}
+ }
+})();
+</script>
+<script>
+window.addEventListener('error',e=>console.error(e.message));
+window.addEventListener('unhandledrejection',e=>console.error(e.reason));
+setTimeout(()=>{const b=document.getElementById('loginButton');if(b&&!b.dataset.bound){b.dataset.bound='1';b.addEventListener('click',()=>{if(typeof window.signIn!=='function'){const m='تعذر تشغيل تسجيل الدخول: JavaScript لم يكتمل تحميله.';const st=document.getElementById('loginStatus');if(st)st.textContent=m;const toastBox=document.getElementById('toast');if(toastBox){toastBox.textContent=m;toastBox.style.display='block';}}});}},800);
+</script>
+<noscript><p style="text-align:center;padding:30px">يرجى تفعيل JavaScript لاستخدام إسلام وايت.</p></noscript>
+</body>
+</html>
