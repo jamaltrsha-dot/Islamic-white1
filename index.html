@@ -973,15 +973,17 @@ function nshCardHTML(x,dup){
   const media=x.isVideo
     ?`<video class="postmedia" controls playsinline preload="none" src="${safeText(x.url)}" style="margin-top:8px"></video>`
     :`<button class="btn" style="width:100%;margin-top:8px" onclick="playQueueItem(${x.qi})">▶ تشغيل النشيد</button>`;
-  const words=String(x.caption||'').trim().split(/\s+/).filter(Boolean).length;
-  const desc=words>3?`<p class="small" style="margin:4px 0 0;white-space:pre-wrap">${safeText(x.caption)}</p>`:'';
+  const capWords=String(x.caption||'').trim().split(/\s+/).filter(Boolean);
+  const first5=capWords.length?capWords.slice(0,5).join(' ')+(capWords.length>5?' …':''):'نشيد بدون وصف';
+  const words=capWords.length;
+  const desc=words>5?`<p class="small" style="margin:4px 0 0;white-space:pre-wrap">${safeText(x.caption)}</p>`:'';
   const own=currentUser&&x.userId===currentUser.id;
   const inPl=nshInPlaylist(x.id);
   const plBtn=x.isAudio&&!x.isVideo?`<button onclick="nshTogglePlaylist('${x.id}')">${inPl?'✓ في القائمة':'➕ قائمة'}</button>`:'';
   return `<article class="card nasheed-card"><div style="flex:1;min-width:0">
+    <b style="display:block;font-size:17px;margin-bottom:4px">${safeText(first5)}</b>
     <div style="font-size:12px;color:var(--gold);word-break:break-all;margin-bottom:4px">📁 ${safeText(label)} ${dup?'<span style="background:#e0a03a22;color:#e0a03a;border-radius:8px;padding:1px 7px;font-size:11px;margin-right:4px">⚠ مكرر</span>':''}</div>
     <div class="small muted"${x.userId?` onclick="openPublicProfile('${x.userId}')" style="cursor:pointer"`:''}>${safeText(x.user)}${x.created?' · '+new Date(x.created).toLocaleDateString('ar'):''}</div>
-    <b style="display:block;font-size:17px;margin-top:4px">${safeText(x.title)}</b>
     ${desc}${media}
     <div class="item-view-actions" style="border:0;padding:6px 0 0;flex-wrap:wrap">
       ${plBtn}
