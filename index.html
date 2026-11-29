@@ -525,7 +525,7 @@ async function replaceStoryMedia(input){const file=input.files?.[0];input.value=
 async function deleteStory(){if(!activeStoryId||activeStoryOwnerId!==currentUser?.id)return toast('يمكنك حذف قصصك فقط');if(!confirm('هل تريد حذف هذه القصة؟'))return;const id=activeStoryId;const {data,error}=await db.from('stories').delete().eq('id',id).eq('user_id',currentUser.id).select('id');if(error)return toast(error.message);if(!data?.length)return toast('تعذر حذف القصة');closeStory();await loadStories();toast('تم حذف القصة')}
 async function deletePost(id){if(!currentUser)return toast('سجل الدخول أولاً');if(!confirm('هل تريد حذف مقطعك نهائياً؟'))return;const {data,error}=await db.from('posts').delete().eq('id',id).eq('user_id',currentUser.id).select('id');if(error)return toast(error.message);if(!data?.length)return toast('لم يتم الحذف؛ يمكنك حذف مقاطعك فقط');toast('تم حذف مقطعك');await Promise.all([loadFeed(),loadProfile()]);if(!$('page-reels').classList.contains('hidden'))await loadReels()}
 function normalizedMime(file){const n=(file.name||'').toLowerCase(),t=(file.type||'').toLowerCase();if(n.endsWith('.html')||n.endsWith('.htm'))return 'text/html';if(n.endsWith('.m4a')||t==='audio/x-m4a'||t==='audio/m4a')return 'audio/mp4';if(n.endsWith('.mp3')||t==='audio/mp3')return 'audio/mpeg';if(n.endsWith('.wav'))return 'audio/wav';if(n.endsWith('.ogg')||t==='audio/ogg; codecs=opus')return 'audio/ogg';if(n.endsWith('.aac'))return 'audio/aac';return file.type||'application/octet-stream'}
-async function uploadFile(file,folder){const ext=(file.name.split('.').pop()||'bin').replace(/[^a-zA-Z0-9]/g,'');const path=folder==='nasheeds'?`${currentUser.id}/${folder}/${crypto.randomUUID()}__${file.size}__${encodeURIComponent(file.name)}`:`${currentUser.id}/${folder}/${crypto.randomUUID()}.${ext}`;const {error}=await db.storage.from('islam-media').upload(path,file,{upsert:false,contentType:normalizedMime(file)});if(error)throw error;return db.storage.from('islam-media').getPublicUrl(path).data.publicUrl}
+async function uploadFile(file,folder){const ext=(file.name.split('.').pop()||'bin').replace(/[^a-zA-Z0-9]/g,'');const path=folder==='nasheeds'?`${currentUser.id}/${folder}/${crypto.randomUUID()}__${file.size}__${nshB64(file.name)}`:`${currentUser.id}/${folder}/${crypto.randomUUID()}.${ext}`;const {error}=await db.storage.from('islam-media').upload(path,file,{upsert:false,contentType:normalizedMime(file)});if(error)throw error;return db.storage.from('islam-media').getPublicUrl(path).data.publicUrl}
 let editingPostId=null;
 function closeEditPost(){editingPostId=null;$('editPostModal').classList.add('hidden')}
 async function editPost(id){
@@ -902,9 +902,15 @@ let nshTab='all',nshShown=NSH_PAGE,nshItems=[],nshRepeat='off',nshSpeedIdx=1,nsh
 function nshPlaylist(){try{return JSON.parse(localStorage.getItem(NSH_PL_KEY)||'[]')}catch(e){return []}}
 function nshWritePlaylist(list){localStorage.setItem(NSH_PL_KEY,JSON.stringify(list))}
 function nshInPlaylist(id){return nshPlaylist().some(t=>t.id===id)}
+function nshB64(str){const bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>{bin+=String.fromCharCode(b)});return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function nshUnB64(s){try{let t=s.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const bin=atob(t);return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}catch(e){return ''}}
 function nshParseKey(url){
-  try{const last=decodeURIComponent(String(url||'').split('?')[0].split('/').pop());
-    const m=last.match(/^[0-9a-f-]{36}__(\d+)__(.+)$/i);return m?{size:m[1],name:m[2]}:null}catch(e){return null}
+  try{const last=String(url||'').split('?')[0].split('/').pop();
+    const m=last.match(/^[0-9a-f-]{36}__(\d+)__([A-Za-z0-9_-]+)$/i);
+    if(m){const name=nshUnB64(m[2]);if(name)return {size:m[1],name}}
+    const old=decodeURIComponent(last).match(/^[0-9a-f-]{36}__(\d+)__(.+)$/i);
+    return old?{size:old[1],name:old[2]}:null;
+  }catch(e){return null}
 }
 function nshIsVideo(x){const mt=(x.media_type||x.mime||'').toLowerCase(),u=(x.url||'').toLowerCase();return mt.startsWith('video/')||/\.(mp4|webm|mov|m4v)(\?|$)/.test(u)}
 function nshIsAudio(x){const mt=(x.media_type||x.mime||'').toLowerCase(),u=(x.url||'').toLowerCase();return mt.startsWith('audio/')||/\.(m4a|mp3|wav|ogg|aac|flac)(\?|$)/.test(u)}
