@@ -392,7 +392,7 @@ function toggleAuth(s){$('loginForm').classList.toggle('hidden',s);$('signupForm
 function showApp(ok){$('appView').classList.remove('hidden');$('bottomNav').classList.remove('hidden');}
 function showPage(page){if(!currentUser&&['create','messages','profile','settings','search'].includes(page)){page='login';toggleAuth(false)}if(page==='reels'&&history.state?.reels!==true)history.pushState({reels:true},'');if(page==='messages'&&currentUser)setUnread(0);document.body.classList.toggle('reels-mode',page==='reels');['login','home','reels','nasheeds','create','search','profile','messages','settings'].forEach(p=>$('page-'+p)?.classList.toggle('hidden',p!==page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page!=='reels')document.querySelectorAll('#reelsFeed video').forEach(v=>v.pause());if(page==='home'){loadStories();loadFeed()}if(page==='reels')loadReels();if(page==='nasheeds')loadNasheeds();if(page==='profile'&&currentUser)loadProfile();if(page==='messages'&&currentUser)loadChatList();if(page==='settings'&&currentUser){checkAdmin();renderSettings()}if(page==='search')loadGroups()}
 function mediaMarkup(url,type){url=safeUrl(url);if(!url)return '';return type?.startsWith('video/')?`<video class="postmedia" controls playsinline preload="metadata" src="${safeText(url)}"></video>`:`<img class="postmedia" src="${safeText(url)}" alt="وسائط المقطع" loading="lazy">`}
-async function startApp(){const user=currentUser;if(!user){showApp(false);return}showApp(true);await ensureProfile();await checkAdmin();subscribeMessages();subscribeLive();await loadAppSettings();if(lockEnabled())showLock();try{await loadUnread()}catch(e){console.error(e)}checkApkUpdate();setLang(localStorage.getItem('islamwhite-lang')||'ar');checkNewReplies();setInterval(checkNewReplies,60000);
+async function startApp(){const user=currentUser;if(!user){showApp(false);return}showApp(true);await ensureProfile();await checkAdmin();subscribeMessages();subscribeLive();await loadAppSettings();if(lockEnabled())showLock();try{await loadUnread()}catch(e){console.error(e)}checkApkUpdate();setLang(localStorage.getItem('islamwhite-lang')||'ar');handleGroupHash();checkNewReplies();setInterval(checkNewReplies,60000);
  await loadMyReposts();showPage('home');
  const hash=location.hash.replace(/^#/,'');
  const sharedUser=new URLSearchParams(hash).get('user');
@@ -1149,6 +1149,8 @@ async function adminReplySupport(id){
   toast('تم إرسال الرد ✓');loadAdminSupport();
 }
 async function checkNewReplies(){
+  const pendingGroup=localStorage.getItem('islamwhite-pending-group');
+  if(currentUser&&pendingGroup){localStorage.removeItem('islamwhite-pending-group');joinGroupByCode(pendingGroup)}
   if(!currentUser)return;
   try{
     const {data:sup}=await db.from('support_messages').select('id').eq('user_id',currentUser.id).not('reply','is',null);
@@ -1509,78 +1511,258 @@ function showStatsList(t){
 function closeStats(){$('statsModal').classList.add('hidden')}
 
 let currentGroupId=null;
+/* ===== المجموعات والقنوات: محادثة كاملة، أعضاء، مشرفون، رابط دعوة، إغلاق، تعديل ===== */
+let groupState={id:null,info:null,role:null,members:[],poll:null};
+const GROUP_ROLE_LABEL={owner:'المالك',admin:'مشرف',member:'عضو'};
+function groupCanManage(){return ['owner','admin'].includes(groupState.role)}
+function groupCanPost(){const i=groupState.info;if(!i||!groupState.role)return false;if(i.is_closed)return false;if(i.is_channel)return groupCanManage();return true}
+function groupInviteLink(code){return `${location.origin}${location.pathname}#group=${code}`}
+function randomInviteCode(){const a=new Uint8Array(9);crypto.getRandomValues(a);const alpha='abcdefghijkmnpqrstuvwxyz23456789';return Array.from(a,b=>alpha[b%alpha.length]).join('')}
+
 async function loadGroups(){
- const box=$('groupsList');if(!box||!currentUser)return;
- box.innerHTML='<div class="empty">جارٍ تحميل المجموعات...</div>';
- const {data:groups,error}=await db.from('groups').select('id,name,description,created_by,created_at,is_channel').order('created_at',{ascending:false}).limit(50);
- if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
- if(!groups?.length){box.innerHTML='<div class="empty">لا توجد مجموعات بعد. أنشئ أول مجموعة 👥</div>';return}
- const {data:mem}=await db.from('group_members').select('group_id,user_id').in('group_id',groups.map(g=>g.id));
- box.innerHTML=groups.map(g=>{
-  const members=(mem||[]).filter(m=>m.group_id===g.id);
-  const joined=members.some(m=>m.user_id===currentUser.id);
-  return `<article class="card"><div class="row between"><div style="min-width:0;flex:1"><b>${g.is_channel?'📣 ':'👥 '}${safeText(g.name)}</b><div class="small muted">${safeText(g.description||'')}</div><div class="small muted">${g.is_channel?'📣 قناة':'👥'} ${members.length} ${g.is_channel?'مشترك':'عضو'}</div></div><button class="btn ${joined?'secondary':''}" onclick="openGroup('${g.id}')">${joined?'فتح':'عرض'}</button></div></article>`;
- }).join('');
+  const box=$('groupsList');if(!box||!currentUser)return;
+  box.innerHTML='<div class="empty">جارٍ تحميل المجموعات...</div>';
+  const [{data:groups,error},{data:mine}]=await Promise.all([
+    db.from('groups').select('id,name,description,is_channel,is_closed,avatar_url').order('created_at',{ascending:false}).limit(100),
+    db.from('group_members').select('group_id,role').eq('user_id',currentUser.id)]);
+  if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
+  const myMap=new Map((mine||[]).map(m=>[m.group_id,m.role]));
+  const joinBox=`<div class="searchline" style="margin-bottom:10px"><input id="joinCodeInput" placeholder="الصق رابط الدعوة أو الكود"><button class="btn secondary" onclick="joinGroupByCodeInput()">انضمام</button></div>`;
+  const rows=(groups||[]).map(g=>{
+    const r=myMap.get(g.id);
+    const badges=[g.is_channel?'📣 قناة':'👥 مجموعة',g.is_closed?'🔒 مغلقة':''].filter(Boolean).join(' · ');
+    return `<div class="card" style="margin:6px 0;cursor:pointer" onclick="${r?`openGroup('${g.id}')`:`previewGroup('${g.id}')`}">
+      <div class="row between"><b>${safeText(g.name)}</b><span class="small muted">${badges}</span></div>
+      <div class="small muted">${safeText(g.description||'')}</div>
+      <div class="small" style="margin-top:4px;color:var(--green)">${r?'عضو · '+GROUP_ROLE_LABEL[r]:'اضغط للانضمام'}</div></div>`;
+  }).join('');
+  box.innerHTML=joinBox+(rows||'<div class="empty">لا توجد مجموعات بعد. أنشئ أول مجموعة 👥</div>');
 }
+async function previewGroup(id){await joinById(id);openGroup(id)}
+async function joinById(gid){
+  const {error}=await db.from('group_members').insert({group_id:gid,user_id:currentUser.id,role:'member'});
+  if(error&&!/duplicate|unique/i.test(error.message))return toast(error.message);
+  toast('أهلاً بك في المجموعة 👥');
+}
+function handleGroupHash(){
+  const h=location.hash||'';
+  if(h.startsWith('#group=')){localStorage.setItem('islamwhite-pending-group',h.slice(7));history.replaceState(null,'',location.pathname+location.search)}
+}
+async function joinGroupByCodeInput(){
+  const raw=$('joinCodeInput').value.trim();
+  const code=raw.includes('group=')?raw.split('group=').pop().split('&')[0]:raw;
+  if(!code)return toast('الصق الرابط أو الكود');
+  await joinGroupByCode(code);
+}
+async function joinGroupByCode(code){
+  if(!currentUser)return toast('سجّل الدخول أولاً');
+  const {data:g,error}=await db.from('groups').select('id,is_closed').eq('invite_code',code).maybeSingle();
+  if(error)return toast(error.message);
+  if(!g)return toast('الرابط غير صالح');
+  if(g.is_closed)return toast('المجموعة مغلقة حالياً');
+  await joinById(g.id);
+  openGroup(g.id);
+}
+async function createGroup(){
+  const name=$('groupName').value.trim(),description=$('groupDesc').value.trim(),isChannel=!!$('groupIsChannel')?.checked;
+  if(!name)return toast('اكتب اسم المجموعة');
+  const btn=$('createGroupBtn');btn.disabled=true;
+  try{
+    const {data:g,error}=await db.from('groups').insert({name,description,created_by:currentUser.id,is_channel:isChannel,invite_code:randomInviteCode()}).select('id').single();
+    if(error)throw error;
+    const {error:me}=await db.from('group_members').insert({group_id:g.id,user_id:currentUser.id,role:'owner'});
+    if(me)throw me;
+    closeCreateGroup();toast('تم إنشاء المجموعة 👥');
+    await loadGroups();openGroup(g.id);
+  }catch(e){toast(e.message||e)}finally{btn.disabled=false}
+}
+async function openGroup(id){
+  groupState.id=id;currentGroupId=id;
+  $('groupModal').classList.remove('hidden');
+  await refreshGroup();
+  clearInterval(groupState.poll);
+  groupState.poll=setInterval(()=>{if(groupState.id&&!$('groupModal').classList.contains('hidden'))loadGroupMessages()},4000);
+}
+function closeGroup(){
+  clearInterval(groupState.poll);groupState.id=null;groupState.info=null;currentGroupId=null;
+  $('groupModal').classList.add('hidden');loadGroups();
+}
+async function refreshGroup(){
+  const id=groupState.id;if(!id)return;
+  const [{data:g,error:ge},{data:mem,error:me}]=await Promise.all([
+    db.from('groups').select('id,name,description,created_by,is_channel,is_closed,invite_code,avatar_url').eq('id',id).maybeSingle(),
+    db.from('group_members').select('user_id,role').eq('group_id',id)]);
+  if(ge||me||!g){$('groupContent').innerHTML='<div class="empty">تعذر تحميل المجموعة</div>';return}
+  const ids=(mem||[]).map(m=>m.user_id);
+  const {data:profs}=ids.length?await db.from('profiles').select('id,display_name,avatar_url').in('id',ids):{data:[]};
+  const pm=new Map((profs||[]).map(p=>[p.id,p]));
+  groupState.info=g;
+  groupState.members=(mem||[]).map(m=>({...m,profiles:pm.get(m.user_id)||null}));
+  groupState.role=groupState.members.find(m=>m.user_id===currentUser.id)?.role||null;
+  $('groupTitle').textContent=g.name;
+  renderGroupShell();
+  loadGroupMessages();
+}
+function renderGroupShell(){
+  const g=groupState.info,box=$('groupContent');
+  const joined=!!groupState.role;
+  const avatar=g.avatar_url?`<img src="${safeText(safeUrl(g.avatar_url)||'')}" style="width:52px;height:52px;border-radius:50%;object-fit:cover">`:`<div style="width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--panel2)">${g.is_channel?'📣':'👥'}</div>`;
+  const header=`<div class="row" style="gap:10px;align-items:center">${avatar}<div style="flex:1;min-width:0"><b>${safeText(g.name)}</b><div class="small muted">${safeText(g.description||'')}</div><div class="small muted">${groupState.members.length} عضو${g.is_closed?' · 🔒 مغلقة':''}${g.is_channel?' · 📣 قناة':''}</div></div>${joined&&groupCanManage()?'<button class="iconbtn" onclick="toggleGroupSettings()" aria-label="الإعدادات">⚙️</button>':''}</div>`;
+  const joinBtn=!joined?`<button class="btn" style="width:100%;margin-top:12px" onclick="joinGroup()">انضمام</button>`:'';
+  const hint=!joined?'':(g.is_closed?'<p class="hint">🔒 المجموعة مغلقة حالياً.</p>':(g.is_channel&&!groupCanManage()?'<p class="hint">📣 القناة: النشر للمالك والمشرفين فقط.</p>':''));
+  const composer=joined&&groupCanPost()?`<div class="row" style="gap:6px;margin-top:10px;align-items:flex-end">
+      <label class="comment-attach" title="إرفاق">📷<input id="groupMsgFile" type="file" accept="image/*,video/*,audio/*" hidden></label>
+      <textarea id="groupMsgInput" maxlength="2000" placeholder="اكتب رسالة..." style="flex:1;min-height:44px"></textarea>
+      <button id="groupSendBtn" class="btn" onclick="sendGroupMessage()">إرسال</button></div>`:'';
+  const leave=joined&&groupState.role!=='owner'?`<button class="btn secondary" style="width:100%;margin-top:8px" onclick="leaveGroup()">مغادرة المجموعة</button>`:'';
+  box.innerHTML=`${header}${joinBtn}${hint}<div id="groupSettings" class="hidden" style="margin-top:12px"></div>
+    <div id="groupMsgs" style="margin-top:12px;height:46vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px"></div>${composer}${leave}`;
+}
+async function loadGroupMessages(){
+  const box=$('groupMsgs');if(!box||!groupState.id)return;
+  if(!groupState.role){box.innerHTML='<div class="empty">انضم للمجموعة لعرض الرسائل</div>';return}
+  const {data,error}=await db.from('group_messages').select('id,sender_id,body,media_url,media_type,created_at').eq('group_id',groupState.id).order('created_at',{ascending:false}).limit(100);
+  if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
+  const names=new Map(groupState.members.map(m=>[m.user_id,m.profiles?.display_name||'مستخدم']));
+  const atBottom=box.scrollTop+box.clientHeight>=box.scrollHeight-40;
+  box.innerHTML=(data||[]).reverse().map(m=>{const mine=m.sender_id===currentUser.id;
+    return `<div class="bubble ${mine?'me':'bot'}">${mine?'':`<div class="small" style="font-weight:700;color:var(--green)">${safeText(names.get(m.sender_id)||'مستخدم')}</div>`}${m.body?safeText(m.body):''}${m.media_url?mediaMarkup(m.media_url,m.media_type):''}</div>`}).join('')||'<div class="empty">لا توجد رسائل بعد</div>';
+  if(atBottom)box.scrollTop=box.scrollHeight;
+}
+async function sendGroupMessage(){
+  if(!groupCanPost())return toast('لا يمكنك النشر في هذه المجموعة');
+  const input=$('groupMsgInput'),file=$('groupMsgFile')?.files?.[0];
+  const body=input.value.trim();
+  if(!body&&!file)return toast('اكتب رسالة أو أرفق ملفاً');
+  const btn=$('groupSendBtn');btn.disabled=true;let url=null;
+  try{
+    let media_type=null;
+    if(file){url=await uploadFile(file,'groups');media_type=normalizedMime(file)}
+    const {error}=await db.from('group_messages').insert({group_id:groupState.id,sender_id:currentUser.id,body:body||null,media_url:url,media_type});
+    if(error)throw error;
+    input.value='';if($('groupMsgFile'))$('groupMsgFile').value='';
+    await loadGroupMessages();
+  }catch(e){if(url)await removeUploadedFile(url);toast('تعذر الإرسال: '+(e.message||e))}
+  finally{btn.disabled=false}
+}
+function toggleGroupSettings(){
+  const p=$('groupSettings');if(!p)return;
+  if(p.classList.contains('hidden')){p.classList.remove('hidden');renderGroupSettings()}else p.classList.add('hidden');
+}
+function showGroupSettingsPanel(){const p=$('groupSettings');if(p){p.classList.remove('hidden');renderGroupSettings()}}
+function groupMemberRow(m){
+  const isOwner=groupState.role==='owner',isMe=m.user_id===currentUser.id;
+  let actions='';
+  if(m.role!=='owner'){
+    if(isOwner)actions+=m.role==='admin'?`<button class="btn secondary" onclick="setGroupRole('${m.user_id}','member')">إلغاء الإشراف</button>`:`<button class="btn secondary" onclick="setGroupRole('${m.user_id}','admin')">تعيين مشرف</button>`;
+    if(!isMe)actions+=`<button class="btn danger" onclick="removeGroupMember('${m.user_id}')">إزالة</button>`;
+  }
+  return `<div class="row between" style="margin:6px 0;gap:6px;flex-wrap:wrap"><span>${safeText(m.profiles?.display_name||'مستخدم')} <span class="small muted">· ${GROUP_ROLE_LABEL[m.role]}</span></span><span style="display:flex;gap:4px;flex-wrap:wrap">${actions}</span></div>`;
+}
+function renderGroupSettings(){
+  const p=$('groupSettings'),g=groupState.info;if(!p||!g)return;
+  p.innerHTML=`<div class="card">
+    <label>اسم المجموعة</label><input id="gsName" maxlength="60" value="${safeText(g.name)}">
+    <label>الوصف</label><textarea id="gsDesc" maxlength="300">${safeText(g.description||'')}</textarea>
+    <label>الصورة</label><input id="gsAvatar" type="file" accept="image/*">
+    <button class="btn" style="width:100%;margin-top:8px" onclick="saveGroupSettings()">حفظ التعديلات</button>
+    <div class="row" style="gap:8px;margin-top:10px"><button class="btn secondary" style="flex:1" onclick="toggleGroupClosed()">${g.is_closed?'🔓 فتح المجموعة':'🔒 إغلاق المجموعة'}</button><button class="btn secondary" style="flex:1" onclick="regenGroupInvite()">🔗 تجديد الرابط</button></div>
+    <label style="margin-top:10px">رابط الدعوة</label>
+    <div class="searchline"><input id="gsLink" readonly value="${safeText(groupInviteLink(g.invite_code))}"><button class="btn secondary" onclick="copyGroupLink()">نسخ</button></div>
+    <label style="margin-top:10px">إضافة عضو</label>
+    <div class="searchline"><input id="gsAddUser" placeholder="ابحث باسم المستخدم"><button class="btn secondary" onclick="searchGroupMember()">بحث</button></div>
+    <div id="gsAddResults"></div>
+    <label style="margin-top:10px">الأعضاء (${groupState.members.length})</label>
+    ${groupState.members.map(groupMemberRow).join('')}
+    ${groupState.role==='owner'?`<button class="btn danger" style="width:100%;margin-top:12px" onclick="deleteGroup()">🗑 حذف المجموعة</button>`:''}
+  </div>`;
+}
+async function saveGroupSettings(){
+  if(!groupCanManage())return;
+  const name=$('gsName').value.trim();if(!name)return toast('اكتب اسم المجموعة');
+  const patch={name,description:$('gsDesc').value.trim()};
+  const file=$('gsAvatar')?.files?.[0];let url=null;
+  try{
+    if(file){url=await uploadFile(file,'groups');patch.avatar_url=url}
+    const {error}=await db.from('groups').update(patch).eq('id',groupState.id);
+    if(error)throw error;
+    toast('تم الحفظ ✓');await refreshGroup();showGroupSettingsPanel();
+  }catch(e){if(url)await removeUploadedFile(url);toast('تعذر الحفظ: '+(e.message||e))}
+}
+async function toggleGroupClosed(){
+  if(!groupCanManage())return;
+  const next=!groupState.info.is_closed;
+  const {error}=await db.from('groups').update({is_closed:next}).eq('id',groupState.id);
+  if(error)return toast(error.message);
+  toast(next?'تم إغلاق المجموعة 🔒':'تم فتح المجموعة 🔓');
+  await refreshGroup();showGroupSettingsPanel();
+}
+async function regenGroupInvite(){
+  if(!groupCanManage())return;
+  const {error}=await db.from('groups').update({invite_code:randomInviteCode()}).eq('id',groupState.id);
+  if(error)return toast(error.message);
+  toast('تم تجديد الرابط (القديم ما يشتغل)');await refreshGroup();showGroupSettingsPanel();
+}
+function copyGroupLink(){
+  const link=groupInviteLink(groupState.info.invite_code);
+  if(navigator.clipboard)navigator.clipboard.writeText(link).then(()=>toast('تم نسخ رابط الدعوة ✓'),()=>toast(link));
+  else toast(link);
+}
+async function searchGroupMember(){
+  const q=$('gsAddUser').value.trim();if(!q)return toast('اكتب الاسم');
+  const {data,error}=await db.from('profiles').select('id,display_name').ilike('display_name',`%${q}%`).limit(8);
+  if(error)return toast(error.message);
+  const memberIds=new Set(groupState.members.map(m=>m.user_id));
+  $('gsAddResults').innerHTML=(data||[]).filter(u=>!memberIds.has(u.id)).map(u=>`<button class="btn secondary" style="width:100%;margin-top:4px" onclick="addGroupMember('${u.id}')">＋ ${safeText(u.display_name||'مستخدم')}</button>`).join('')||'<div class="empty">لا توجد نتائج</div>';
+}
+async function addGroupMember(uid){
+  if(!groupCanManage())return;
+  const {error}=await db.from('group_members').insert({group_id:groupState.id,user_id:uid,role:'member'});
+  if(error)return toast(error.message);
+  toast('تمت الإضافة ✓');await refreshGroup();showGroupSettingsPanel();
+}
+async function setGroupRole(uid,role){
+  if(groupState.role!=='owner')return;
+  const {error}=await db.from('group_members').update({role}).eq('group_id',groupState.id).eq('user_id',uid);
+  if(error)return toast(error.message);
+  toast(role==='admin'?'تم تعيين مشرف ✓':'تم إلغاء الإشراف');await refreshGroup();showGroupSettingsPanel();
+}
+async function removeGroupMember(uid){
+  if(!groupCanManage())return;
+  if(!confirm('إزالة هذا العضو من المجموعة؟'))return;
+  const {error}=await db.from('group_members').delete().eq('group_id',groupState.id).eq('user_id',uid);
+  if(error)return toast(error.message);
+  toast('تمت الإزالة');await refreshGroup();showGroupSettingsPanel();
+}
+async function joinGroup(){
+  if(!currentUser||!groupState.id)return;
+  if(groupState.info?.is_closed)return toast('المجموعة مغلقة حالياً');
+  await joinById(groupState.id);
+  await refreshGroup();
+}
+async function leaveGroup(){
+  if(!confirm('مغادرة المجموعة؟'))return;
+  const {error}=await db.from('group_members').delete().eq('group_id',groupState.id).eq('user_id',currentUser.id);
+  if(error)return toast(error.message);
+  closeGroup();
+}
+async function deleteGroup(){
+  if(groupState.role!=='owner')return;
+  if(!confirm('حذف المجموعة نهائياً مع كل رسائلها؟'))return;
+  const {error}=await db.from('groups').delete().eq('id',groupState.id);
+  if(error)return toast(error.message);
+  toast('تم حذف المجموعة');closeGroup();
+}
+
 function openCreateGroup(isChannel=false){setTimeout(()=>{if($('groupIsChannel'))$('groupIsChannel').checked=!!isChannel},0);
  if(!currentUser)return;
  $('groupName').value='';$('groupDesc').value='';if($('groupIsChannel'))$('groupIsChannel').checked=false;
  $('groupCreateModal').classList.remove('hidden');
 }
 function closeCreateGroup(){$('groupCreateModal').classList.add('hidden')}
-async function createGroup(){
- const name=$('groupName').value.trim(),description=$('groupDesc').value.trim();
- if(!name)return toast('اكتب اسم المجموعة');
- const btn=$('createGroupBtn');btn.disabled=true;
- const {data:g,error}=await db.from('groups').insert({name,description,created_by:currentUser.id,is_channel:!!$('groupIsChannel')?.checked}).select('id').single();
- if(error){btn.disabled=false;return toast(error.message)}
- await db.from('group_members').insert({group_id:g.id,user_id:currentUser.id});
- btn.disabled=false;closeCreateGroup();toast('تم إنشاء المجموعة 👥');
- await loadGroups();openGroup(g.id);
-}
-async function openGroup(id){
- currentGroupId=id;
- $('groupModal').classList.remove('hidden');
- $('groupContent').innerHTML='<div class="empty">جارٍ التحميل...</div>';
- await renderGroup();
-}
-function closeGroup(){currentGroupId=null;$('groupModal').classList.add('hidden');loadGroups()}
 function groupPostHTML(p){
  const pr=p.profiles||{};
  return `<article class="card"><div class="post-head"><div class="post-head-main" onclick="openPublicProfile('${p.user_id}')" style="cursor:pointer">${avatarHTML(pr,38)}<div><b>${safeText(pr.display_name||'مستخدم')} ${verifiedBadge(pr)}</b><div class="small muted">${new Date(p.created_at).toLocaleString('ar')}</div></div></div>${p.user_id===currentUser.id?`<button class="btn danger" onclick="deleteGroupPost('${p.id}')">حذف</button>`:''}</div>${p.caption?`<p>${clampText(p.caption)}</p>`:''}${mediaMarkup(p.media_url,p.media_type)}</article>`;
-}
-async function renderGroup(){
- const id=currentGroupId,box=$('groupContent');if(!id)return;
- const [{data:g},{data:members},{data:posts}]=await Promise.all([
-  db.from('groups').select('id,name,description,created_by,is_channel').eq('id',id).maybeSingle(),
-  db.from('group_members').select('user_id').eq('group_id',id),
-  db.from('posts').select('id,user_id,caption,media_url,media_type,created_at,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('group_id',id).order('created_at',{ascending:false}).limit(100)
- ]);
- if(!g){box.innerHTML='<div class="empty">تعذر تحميل المجموعة</div>';return}
- $('groupTitle').textContent=g.name;
- const joined=(members||[]).some(m=>m.user_id===currentUser.id);
- const isCreator=g.created_by===currentUser.id;
- const action=joined
-  ?(isCreator?'':'<button class="btn secondary" onclick="leaveGroup()">مغادرة</button>')
-  :'<button class="btn" onclick="joinGroup()">انضمام</button>';
- box.innerHTML=`
-  <p class="muted">${safeText(g.description||'')}</p>
-  <div class="row between"><span class="small muted">👥 ${(members||[]).length} عضو</span>${action}</div>
-  ${joined&&(!g.is_channel||isCreator)
-    ?`<div class=\"card\" style=\"margin-top:12px\"><textarea id=\"groupPostText\" maxlength="2200" placeholder="اكتب شيئاً للمجموعة..."></textarea><input id="groupPostFile" type="file" accept="image/*,video/*"><button id="groupPublishBtn" class="btn" style="width:100%" onclick="publishGroupPost()">نشر في المجموعة</button></div>`
-    :(g.is_channel?'<p class=\"hint\">📣 هذه قناة: النشر فيها للمالك فقط، والمشتركون يتابعون.</p>':'<p class=\"hint\">انضم إلى المجموعة لتتمكن من النشر فيها.</p>')}
-  <div style="margin-top:12px">${(posts||[]).length?(posts||[]).map(groupPostHTML).join(''):'<div class="empty">لا توجد مقاطع في المجموعة بعد</div>'}</div>`;
-}
-async function joinGroup(){
- const {error}=await db.from('group_members').insert({group_id:currentGroupId,user_id:currentUser.id});
- if(error)return toast(error.message);
- toast('أهلاً بك في المجموعة 👥');await renderGroup();
-}
-async function leaveGroup(){
- if(!confirm('مغادرة المجموعة؟'))return;
- const {error}=await db.from('group_members').delete().eq('group_id',currentGroupId).eq('user_id',currentUser.id);
- if(error)return toast(error.message);
- toast('تمت مغادرة المجموعة');await renderGroup();
 }
 async function publishGroupPost(){
  const caption=$('groupPostText').value.trim(),file=$('groupPostFile').files[0];
@@ -1592,14 +1774,14 @@ async function publishGroupPost(){
   if(file){url=await uploadFile(file,'groups');type=normalizedMime(file)}
   const {error}=await db.from('posts').insert({user_id:currentUser.id,caption,media_url:url,media_type:type,content_type:'post',group_id:currentGroupId});
   if(error)throw error;
-  toast('تم النشر في المجموعة ✓');await renderGroup();
+  toast('تم النشر في المجموعة ✓');await refreshGroup();
  }catch(e){toast('تعذر النشر: '+(e.message||e));btn.disabled=false;btn.textContent='نشر في المجموعة'}
 }
 async function deleteGroupPost(id){
  if(!confirm('حذف هذا المقطع؟'))return;
  const {error}=await db.from('posts').delete().eq('id',id).eq('user_id',currentUser.id);
  if(error)return toast(error.message);
- toast('تم الحذف');await renderGroup();
+ toast('تم الحذف');await refreshGroup();
 }
 
 let activityItems=[],activityCurrentKind='likes',activityCommentMap=new Map();
