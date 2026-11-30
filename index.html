@@ -254,7 +254,7 @@ body{background:radial-gradient(120% 60% at 50% -10%,#15402a 0%,var(--bg) 55%)}
 <section id="page-create" class="hidden"><div class="section-title">إنشاء محتوى</div><div class="card"><label>نوع المحتوى</label><select id="publishType" onchange="updatePublishAccept()"><option value="reel">ريلز</option><option value="nasheed">نشيد</option></select><label>الوصف أو اسم المحتوى</label><textarea id="postCaption" maxlength="2200" placeholder="اكتب وصفاً أو اسم النشيد..."></textarea><label id="publishFileLabel">صورة أو فيديو (حتى 50 ميغابايت)</label><input id="postFile" type="file" accept="image/*,video/*" multiple onchange="updateFileCount()"><div id="publishPreview" class="hint" style="margin-top:8px"></div><p class="hint" id="publishHint">اختر نوع المحتوى ثم أرفق الملف المناسب. تأكد من امتلاك حق نشره.</p><button id="publishPostBtn" class="btn" style="width:100%" onclick="publishPost()">نشر الآن</button></div></section>
 <section id="page-search" class="hidden"><div class="section-title">البحث والاستكشاف</div><div class="searchline"><input id="searchInput" placeholder="ابحث عن مستخدم..." onkeydown="if(event.key==='Enter')searchUsers()"><button class="btn" onclick="searchUsers()">بحث</button></div><div class="row between" style="margin-top:18px"><div class="section-title">👥 المجموعات</div><button class="btn secondary" onclick="openCreateGroup()">＋ مجموعة</button></div><div id="groupsList"></div><div id="searchResults"></div></section>
 <section id="page-profile" class="hidden"><div class="section-title">حسابي</div><div id="myProfile" class="card"></div><div class="row between"><div class="section-title">محتوى حسابي</div><button class="btn secondary" onclick="signOut()">تسجيل الخروج</button></div><div class="profile-tabs"><button id="myPostsTab" class="btn" onclick="switchMyProfileTab('posts')">المقاطع</button><button id="myVideosTab" class="btn secondary" onclick="switchMyProfileTab('videos')">🎬 الفيديوهات</button><button id="myRepostsTab" class="btn secondary" onclick="switchMyProfileTab('reposts')">🔁 إعادة النشر</button></div><div id="myPosts" class="postgrid"></div></section>
-<section id="page-messages" class="hidden"><div id="messagesRoot"><div class="section-title">الرسائل</div><button class="btn" style="width:100%;margin-bottom:10px" onclick="openAssistant()">🤖 Islamic White مساعد</button><button class="btn secondary" style="width:100%;margin-bottom:10px" onclick="openSupport()">🛟 <span data-i18n="support_btn">التواصل مع الدعم</span></button><div class="row" style="gap:8px;margin-bottom:10px"><button class="btn" style="flex:1" onclick="openCreateGroup(false)">＋ مجموعة</button><button class="btn secondary" style="flex:1" onclick="openCreateGroup(true)">📣 قناة</button></div><div class="card"><p class="hint">ابحث عن مستخدم وابدأ محادثة معه.</p><div id="chatList" class="chat-list"></div></div></div><div id="chatRoom" class="hidden card"><div class="row between"><div class="row"><button class="btn secondary" onclick="closeChat()">رجوع</button><b id="chatTitle">المحادثة</b></div><button class="btn secondary" onclick="loadMessages()">تحديث ↻</button></div><div id="chatMessages" class="chat-window"><div class="chat-messages" id="chatMessagesList"></div><div id="messageAttachmentPreview"></div><div class="chat-compose"><button class="chat-attach" onclick="$('messageFile').click()" title="إرفاق ملف">＋</button><button type="button" id="messageRecordBtn" class="voice-btn" onclick="toggleVoiceRecording('message')" title="تسجيل صوت">🎙️</button><input id="messageInput" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn" onclick="sendMessage()">إرسال</button><input id="messageFile" class="hidden" type="file" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.txt,.zip" onchange="previewMessageFile(this)"></div></div></div></section>
+<section id="page-messages" class="hidden"><div id="messagesRoot"><div class="section-title">الرسائل</div><button class="btn" style="width:100%;margin-bottom:10px" onclick="openAssistant()">🤖 Islamic White مساعد</button><button class="btn secondary" style="width:100%;margin-bottom:10px" onclick="openSupport()">🛟 <span data-i18n="support_btn">التواصل مع الدعم</span></button><div class="row" style="gap:8px;margin-bottom:10px"><button class="btn" style="flex:1" onclick="openCreateGroup(false)">＋ مجموعة</button><button class="btn secondary" style="flex:1" onclick="openCreateGroup(true)">📣 قناة</button></div><div id="groupsList" style="margin-bottom:10px"></div><div class="card"><p class="hint">ابحث عن مستخدم وابدأ محادثة معه.</p><div id="chatList" class="chat-list"></div></div></div><div id="chatRoom" class="hidden card"><div class="row between"><div class="row"><button class="btn secondary" onclick="closeChat()">رجوع</button><b id="chatTitle">المحادثة</b></div><button class="btn secondary" onclick="loadMessages()">تحديث ↻</button></div><div id="chatMessages" class="chat-window"><div class="chat-messages" id="chatMessagesList"></div><div id="messageAttachmentPreview"></div><div class="chat-compose"><button class="chat-attach" onclick="$('messageFile').click()" title="إرفاق ملف">＋</button><button type="button" id="messageRecordBtn" class="voice-btn" onclick="toggleVoiceRecording('message')" title="تسجيل صوت">🎙️</button><input id="messageInput" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn" onclick="sendMessage()">إرسال</button><input id="messageFile" class="hidden" type="file" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.txt,.zip" onchange="previewMessageFile(this)"></div></div></div></section>
 <section id="page-settings" class="hidden"><div class="section-title">الإعدادات</div><div class="card">
  <div class="setting-row"><div><b>المظهر</b><div class="small muted">تبديل الوضع الداكن والفاتح</div></div><button class="btn secondary" onclick="toggleTheme()">تبديل المظهر</button></div>
  <div class="setting-row"><div><b>تعديل الملف الشخصي</b><div class="small muted">الاسم والنبذة والصورة الشخصية</div></div><button class="btn secondary" onclick="editProfile()">تعديل</button></div>
@@ -275,7 +275,7 @@ body{background:radial-gradient(120% 60% at 50% -10%,#15402a 0%,var(--bg) 55%)}
   <div class="row between"><div><div class="section-title">🛡️ لوحة الإدارة</div><div class="hint">إدارة المستخدمين والمقاطع والإعدادات وتحديثات APK</div></div><span class="small" style="color:var(--green)">للمشرفين فقط</span></div>
   <div class="admin-tabs"><button class="btn secondary" data-admin-tab="posts" onclick="adminTab('posts')">إدارة المقاطع</button><button class="btn secondary" data-admin-tab="users" onclick="adminTab('users')">إدارة المستخدمين</button><button class="btn secondary" data-admin-tab="settings" onclick="adminTab('settings')">إعدادات التطبيق</button><button class="btn secondary" data-admin-tab="broadcast" onclick="adminTab('broadcast')">📣 رسالة / نسخة جديدة</button><button class="btn secondary" data-admin-tab="nasheeds" onclick="adminTab('nasheeds')">الأناشيد: تصنيف وتكرار</button><button class="btn secondary" data-admin-tab="support" onclick="adminTab('support')">الدعم والمساعد</button></div>
   <div id="adminPostsTab">
-   <label>ابحث في المقاطع</label><div class="searchline"><input id="adminPostQuery" placeholder="ابحث باسم المستخدم أو باسم الفيديو..." onkeydown="if(event.key==='Enter')adminSearchPosts()"><button class="btn" onclick="adminSearchPosts()">بحث</button></div><div id="adminPostResults"></div>
+   <label>ابحث في المقاطع</label><div class="searchline"><input id="adminPostQuery" placeholder="ابحث باسم المستخدم أو اسم الفيديو أو رقمه #66" onkeydown="if(event.key==='Enter')adminSearchPosts()"><button class="btn" onclick="adminSearchPosts()">بحث</button></div><div id="adminPostResults"></div>
   </div>
   <div id="adminUsersTab" class="hidden">
    <label>ابحث عن مستخدم</label><div class="searchline"><input id="adminUserQuery" placeholder="اسم المستخدم..." onkeydown="if(event.key==='Enter')adminSearchUsers()"><button class="btn" onclick="adminSearchUsers()">بحث</button></div><div id="adminUserResults"></div>
@@ -2202,15 +2202,24 @@ function adminTitle(p){
   }catch(e){}
   return 'فيديو '+new Date(p.created_at).toLocaleDateString('ar');
 }
+async function adminFeaturePost(id,featured){
+  if(!isAppAdmin)return toast('غير مصرح');
+  const {error}=await db.from('posts').update({is_featured:!!featured}).eq('id',id);
+  if(error)return toast('تعذر التحديث: '+error.message);
+  toast(featured?'تم تمييز المنشور ⭐':'تم إلغاء التمييز');
+  adminSearchPosts();
+}
 function adminVideoCard(p){
   const type=String(p.media_type||'');
   const url=safeUrl(p.media_url)||'';
   const media=type.startsWith('video/')?`<video src="${safeText(url)}" controls preload="none" style="width:100%;border-radius:10px;margin-top:6px"></video>`
     :(type.startsWith('audio/')?`<audio src="${safeText(url)}" controls preload="none" style="width:100%;margin-top:6px"></audio>`:'');
   return `<div class="card" style="margin:6px 0">
-    <div class="small muted">${safeText(p.profiles?.display_name||'مستخدم')} · ${new Date(p.created_at).toLocaleString('ar')}</div>
-    <b style="display:block;margin:4px 0;word-break:break-word">${safeText(adminTitle(p))}</b>${media}
-    <div class="item-view-actions" style="border:0;padding:6px 0 0"><button class="profile-delete" onclick="adminDeletePost('${p.id}')">🗑 حذف الفيديو</button></div></div>`;
+    <div class="small muted">#${p.post_no||'-'} · ${safeText(p.profiles?.display_name||'مستخدم')} · ${new Date(p.created_at).toLocaleString('ar')}</div>
+    <b style="display:block;margin:4px 0;word-break:break-word">${safeText(adminTitle(p))}</b>${p.is_featured?'<span class="small" style="color:var(--gold)">⭐ مميز</span>':''}${media}
+    <div class="item-view-actions" style="border:0;padding:6px 0 0;flex-wrap:wrap">
+      <button onclick="adminFeaturePost('${p.id}',${!p.is_featured})">${p.is_featured?'⭐ إلغاء التمييز':'⭐ تمييز'}</button>
+      <button class="profile-delete" onclick="adminDeletePost('${p.id}')">🗑 حذف</button></div></div>`;
 }
 async function adminSearchPosts(){
   if(!isAppAdmin)return toast('غير مصرح');
@@ -2219,8 +2228,15 @@ async function adminSearchPosts(){
   box.innerHTML='<div class="empty">جارٍ البحث...</div>';
   const [usersRes,postsRes]=await Promise.all([
     q?db.from('profiles').select('id,display_name').ilike('display_name',`%${q}%`).limit(10):Promise.resolve({data:[]}),
-    db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,profiles!posts_user_id_fkey(display_name)').not('media_url','is',null).order('created_at',{ascending:false}).limit(400)]);
+    db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,is_featured,post_no,profiles!posts_user_id_fkey(display_name)').not('media_url','is',null).order('created_at',{ascending:false}).limit(400)]);
   if(postsRes.error){box.innerHTML=`<div class="empty">${safeText(postsRes.error.message)}</div>`;return}
+  const numMatch=q.match(/^#?\s*(\d+)$/);
+  if(numMatch){
+    const {data:byNo,error:noErr}=await db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,is_featured,post_no,profiles!posts_user_id_fkey(display_name)').eq('post_no',Number(numMatch[1])).limit(5);
+    if(noErr){box.innerHTML=`<div class="empty">${safeText(noErr.message)}</div>`;return}
+    box.innerHTML=`<label>المنشور رقم ${safeText(numMatch[1])}</label>`+((byNo||[]).map(adminVideoCard).join('')||'<div class="empty">لا يوجد منشور بهذا الرقم</div>');
+    return;
+  }
   const qq=q.toLowerCase();
   const videos=(postsRes.data||[]).filter(p=>!q||adminTitle(p).toLowerCase().includes(qq));
   let html='';
@@ -2235,7 +2251,7 @@ async function adminShowUserVideos(uid){
   box.innerHTML='<div class="empty">جارٍ التحميل...</div>';
   const [{data:prof},{data:posts,error}]=await Promise.all([
     db.from('profiles').select('display_name').eq('id',uid).maybeSingle(),
-    db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,profiles!posts_user_id_fkey(display_name)').eq('user_id',uid).not('media_url','is',null).order('created_at',{ascending:false}).limit(300)]);
+    db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,is_featured,post_no,profiles!posts_user_id_fkey(display_name)').eq('user_id',uid).not('media_url','is',null).order('created_at',{ascending:false}).limit(300)]);
   if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
   box.innerHTML=`<div class="row between" style="margin-bottom:8px"><b>فيديوهات ${safeText(prof?.display_name||'المستخدم')} (${(posts||[]).length})</b><button class="btn secondary" onclick="adminSearchPosts()">رجوع</button></div>`+
     ((posts||[]).map(adminVideoCard).join('')||'<div class="empty">لا توجد فيديوهات لهذا المستخدم</div>');
