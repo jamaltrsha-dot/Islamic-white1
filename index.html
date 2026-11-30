@@ -56,7 +56,8 @@ input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--lin
 .reel{height:100%;min-height:100%;max-height:none;width:100%;background:#050806;border-radius:0;position:relative;overflow:hidden;margin:0;display:flex;align-items:center;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always;isolation:isolate}
 .reel video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,100vh);width:min(100%,100dvh);height:auto;max-height:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;background:#000}
 .reel-info{position:absolute;bottom:0;right:0;left:0;background:linear-gradient(transparent,rgba(0,0,0,.18) 28%,rgba(0,0,0,.86));padding:95px 14px 18px;color:white;z-index:2;pointer-events:none}
-.reel-info>*{pointer-events:auto}.reel-info .actions{display:flex;flex-direction:column;position:absolute;right:12px;left:auto;bottom:30px;gap:16px;margin:0}.reel-info .actions button{color:white;background:#0009;border:1px solid #ffffff35;border-radius:50%;width:50px;height:50px;font-size:11px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;backdrop-filter:blur(5px)}.reel-info .actions button strong{font-size:20px}.reel-caption{max-width:76%;margin-left:65px;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
+.reel-info>*{pointer-events:auto}.reel-info .actions{display:flex;flex-direction:column;position:absolute;left:12px;right:auto;bottom:30px;gap:16px;margin:0}
+.reel-info>*:not(.actions){margin-left:66px}.reel-info .actions button{color:white;background:#0009;border:1px solid #ffffff35;border-radius:50%;width:50px;height:50px;font-size:11px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;backdrop-filter:blur(5px)}.reel-info .actions button strong{font-size:20px}.reel-caption{max-width:76%;margin-left:65px;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
 .reel-owner-actions{display:flex;gap:8px;margin-top:10px}.reel-owner-actions button{background:#0008;color:white;border:1px solid #ffffff55;border-radius:10px;padding:7px 11px;font-size:12px}
 .reels-hint{text-align:center;padding:8px;color:var(--muted);font-size:12px}
 .comments-box{width:min(520px,100%);height:min(78vh,680px);display:flex;flex-direction:column;overflow:hidden}
@@ -392,7 +393,7 @@ function safeUrl(u){try{const x=new URL(String(u),location.href);return ['http:'
 function avatarHTML(p,size=''){return `<div class="avatar" ${size?`style="width:${size}px;height:${size}px"`:''}>${p?.avatar_url?`<img src="${safeText(p.avatar_url)}" alt="">`:safeText((p?.display_name||'م')[0])}</div>`}
 function toggleAuth(s){$('loginForm').classList.toggle('hidden',s);$('signupForm').classList.toggle('hidden',!s)}
 function showApp(ok){$('appView').classList.remove('hidden');$('bottomNav').classList.remove('hidden');}
-function showPage(page){if(!currentUser&&['create','messages','profile','settings','search'].includes(page)){page='login';toggleAuth(false)}if(page==='reels'&&history.state?.reels!==true)history.pushState({reels:true},'');if(page==='messages'&&currentUser)setUnread(0);document.body.classList.toggle('reels-mode',page==='reels');['login','home','reels','nasheeds','create','search','profile','messages','settings'].forEach(p=>$('page-'+p)?.classList.toggle('hidden',p!==page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page!=='reels')document.querySelectorAll('#reelsFeed video').forEach(v=>v.pause());if(page==='home'){loadStories();loadFeed()}if(page==='reels')loadReels();if(page==='nasheeds')loadNasheeds();if(page==='profile'&&currentUser)loadProfile();if(page==='messages'&&currentUser)loadChatList();if(page==='settings'&&currentUser){checkAdmin();renderSettings()}if(page==='search')loadGroups()}
+function showPage(page){if(!currentUser&&['create','messages','profile','settings','search'].includes(page)){page='login';toggleAuth(false)}if(page==='reels'&&history.state?.reels!==true)history.pushState({reels:true},'');if(page==='messages'&&currentUser)setUnread(0);document.body.classList.toggle('reels-mode',page==='reels');['login','home','reels','nasheeds','create','search','profile','messages','settings'].forEach(p=>$('page-'+p)?.classList.toggle('hidden',p!==page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page!=='reels')document.querySelectorAll('#reelsFeed video').forEach(v=>v.pause());if(page==='home'){loadStories();loadFeed()}if(page==='reels')loadReels();if(page==='nasheeds')loadNasheeds();if(page==='profile'&&currentUser)loadProfile();if(page==='messages'&&currentUser){loadChatList();loadGroups()}if(page==='settings'&&currentUser){checkAdmin();renderSettings()}if(page==='search')loadGroups()}
 function mediaMarkup(url,type){url=safeUrl(url);if(!url)return '';return type?.startsWith('video/')?`<video class="postmedia" controls playsinline preload="metadata" src="${safeText(url)}"></video>`:`<img class="postmedia" src="${safeText(url)}" alt="وسائط المقطع" loading="lazy">`}
 async function startApp(){const user=currentUser;if(!user){showApp(false);return}showApp(true);await ensureProfile();await checkAdmin();subscribeMessages();subscribeLive();await loadAppSettings();if(lockEnabled())showLock();try{await loadUnread()}catch(e){console.error(e)}checkApkUpdate();setLang(localStorage.getItem('islamwhite-lang')||'ar');handleGroupHash();checkNewReplies();setInterval(checkNewReplies,60000);
  await loadMyReposts();showPage('home');
@@ -1239,6 +1240,25 @@ async function loadNasheeds(searchText=''){
   renderNshList(nshTab==='all'?'لا توجد أناشيد بعد. يمكنك إضافة أول نشيد من صفحة النشر 🎵':'لا توجد نتائج');
 }
 
+
+async function nshRefreshSocial(ids){
+  if(!ids||!ids.length)return;
+  try{
+    const {data:lk}=await db.from('likes').select('post_id,user_id').in('post_id',ids).limit(2000);
+    const counts=new Map(),mine=new Set();
+    (lk||[]).forEach(r=>{counts.set(r.post_id,(counts.get(r.post_id)||0)+1);if(currentUser&&r.user_id===currentUser.id)mine.add(r.post_id)});
+    ids.forEach(id=>document.querySelectorAll(`[data-like-post="${id}"]`).forEach(b=>{
+      const on=mine.has(id);b.dataset.liked=String(on);b.classList.toggle('liked',on);
+      b.innerHTML=`<strong>${on?'♥':'♡'}</strong> إعجاب (<span class="like-count">${counts.get(id)||0}</span>)`;
+    }));
+    if(currentUser){
+      await loadMyReposts();
+      ids.forEach(id=>document.querySelectorAll(`[data-repost="${id}"]`).forEach(b=>{
+        const on=myReposts.has(id);b.classList.toggle('liked',on);b.innerHTML=`<strong>🔁</strong> ${on?'أُعيد':'إعادة نشر'}`;
+      }));
+    }
+  }catch(e){console.warn('nasheed social',e.message||e)}
+}
 function renderNshList(emptyMsg){
   nshEmpty=emptyMsg;
   const box=$('nasheedsFeed');if(!box)return;
@@ -1252,6 +1272,7 @@ function renderNshList(emptyMsg){
   const playAll=(nshTab==='playlist'&&queue.length)?`<button class="btn" style="width:100%;margin-bottom:10px" onclick="playQueueItem(0)">▶ تشغيل الكل (${queue.length})</button>`:'';
   box.innerHTML=nshExtraHtml+playAll+shown.map(x=>nshCardHTML(x,!!(x.dupKey&&counts[x.dupKey]>1))).join('')+
     (list.length>shown.length?`<button class="btn secondary" style="width:100%;margin:10px 0" onclick="nshMore()">عرض المزيد (${list.length-shown.length} متبقٍ)</button>`:'');
+  nshRefreshSocial(shown.map(x=>x.id));
 }
 
 function nshCardHTML(x,dup){
@@ -1273,6 +1294,8 @@ function nshCardHTML(x,dup){
     ${desc}${media}
     <div class="item-view-actions" style="border:0;padding:6px 0 0;flex-wrap:wrap">
       ${plBtn}
+      <button data-like-post="${x.id}" data-liked="false" onclick="toggleLike('${x.id}')">♡ إعجاب (<span class="like-count">0</span>)</button>
+      <button data-repost="${x.id}" onclick="toggleRepost('${x.id}')">🔁 إعادة نشر</button>
       <button onclick="nshDownloadId('${x.id}')">⬇ تنزيل</button>
       <button data-save-post="${x.id}" onclick="toggleSave('${x.id}')">${isSaved(x.id)?'🔖 محفوظ':'🔖 حفظ'}</button>
       ${own?`<button class="profile-delete" onclick="deletePost('${x.id}')">🗑 حذف</button>`:''}
@@ -1551,6 +1574,12 @@ async function loadGroups(){
     db.from('group_members').select('group_id,role').eq('user_id',currentUser.id)]);
   if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
   const myMap=new Map((mine||[]).map(m=>[m.group_id,m.role]));
+  const joinedIds=[...myMap.keys()];
+  const lastMap=new Map();
+  if(joinedIds.length){
+    const {data:lm}=await db.from('group_messages').select('group_id,body,media_type,created_at').in('group_id',joinedIds).order('created_at',{ascending:false}).limit(400);
+    (lm||[]).forEach(m=>{if(!lastMap.has(m.group_id))lastMap.set(m.group_id,m)});
+  }
   const joinBox=`<div class="searchline" style="margin-bottom:10px"><input id="joinCodeInput" placeholder="الصق رابط الدعوة أو الكود"><button class="btn secondary" onclick="joinGroupByCodeInput()">انضمام</button></div>`;
   const rowHTML=g=>{
     const r=myMap.get(g.id);
@@ -1558,6 +1587,7 @@ async function loadGroups(){
     return `<div class="card" style="margin:6px 0;cursor:pointer" onclick="${r?`openGroup('${g.id}')`:`previewGroup('${g.id}')`}">
       <div class="row between"><b>${safeText(g.name)}</b><span class="small muted">${badges}</span></div>
       <div class="small muted">${safeText(g.description||'')}</div>
+      ${lastMap.get(g.id)?`<div class="small" style="margin-top:6px">${safeText(lastMap.get(g.id).body||'📎 مرفق')} <span class="muted">· ${new Date(lastMap.get(g.id).created_at).toLocaleDateString('ar')}</span></div>`:''}
       <div class="small" style="margin-top:4px;color:var(--green)">${r?'عضو · '+GROUP_ROLE_LABEL[r]:'اضغط للانضمام'}</div></div>`;
   };
   const joinedGroups=(groups||[]).filter(g=>myMap.has(g.id)),otherGroups=(groups||[]).filter(g=>!myMap.has(g.id));
