@@ -72,7 +72,7 @@ input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--lin
 .bubble{max-width:82%;padding:9px 12px;border-radius:15px;background:var(--panel2);align-self:flex-start;overflow-wrap:anywhere}.bubble.mine{background:#176344;align-self:flex-end;color:white}
 .chat-compose{display:flex;gap:8px;align-items:center}.chat-compose input{margin:0}.chat-compose button{white-space:nowrap}
 .chat-attach{width:44px;height:44px;border-radius:12px;background:var(--panel2);color:var(--text);border:1px solid var(--line);font-size:20px;flex:none}
-.nasheed-card{display:flex;gap:12px;align-items:center}.nasheed-card audio{width:100%;margin-top:8px}.reel-sound-hint{position:absolute;top:18px;left:14px;z-index:4;background:#0009;color:#fff;border:1px solid #ffffff55;border-radius:24px;padding:8px 12px;font-size:12px}.reel video{touch-action:pan-y}.reel:after{content:"";position:absolute;inset:0;pointer-events:none;border:0}.reel-video{cursor:pointer}.reel-info{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.nasheed-card{display:flex;gap:12px;align-items:center}.nasheed-card audio{width:100%;margin-top:8px}.reel-sound-hint{position:absolute;top:18px;left:14px;z-index:4;background:#0009;color:#fff;border:1px solid #ffffff55;border-radius:24px;padding:8px 12px;font-size:12px}.reel video{touch-action:pan-y}.reel:after{content:"";position:absolute;inset:0;pointer-events:none;border:0}.reel-video{cursor:pointer;width:100%;height:100%;object-fit:cover}.reel-info{padding-bottom:max(18px,env(safe-area-inset-bottom))}
 .modal{position:fixed;inset:0;background:#000a;z-index:120;display:flex;align-items:center;justify-content:center;padding:16px}.modalbox{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
 .btn.active{outline:2px solid var(--gold)}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border:0}
 #page-reels{position:fixed;inset:62px 0 70px;z-index:25;background:#050806;margin:0;padding:0;display:flex;flex-direction:column}
@@ -410,7 +410,7 @@ async function loadFeed(searchText=''){
  $('newPostsBanner')?.classList.add('hidden');
  if(!box.children.length)box.innerHTML='<div class="empty">جارٍ التحميل...</div>';
  const [{data:posts,error},{data:follows},{data:seen}]=await Promise.all([
-  (searchText?db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,post_no,shared_post_id,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').is('group_id',null).is('shared_post_id',null).ilike('caption','%'+searchText.replace(/[%_,()]/g,'')+'%').order('created_at',{ascending:false}).limit(150):db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,post_no,shared_post_id,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').is('group_id',null).is('shared_post_id',null).order('created_at',{ascending:false}).limit(150)),
+  (searchText?db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,post_no,shared_post_id,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').is('group_id',null).is('shared_post_id',null).or(reelSearchOr(searchText)).order('created_at',{ascending:false}).limit(150):db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,post_no,shared_post_id,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').is('group_id',null).is('shared_post_id',null).order('created_at',{ascending:false}).limit(150)),
   currentUser?db.from('follows').select('following_id').eq('follower_id',currentUser.id):Promise.resolve({data:[]}),
   currentUser?db.from('post_views').select('post_id').eq('viewer_id',currentUser.id).order('created_at',{ascending:false}).limit(1000):Promise.resolve({data:[]})
  ]);
@@ -921,6 +921,12 @@ function mixFeed(items,seenSet=new Set()){
   return [...out,...mixShuffle(stale)];
 }
 
+function reelSearchOr(t){
+  const c=String(t||'').trim();
+  const m=c.match(/^#?\s*(\d+)$/);
+  if(m)return `post_no.eq.${m[1]}`;
+  return `caption.ilike.%${c.replace(/[%_,()]/g,'')}%`;
+}
 async function loadReels(){
  const box=$('reelsFeed');if(reelsObserver){reelsObserver.disconnect();reelsObserver=null}box.innerHTML='<div class="empty">جارٍ تحميل الريلز...</div>';
  const {data,error}=await db.from('posts').select('id,user_id,caption,media_url,media_type,created_at,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').is('shared_post_id',null).like('media_type','video/%').order('created_at',{ascending:false}).limit(150);
@@ -955,7 +961,7 @@ const NSH_SPEEDS=[0.75,1,1.25,1.5,2];
 const NSH_REPEAT_LABELS={off:'🔁 بدون تكرار',all:'🔁 تكرار القائمة',one:'🔂 تكرار النشيد'};
 const NSH_TABS=[['all','الكل'],['curated','مختارات 🎧'],['playlist','قائمة التشغيل'],['fav','مفضلتي ❤️'],['saved','المحفوظات 🔖']];
 let nshCuratedId=null,nshExtraHtml='';
-const NSH_SELECT='id,user_id,caption,media_url,media_type,created_at,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)';
+const NSH_SELECT='id,user_id,caption,media_url,media_type,created_at,post_no,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)';
 const NSH_PAGE=30;
 let nshTab='all',nshShown=NSH_PAGE,nshItems=[],nshRepeat='off',nshSpeedIdx=1,nshSpeed=1,nshSearch='',nshEmpty='';
 
@@ -978,7 +984,7 @@ function nshShortTitle(caption){const w=String(caption||'').trim().split(/\s+/).
 function nshMakeItem(p){
   const k=nshParseKey(p.media_url),prof=p.profiles||{};
   const base={id:p.id,url:p.media_url,caption:p.caption||'',media_type:p.media_type||'',created:p.created_at,userId:p.user_id,user:prof.display_name||'مستخدم'};
-  return {...base,title:nshShortTitle(p.caption),name:k?k.name:'',dupKey:k?k.size+'|'+k.name:'',isVideo:nshIsVideo(base),isAudio:nshIsAudio(base)};
+  return {...base,post_no:p.post_no,title:nshShortTitle(p.caption),name:k?k.name:'',dupKey:k?k.size+'|'+k.name:'',isVideo:nshIsVideo(base),isAudio:nshIsAudio(base)};
 }
 function nshItemById(id){return nshItems.find(x=>x.id===id)||nshPlaylist().find(x=>x.id===id)}
 
@@ -1262,7 +1268,8 @@ async function nshRefreshSocial(ids){
 function renderNshList(emptyMsg){
   nshEmpty=emptyMsg;
   const box=$('nasheedsFeed');if(!box)return;
-  const list=nshSearch?nshItems.filter(x=>(x.caption+' '+x.name+' '+x.user).toLowerCase().includes(nshSearch)):nshItems;
+  const numQ=nshSearch.match(/^#?\s*(\d+)$/);
+  const list=nshSearch?nshItems.filter(x=>numQ?String(x.post_no)===numQ[1]:(x.caption+' '+x.name+' '+x.user).toLowerCase().includes(nshSearch)):nshItems;
   const queue=list.filter(x=>x.isAudio&&!x.isVideo);
   queue.forEach((x,i)=>{x.qi=i});
   nasheedQueue=queue.map(x=>({url:x.url,title:x.title}));
@@ -1289,6 +1296,7 @@ function nshCardHTML(x,dup){
   const plBtn=x.isAudio&&!x.isVideo?`<button onclick="nshTogglePlaylist('${x.id}')">${inPl?'✓ في القائمة':'➕ قائمة'}</button>`:'';
   return `<article class="card nasheed-card"><div style="flex:1;min-width:0">
     <b style="display:block;font-size:17px;margin-bottom:4px">${safeText(first5)}</b>
+    <div class="post-no">#${x.post_no||'-'}</div>
     <div style="font-size:12px;color:var(--gold);word-break:break-all;margin-bottom:4px">📁 ${safeText(label)} ${dup?'<span style="background:#e0a03a22;color:#e0a03a;border-radius:8px;padding:1px 7px;font-size:11px;margin-right:4px">⚠ مكرر</span>':''}</div>
     <div class="small muted"${x.userId?` onclick="openPublicProfile('${x.userId}')" style="cursor:pointer"`:''}>${safeText(x.user)}${x.created?' · '+new Date(x.created).toLocaleDateString('ar'):''}</div>
     ${desc}${media}
