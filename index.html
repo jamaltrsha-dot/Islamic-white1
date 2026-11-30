@@ -273,7 +273,7 @@ body{background:radial-gradient(120% 60% at 50% -10%,#15402a 0%,var(--bg) 55%)}
   <div class="row between"><div><div class="section-title">🛡️ لوحة الإدارة</div><div class="hint">إدارة المستخدمين والمقاطع والإعدادات وتحديثات APK</div></div><span class="small" style="color:var(--green)">للمشرفين فقط</span></div>
   <div class="admin-tabs"><button class="btn secondary" data-admin-tab="posts" onclick="adminTab('posts')">إدارة المقاطع</button><button class="btn secondary" data-admin-tab="users" onclick="adminTab('users')">إدارة المستخدمين</button><button class="btn secondary" data-admin-tab="settings" onclick="adminTab('settings')">إعدادات التطبيق</button><button class="btn secondary" data-admin-tab="broadcast" onclick="adminTab('broadcast')">📣 رسالة / نسخة جديدة</button><button class="btn secondary" data-admin-tab="nasheeds" onclick="adminTab('nasheeds')">الأناشيد: تصنيف وتكرار</button><button class="btn secondary" data-admin-tab="support" onclick="adminTab('support')">الدعم والمساعد</button></div>
   <div id="adminPostsTab">
-   <label>ابحث في المقاطع</label><div class="searchline"><input id="adminPostQuery" placeholder="اكتب كلمة من الوصف أو اسم الناشر..." onkeydown="if(event.key==='Enter')adminSearchPosts()"><button class="btn" onclick="adminSearchPosts()">بحث</button></div><div id="adminPostResults"></div>
+   <label>ابحث في المقاطع</label><div class="searchline"><input id="adminPostQuery" placeholder="ابحث باسم المستخدم أو باسم الفيديو..." onkeydown="if(event.key==='Enter')adminSearchPosts()"><button class="btn" onclick="adminSearchPosts()">بحث</button></div><div id="adminPostResults"></div>
   </div>
   <div id="adminUsersTab" class="hidden">
    <label>ابحث عن مستخدم</label><div class="searchline"><input id="adminUserQuery" placeholder="اسم المستخدم..." onkeydown="if(event.key==='Enter')adminSearchUsers()"><button class="btn" onclick="adminSearchUsers()">بحث</button></div><div id="adminUserResults"></div>
@@ -669,7 +669,7 @@ async function publishPost(){
      if(!url||!type)throw new Error('لم يكتمل رفع الملف؛ لم يتم إنشاء منشور فارغ.');
     }
     if(!url||!type)throw new Error('لا يمكن نشر منشور بدون ملف وسائط.');
-    const payload={user_id:currentUser.id,caption:caption||file.name,media_url:url,media_type:type,content_type:kind,media_hash:hash};
+    const payload={user_id:currentUser.id,caption:caption||autoTitle(file),media_url:url,media_type:type,content_type:kind,media_hash:hash};
     const {error}=await db.from('posts').insert(payload);
     if(error){if(url)await removeUploadedFile(url);if(error.code==='23505'){duplicates++;continue;}throw error;}
     done++;
@@ -2156,89 +2156,55 @@ function adminTab(tab){
  $('adminPostsTab').classList.toggle('hidden',tab!=='posts');
  $('adminUsersTab').classList.toggle('hidden',tab!=='users');$('adminSettingsTab').classList.toggle('hidden',tab!=='settings');if(tab==='settings')loadAdminSettings();if(tab==='nasheeds')adminLoadPlaylists();$('adminNasheedTab').classList.toggle('hidden',tab!=='nasheeds');$('adminSupportTab').classList.toggle('hidden',tab!=='support');if(tab==='support'){loadAdminSupport()}$('adminBroadcastTab').classList.toggle('hidden',tab!=='broadcast');document.querySelectorAll('[data-admin-tab]').forEach(b=>b.classList.toggle('active',b.dataset.adminTab===tab));if(tab==='users'&&!$('adminUserResults').dataset.loaded){$('adminUserResults').dataset.loaded='1';adminSearchUsers()}
 }
+function autoTitle(file){
+  return 'فيديو · '+new Date().toLocaleString('ar',{dateStyle:'short',timeStyle:'short'});
+}
+function adminTitle(p){
+  const cap=String(p.caption||'').trim();
+  if(cap)return cap;
+  try{
+    const last=decodeURIComponent(String(p.media_url||'').split('?')[0].split('/').pop()||'');
+    if(last&&!/^[0-9a-f-]{36}/i.test(last))return last.replace(/\.[a-z0-9]{1,5}$/i,'');
+  }catch(e){}
+  return 'فيديو '+new Date(p.created_at).toLocaleDateString('ar');
+}
+function adminVideoCard(p){
+  const type=String(p.media_type||'');
+  const url=safeUrl(p.media_url)||'';
+  const media=type.startsWith('video/')?`<video src="${safeText(url)}" controls preload="none" style="width:100%;border-radius:10px;margin-top:6px"></video>`
+    :(type.startsWith('audio/')?`<audio src="${safeText(url)}" controls preload="none" style="width:100%;margin-top:6px"></audio>`:'');
+  return `<div class="card" style="margin:6px 0">
+    <div class="small muted">${safeText(p.profiles?.display_name||'مستخدم')} · ${new Date(p.created_at).toLocaleString('ar')}</div>
+    <b style="display:block;margin:4px 0;word-break:break-word">${safeText(adminTitle(p))}</b>${media}
+    <div class="item-view-actions" style="border:0;padding:6px 0 0"><button class="profile-delete" onclick="adminDeletePost('${p.id}')">🗑 حذف الفيديو</button></div></div>`;
+}
 async function adminSearchPosts(){
- if(!isAppAdmin)return toast('غير مصرح');
- const q=$('adminPostQuery').value.trim();
- const box=$('adminPostResults');box.innerHTML='<div class="empty">جارٍ البحث...</div>';
- const {data,error}=await db.rpc('admin_search_posts',{search_text:q});
- if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
- if(!data?.length){box.innerHTML='<div class="empty">لا توجد نتائج.</div>';return}
- box.innerHTML=data.map(p=>`<div class="card">
-  <div class="small muted">${safeText(p.display_name||'مستخدم')} · ${new Date(p.created_at).toLocaleString('ar')}</div>
-  <p>${safeText(p.caption||'مقطع بلا وصف')}</p>
-  ${mediaMarkup(p.media_url,p.media_type)}
-  <div class="row" style="flex-wrap:wrap;margin-top:10px">
-   <button class="btn secondary" onclick="adminFeaturePost('${p.id}',${!p.is_featured})">${p.is_featured?'إزالة التمييز':'تمييز ⭐'}</button>
-   <button class="btn danger" onclick="adminDeletePost('${p.id}')">حذف المقطع</button>
-  </div></div>`).join('');
+  if(!isAppAdmin)return toast('غير مصرح');
+  const q=$('adminPostQuery').value.trim();
+  const box=$('adminPostResults');
+  box.innerHTML='<div class="empty">جارٍ البحث...</div>';
+  const [usersRes,postsRes]=await Promise.all([
+    q?db.from('profiles').select('id,display_name').ilike('display_name',`%${q}%`).limit(10):Promise.resolve({data:[]}),
+    db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,profiles!posts_user_id_fkey(display_name)').not('media_url','is',null).order('created_at',{ascending:false}).limit(400)]);
+  if(postsRes.error){box.innerHTML=`<div class="empty">${safeText(postsRes.error.message)}</div>`;return}
+  const qq=q.toLowerCase();
+  const videos=(postsRes.data||[]).filter(p=>!q||adminTitle(p).toLowerCase().includes(qq));
+  let html='';
+  if(usersRes.data?.length){
+    html+='<label>المستخدمون (اضغط لعرض فيديوهاتهم)</label>'+usersRes.data.map(u=>`<div class="row between card" style="margin:6px 0"><span>${safeText(u.display_name||'مستخدم')}</span><button class="btn" onclick="adminShowUserVideos('${u.id}')">فيديوهاته</button></div>`).join('');
+  }
+  html+=`<label>الفيديوهات (${videos.length})</label>`+(videos.slice(0,60).map(adminVideoCard).join('')||'<div class="empty">لا توجد نتائج</div>');
+  box.innerHTML=html;
 }
-
-/* ===== لوحة الإدارة: قوائم الأناشيد المختارة + تصنيف المجموعات + حذف المكررات ===== */
-let adminNasheedCache=[],adminGroupMap=new Map();
-function nshNormWord(w){return String(w||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase()}
-function nshGroupKey(caption){const w=String(caption||'').trim().split(/\s+/).filter(Boolean).map(nshNormWord).filter(x=>x.length>=2&&!['نشيد','اناشيد','أناشيد'].includes(x));return w[0]||''}
-async function adminLoadNasheeds(){
-  const {data,error}=await db.from('posts').select('id,user_id,caption,media_url,media_type,created_at').eq('content_type','nasheed').order('created_at',{ascending:true}).limit(1000);
-  if(error)throw error;
-  adminNasheedCache=(data||[]).map(p=>nshMakeItem({...p,profiles:null}));
-  return adminNasheedCache;
-}
-async function adminLoadPlaylists(){
-  const box=$('adminPlaylists');if(!box)return;
-  const {data,error}=await db.from('nasheed_playlists').select('id,name,post_ids,created_at').order('created_at',{ascending:true});
-  if(error){box.innerHTML=`<div class="empty">تعذر تحميل القوائم: ${safeText(error.message)}</div>`;return}
-  box.innerHTML=(data||[]).map(p=>`<div class="row between" style="margin:6px 0;gap:8px"><span>📚 ${safeText(p.name)} <span class="small muted">(${(p.post_ids||[]).length})</span></span><button class="btn danger" onclick="adminDeletePlaylist('${p.id}')">حذف القائمة</button></div>`).join('')||'<div class="empty">لا توجد قوائم بعد</div>';
-}
-async function adminCreatePlaylist(name,ids){
-  const n=(name??$('plName').value).trim();if(!n)return toast('اكتب اسم القائمة');
-  const {error}=await db.from('nasheed_playlists').insert({name:n,post_ids:ids||[]});
-  if(error)return toast('تعذر إنشاء القائمة: '+error.message);
-  if(!ids&&$('plName'))$('plName').value='';
-  toast('تم إنشاء القائمة ✓');adminLoadPlaylists();
-}
-async function adminDeletePlaylist(id){
-  if(!confirm('حذف هذه القائمة؟ الأناشيد نفسها ما بتنحذف.'))return;
-  const {error}=await db.from('nasheed_playlists').delete().eq('id',id);
-  if(error)return toast(error.message);toast('تم حذف القائمة');adminLoadPlaylists();
-}
-async function adminGroupNasheeds(){
-  const box=$('adminGroups');box.innerHTML='<div class="empty">جارٍ التصنيف...</div>';
-  try{
-    const list=await adminLoadNasheeds();adminGroupMap=new Map();
-    list.forEach(x=>{const k=nshGroupKey(x.caption)||'__none__';if(!adminGroupMap.has(k))adminGroupMap.set(k,[]);adminGroupMap.get(k).push(x)});
-    const groups=[...adminGroupMap.entries()].filter(([k,v])=>v.length>=2&&k!=='__none__').sort((a,b)=>b[1].length-a[1].length);
-    window._adminGroupList=groups;
-    if(!groups.length){box.innerHTML='<div class="empty">لا توجد مجموعات تحتوي أكثر من نشيد واحد</div>';return}
-    box.innerHTML=groups.map(([k,v],i)=>`<div class="card" style="margin:6px 0"><div class="row between" style="gap:8px"><b>${safeText(k)} <span class="small muted">(${v.length})</span></b><button class="btn gold" onclick="adminPlaylistFromGroup(${i})">إنشاء قائمة</button></div><div class="small muted" style="margin-top:6px">${v.slice(0,5).map(x=>safeText(x.title)).join(' · ')}${v.length>5?' …':''}</div></div>`).join('');
-  }catch(e){box.innerHTML=`<div class="empty">تعذر التصنيف: ${safeText(e.message||e)}</div>`}
-}
-function adminPlaylistFromGroup(i){
-  const [k,v]=window._adminGroupList[i];
-  adminCreatePlaylist(k,v.map(x=>x.id));
-}
-async function adminFindDuplicates(){
-  const box=$('adminDupes');box.innerHTML='<div class="empty">جارٍ الفحص...</div>';
-  try{
-    const list=await adminLoadNasheeds();
-    const byKey=new Map();list.forEach(x=>{if(!x.dupKey)return;if(!byKey.has(x.dupKey))byKey.set(x.dupKey,[]);byKey.get(x.dupKey).push(x)});
-    const dupGroups=[...byKey.values()].filter(v=>v.length>1);
-    window._adminDupExtras=dupGroups.flatMap(v=>v.slice(1).map(x=>x.id));
-    if(!dupGroups.length){box.innerHTML='<div class="empty">لا توجد أناشيد مكررة ✓</div>';return}
-    box.innerHTML=`<div class="small" style="margin-bottom:8px">عدد المكررات الزائدة: <b>${window._adminDupExtras.length}</b> (يبقى الأقدم في كل مجموعة)</div>`+
-      `<button class="btn danger" style="width:100%;margin-bottom:8px" onclick="adminDeleteDuplicates()">حذف كل المكررات الزائدة</button>`+
-      dupGroups.map(v=>`<div class="card" style="margin:6px 0"><div class="small" style="word-break:break-all">📁 ${safeText(v[0].name)}</div><div class="small muted">${v.length} نسخ · الأقدم: ${safeText(v[0].user)}</div></div>`).join('');
-  }catch(e){box.innerHTML=`<div class="empty">تعذر الفحص: ${safeText(e.message||e)}</div>`}
-}
-async function adminDeleteDuplicates(){
-  const ids=window._adminDupExtras||[];if(!ids.length)return toast('لا يوجد مكررات');
-  if(!confirm(`حذف ${ids.length} نشيد مكرر؟ هذا الإجراء لا يمكن التراجع عنه.`))return;
-  let ok=0,fail=0;
-  for(const id of ids){const {error}=await db.rpc('admin_delete_post',{target_post:id});if(error)fail++;else ok++}
-  toast(`تم حذف ${ok}${fail?` · فشل ${fail}`:''}`);adminFindDuplicates();
-}
-async function adminFeaturePost(id,featured){
- const {error}=await db.rpc('admin_set_post_featured',{target_post:id,featured_value:featured});
- if(error)return toast(error.message);toast(featured?'تم تمييز المقطع':'تمت إزالة التمييز');adminSearchPosts();
+async function adminShowUserVideos(uid){
+  const box=$('adminPostResults');
+  box.innerHTML='<div class="empty">جارٍ التحميل...</div>';
+  const [{data:prof},{data:posts,error}]=await Promise.all([
+    db.from('profiles').select('display_name').eq('id',uid).maybeSingle(),
+    db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,profiles!posts_user_id_fkey(display_name)').eq('user_id',uid).not('media_url','is',null).order('created_at',{ascending:false}).limit(300)]);
+  if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
+  box.innerHTML=`<div class="row between" style="margin-bottom:8px"><b>فيديوهات ${safeText(prof?.display_name||'المستخدم')} (${(posts||[]).length})</b><button class="btn secondary" onclick="adminSearchPosts()">رجوع</button></div>`+
+    ((posts||[]).map(adminVideoCard).join('')||'<div class="empty">لا توجد فيديوهات لهذا المستخدم</div>');
 }
 async function adminDeletePost(id){
  if(!confirm('هل أنت متأكد من حذف هذا المقطع نهائياً؟'))return;
