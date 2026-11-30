@@ -407,7 +407,7 @@ async function loadFeed(searchText=''){
  $('newPostsBanner')?.classList.add('hidden');
  if(!box.children.length)box.innerHTML='<div class="empty">جارٍ التحميل...</div>';
  const [{data:posts,error},{data:follows},{data:seen}]=await Promise.all([
-  (searchText?db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,shared_post_id,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').is('group_id',null).ilike('caption','%'+searchText.replace(/[%_,()]/g,'')+'%').order('created_at',{ascending:false}).limit(150):db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,shared_post_id,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').is('group_id',null).order('created_at',{ascending:false}).limit(150)),
+  (searchText?db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,shared_post_id,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').is('group_id',null).is('shared_post_id',null).ilike('caption','%'+searchText.replace(/[%_,()]/g,'')+'%').order('created_at',{ascending:false}).limit(150):db.from('posts').select('id,user_id,caption,media_url,media_type,content_type,created_at,shared_post_id,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').is('group_id',null).is('shared_post_id',null).order('created_at',{ascending:false}).limit(150)),
   currentUser?db.from('follows').select('following_id').eq('follower_id',currentUser.id):Promise.resolve({data:[]}),
   currentUser?db.from('post_views').select('post_id').eq('viewer_id',currentUser.id).order('created_at',{ascending:false}).limit(1000):Promise.resolve({data:[]})
  ]);
@@ -416,8 +416,8 @@ async function loadFeed(searchText=''){
  // نُبقي إعادة النشر فقط إذا كان لها مرجع أصلي.
  const list=(posts||[]).filter(p=>{
   const hasMedia=!!(p.media_url&&p.media_type);
-  const isValidRepost=!!p.shared_post_id;
-  return hasMedia||isValidRepost;
+  // إعادة النشر لا تظهر في الرئيسية، تظهر فقط في تبويب إعادة النشر
+  return hasMedia&&!p.shared_post_id;
  });
  if(!list.length){box.innerHTML='<div class="empty">لا توجد مقاطع بعد. كن أول من يشارك فائدة 🌿</div>';return}
  const ids=list.map(p=>p.id);
@@ -920,7 +920,7 @@ function mixFeed(items,seenSet=new Set()){
 
 async function loadReels(){
  const box=$('reelsFeed');if(reelsObserver){reelsObserver.disconnect();reelsObserver=null}box.innerHTML='<div class="empty">جارٍ تحميل الريلز...</div>';
- const {data,error}=await db.from('posts').select('id,user_id,caption,media_url,media_type,created_at,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').like('media_type','video/%').order('created_at',{ascending:false}).limit(150);
+ const {data,error}=await db.from('posts').select('id,user_id,caption,media_url,media_type,created_at,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').is('shared_post_id',null).like('media_type','video/%').order('created_at',{ascending:false}).limit(150);
  if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
  const vids=(data||[]).filter(p=>p.media_url);if(!vids.length){box.innerHTML='<div class="empty">لا توجد مقاطع فيديو بعد. انشر فيديو ليظهر هنا.</div>';return}
  const ids=vids.map(v=>v.id);const [{data:likes},{data:comments},{data:views},{data:follows}]=await Promise.all([
