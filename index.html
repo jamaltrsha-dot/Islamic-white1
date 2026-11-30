@@ -387,7 +387,12 @@ async function ensureSupabaseClient(){
 let currentUser=null,currentProfile=null,activeChat=null,activeChatProfile=null;
 let publishInProgress=false,activeCommentPostId=null,reelsObserver=null;
 const $=id=>document.getElementById(id);
-function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3500)}
+function toast(m){
+ const t=$('toast');if(!t)return;
+ t.textContent=String(m??'');t.style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.style.display='none',5200);
+}
 function safeText(v=''){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function safeUrl(u){try{const x=new URL(String(u),location.href);return ['http:','https:','blob:'].includes(x.protocol)?x.href:''}catch(e){return ''}}
 function avatarHTML(p,size=''){return `<div class="avatar" ${size?`style="width:${size}px;height:${size}px"`:''}>${p?.avatar_url?`<img src="${safeText(p.avatar_url)}" alt="">`:safeText((p?.display_name||'م')[0])}</div>`}
@@ -2195,8 +2200,20 @@ function playAlertSound(kind){
 document.addEventListener('pointerdown',()=>{try{nshAudioCtx=nshAudioCtx||new (window.AudioContext||window.webkitAudioContext)();if(nshAudioCtx.state==='suspended')nshAudioCtx.resume()}catch(e){}},{once:true});
 function renderSoundSetting(){const b=$('soundBtn');if(b){const on=soundEnabled();b.textContent=on?'🔔 الصوت مفعّل':'🔕 الصوت متوقف';b.className='btn'+(on?'':' secondary')}}
 function toggleSound(){const on=soundEnabled();localStorage.setItem('islamwhite-sound',on?'off':'on');renderSoundSetting();if(!on)playAlertSound('notif');toast(on?'تم إيقاف الصوت':'تم تشغيل الصوت 🔔')}
-function showBrowserNotification(title,body){playAlertSound('notif');
- try{if('Notification' in window&&Notification.permission==='granted')new Notification(title,{body:body||''})}catch(e){}
+function showBrowserNotification(title,body,soundKind='notif'){
+ playAlertSound(soundKind);
+ try{
+  if('Notification' in window&&Notification.permission==='granted'){
+   const note=new Notification(title||'إشعار جديد',{
+    body:body||'لديك إشعار جديد داخل التطبيق',
+    icon:new URL('icon-192.png',location.href).href,
+    badge:new URL('icon-192.png',location.href).href,
+    tag:'islamwhite-'+Date.now(),
+    renotify:false
+   });
+   note.onclick=()=>{try{window.focus();note.close();openNotifs()}catch(e){}};
+  }
+ }catch(e){console.warn('Browser notification unavailable',e)}
 }
 function notificationsEnabled(){return localStorage.getItem('islamwhite-notifications')!=='off'}
 function renderNotificationsSetting(){renderSoundSetting();
@@ -2206,6 +2223,16 @@ function renderNotificationsSetting(){renderSoundSetting();
 }
 async function toggleNotifications(){
  const currentlyOn=notificationsEnabled();
+ // عند أول ضغط، اطلب إذن إشعارات الجهاز بدلاً من إيقاف التنبيهات المفعّلة افتراضياً.
+ if(currentlyOn&&'Notification' in window&&Notification.permission==='default'){
+  try{
+   const permission=await Notification.requestPermission();
+   renderNotificationsSetting();
+   if(permission==='granted')toast('تم السماح بإشعارات الجهاز ✓');
+   else toast('ستبقى إشعارات التطبيق الداخلية مفعّلة');
+  }catch(e){toast('تعذر طلب إذن الإشعارات')}
+  return;
+ }
  if(currentlyOn){
   localStorage.setItem('islamwhite-notifications','off');
   setNotifBadge(0);renderNotificationsSetting();
@@ -2230,8 +2257,10 @@ function onNewNotification(n){
  if(!n||!currentUser||n.user_id!==currentUser.id)return;
  if(!notificationsEnabled())return;
  setNotifBadge(unreadNotifs+1);
- toast(`${notifIcon(n.type)} ${n.title}`);
- showBrowserNotification(n.title,n.body);
+ const noticeTitle=n.title||'إشعار جديد';
+ const noticeBody=n.body||'لديك إشعار جديد';
+ toast(`${notifIcon(n.type)} ${noticeTitle}${noticeBody?' — '+noticeBody:''}`);
+ showBrowserNotification(noticeTitle,noticeBody);
 }
 
 async function sendBroadcast(){
@@ -2249,7 +2278,13 @@ async function sendBroadcast(){
    btn.textContent='جارٍ الإرسال...';
    const {error}=await db.from('broadcasts').insert({title,body,kind,url:url||null,version:enteredVersion||null,created_by:currentUser.id});
    if(error)throw error;
-   toast('تم الإرسال لكل المستخدمين ✓');
+   const {data:notifiedCount,error:notifError}=await db.rpc('admin_send_broadcast_notification',{
+    p_title:title||'إشعار من إدارة التطبيق',
+    p_body:body||'لديك إشعار جديد من إدارة التطبيق',
+    p_url:url||null
+   });
+   if(notifError)throw new Error('تم حفظ الإعلان، لكن تعذر إنشاء إشعارات المستخدمين. نفّذ كود SQL المرفق: '+notifError.message);
+   toast(`تم إرسال الإعلان والإشعارات إلى ${Number(notifiedCount)||0} مستخدم ✓`);
   }
   ['bcTitle','bcBody','bcVersion','bcUrl'].forEach(i=>$(i).value='');$('bcFile').value='';
  }catch(e){toast('تعذر الإرسال: '+(e.message||e))}
@@ -2268,10 +2303,18 @@ let msgChannel=null;
 function subscribeMessages(){
  if(msgChannel||!currentUser)return;
  msgChannel=db.channel('islamwhite-messages').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},payload=>{
-  const m=payload.new;if(m&&m.receiver_id===currentUser?.id&&m.sender_id!==currentUser.id)playAlertSound('message');if(!m||![m.sender_id,m.receiver_id].includes(currentUser.id))return;
+  const m=payload.new;if(!m||![m.sender_id,m.receiver_id].includes(currentUser.id))return;
+  const incoming=m.receiver_id===currentUser.id&&m.sender_id!==currentUser.id;
   const chatOpen=activeChat&&!$('chatRoom').classList.contains('hidden')&&(m.sender_id===activeChat||m.receiver_id===activeChat);
+  if(incoming){
+   const preview=String(m.body||m.content||'').startsWith('[[ATTACHMENT]]')?'أرسل إليك مرفقاً':String(m.body||m.content||'رسالة جديدة');
+   if(notificationsEnabled()){
+    toast('💬 رسالة جديدة — '+preview);
+    showBrowserNotification('رسالة جديدة',preview,'message');
+   }
+  }
   if(chatOpen)loadMessages();
-  else if(m.receiver_id===currentUser.id){toast('رسالة جديدة 💬');setUnread(unreadCount+1)}
+  else if(incoming)setUnread(unreadCount+1);
  }).subscribe();
 }
 let isAppAdmin=false;
