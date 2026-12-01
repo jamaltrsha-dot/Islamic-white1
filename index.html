@@ -2726,7 +2726,7 @@ async function signOut(){
 }
 (async()=>{
  let s=null;
- try{await ensureSupabaseClient();const {data}=await db.auth.getSession();s=data?.session||null}catch(e){showApp(false);return}
+ try{await ensureSupabaseClient();const {data}=await db.auth.getSession();s=data?.session||null}catch(e){showApp(true);showPage('login');const st=$('loginStatus');if(st)st.textContent='تعذر الاتصال بالخادم: '+(e?.message||'تحقق من الإنترنت ثم أعد المحاولة.');toast('تعذر الاتصال بالخادم. تحقق من الإنترنت وحاول مجدداً.');return}
  if(!s)s=loadSession();
  if(!s||!s.access_token){currentUser=null;showApp(true);showPage('home');return}
  try{
@@ -2746,9 +2746,6 @@ window.addEventListener('unhandledrejection',e=>console.error(e.reason));
 setTimeout(()=>{const b=document.getElementById('loginButton');if(b&&!b.dataset.bound){b.dataset.bound='1';b.addEventListener('click',()=>{if(typeof window.signIn!=='function'){const m='تعذر تشغيل تسجيل الدخول: JavaScript لم يكتمل تحميله.';const st=document.getElementById('loginStatus');if(st)st.textContent=m;const toastBox=document.getElementById('toast');if(toastBox){toastBox.textContent=m;toastBox.style.display='block';}}});}},800);
 </script>
 <noscript><p style="text-align:center;padding:30px">يرجى تفعيل JavaScript لاستخدام التطبيق.</p></noscript>
-
-<script>
-
 
 </body>
 </html>
