@@ -96,7 +96,7 @@ body.reels-mode .reel-info{padding-bottom:max(28px,env(safe-area-inset-bottom))}
 @media(max-width:699px){#page-reels{inset:62px 0 70px}.reel{border-radius:0}}
 @media(min-width:700px){body{padding-bottom:25px}.nav{position:sticky;top:62px;bottom:auto;border:1px solid var(--line);border-radius:0 0 16px 16px;max-width:680px;margin:auto}}
 
-.reels-exit{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:30;width:42px;height:42px;border-radius:50%;background:#000a;color:#fff;border:1px solid #ffffff55;font-size:18px;backdrop-filter:blur(6px)}
+.reels-exit{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:auto;z-index:9999;pointer-events:auto;touch-action:manipulation;width:42px;height:42px;border-radius:50%;background:#000a;color:#fff;border:1px solid #ffffff55;font-size:18px;backdrop-filter:blur(6px)}
 .heart-burst{position:absolute;left:50%;top:50%;font-size:120px;color:#ff6e83;pointer-events:none;z-index:5;text-shadow:0 4px 22px #000;animation:heartpop .85s ease forwards}
 @keyframes heartpop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}30%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 .badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--danger);color:#fff;border-radius:10px;font-size:10px;font-style:normal;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 5px}
@@ -408,7 +408,10 @@ function safeText(v=''){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;'
 function safeUrl(u){try{const x=new URL(String(u),location.href);return ['http:','https:','blob:'].includes(x.protocol)?x.href:''}catch(e){return ''}}
 function avatarHTML(p,size=''){return `<div class="avatar" ${size?`style="width:${size}px;height:${size}px"`:''}>${p?.avatar_url?`<img src="${safeText(p.avatar_url)}" alt="">`:safeText((p?.display_name||'م')[0])}</div>`}
 function toggleAuth(s){$('loginForm').classList.toggle('hidden',s);$('signupForm').classList.toggle('hidden',!s)}
-function showApp(ok){$('appView').classList.remove('hidden');$('bottomNav').classList.remove('hidden');}
+function showApp(ok){
+ $('appView').classList.toggle('hidden',!ok);
+ $('bottomNav').classList.toggle('hidden',!ok||!currentUser);
+}
 function showPage(page){if(!currentUser&&['create','messages','profile','settings','search'].includes(page)){page='login';toggleAuth(false)}if(page==='reels'&&history.state?.reels!==true)history.pushState({reels:true},'');if(page==='messages'&&currentUser)setUnread(0);document.body.classList.toggle('reels-mode',page==='reels');['login','home','reels','nasheeds','create','search','profile','messages','settings'].forEach(p=>$('page-'+p)?.classList.toggle('hidden',p!==page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page!=='reels')document.querySelectorAll('#reelsFeed video').forEach(v=>v.pause());if(page==='home'){loadStories();loadFeed()}if(page==='reels')loadReels();if(page==='nasheeds')loadNasheeds();if(page==='profile'&&currentUser)loadProfile();if(page==='messages'&&currentUser){loadChatList();setMsgSeg(localStorage.getItem('islamwhite-msg-seg')||'users')}if(page==='settings'&&currentUser){checkAdmin();renderSettings()}if(page==='search')loadGroups()}
 function mediaMarkup(url,type){url=safeUrl(url);if(!url)return '';return type?.startsWith('video/')?`<video class="postmedia" controls playsinline preload="metadata" src="${safeText(url)}"></video>`:`<img class="postmedia" src="${safeText(url)}" alt="وسائط المقطع" loading="lazy">`}
 async function startApp(){const user=currentUser;if(!user){showApp(false);return}showApp(true);await ensureProfile();await checkAdmin();subscribeMessages();subscribeLive();await loadAppSettings();if(lockEnabled())showLock();try{await loadUnread()}catch(e){console.error(e)}checkApkUpdate();setLang(localStorage.getItem('islamwhite-lang')||'ar');handleGroupHash();checkNewReplies();setInterval(checkNewReplies,60000);checkNewNotifications();setInterval(checkNewNotifications,15000);
@@ -2726,7 +2729,20 @@ async function signOut(){
 }
 (async()=>{
  let s=null;
- try{await ensureSupabaseClient();const {data}=await db.auth.getSession();s=data?.session||null}catch(e){showApp(true);showPage('login');const st=$('loginStatus');if(st)st.textContent='تعذر الاتصال بالخادم: '+(e?.message||'تحقق من الإنترنت ثم أعد المحاولة.');toast('تعذر الاتصال بالخادم. تحقق من الإنترنت وحاول مجدداً.');return}
+ try{
+  await ensureSupabaseClient();
+  const {data}=await db.auth.getSession();
+  s=data?.session||null;
+ }catch(e){
+  currentUser=null;
+  document.body.classList.remove('reels-mode');
+  showApp(true);
+  showPage('login');
+  const status=$('loginStatus');
+  if(status)status.textContent='تعذر تهيئة الاتصال: '+(e?.message||'تحقق من الإنترنت ثم أعد المحاولة.');
+  console.error('Startup/Supabase initialization failed:',e);
+  return;
+ }
  if(!s)s=loadSession();
  if(!s||!s.access_token){currentUser=null;showApp(true);showPage('home');return}
  try{
