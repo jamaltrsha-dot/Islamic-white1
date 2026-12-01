@@ -57,7 +57,7 @@ input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--lin
 .reel video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,100vh);width:min(100%,100dvh);height:auto;max-height:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;background:#000}
 .reel-info{position:absolute;bottom:0;right:0;left:0;background:linear-gradient(transparent,rgba(0,0,0,.18) 28%,rgba(0,0,0,.86));padding:95px 14px 18px;color:white;z-index:2;pointer-events:none}
 .reel-info>*{pointer-events:auto}.reel-info .actions{display:flex;flex-direction:column;position:absolute;left:12px;right:auto;bottom:30px;gap:16px;margin:0}
-.reel-info>*:not(.actions){margin-left:66px}.reel-info .actions button{color:white;background:#0009;border:1px solid #ffffff35;border-radius:50%;width:50px;height:50px;font-size:11px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;backdrop-filter:blur(5px)}.reel-info .actions button strong{font-size:20px}.reel-info .actions .reel-engagement{width:66px;height:auto;min-height:42px;border-radius:12px;padding:5px 3px;display:flex;flex-direction:column;gap:2px;background:#0009;border:1px solid #ffffff35;color:#fff;font-size:10px;line-height:1.35;cursor:pointer}.reel-engagement .eng-line{display:flex;justify-content:center;gap:3px;white-space:nowrap}.reel-engagement .eng-like-count{font-weight:800;color:#ff9bab}.reel-caption{max-width:76%;margin-left:65px;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
+.reel-info>*:not(.actions){margin-left:66px}.reel-info .actions button{color:white;background:#0009;border:1px solid #ffffff35;border-radius:50%;width:50px;height:50px;font-size:11px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;backdrop-filter:blur(5px)}.reel-info .actions button strong{font-size:20px}.reel-info .actions .reel-like-total{width:50px;text-align:center;margin-top:-13px;color:#fff;font-size:13px;font-weight:800;line-height:1.2;text-shadow:0 1px 4px #000;pointer-events:none}.reel-caption{max-width:76%;margin-left:65px;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
 .reel-owner-actions{display:flex;gap:8px;margin-top:10px}.reel-owner-actions button{background:#0008;color:white;border:1px solid #ffffff55;border-radius:10px;padding:7px 11px;font-size:12px}
 .reels-hint{text-align:center;padding:8px;color:var(--muted);font-size:12px}
 .comments-box{width:min(520px,100%);height:min(78vh,680px);display:flex;flex-direction:column;overflow:hidden}
@@ -530,7 +530,7 @@ async function toggleLike(id){
   b.dataset.liked=String(on);b.classList.toggle('liked',on);
   if(b.closest('.reel')){
    const icon=b.querySelector('strong');if(icon)icon.textContent=on?'♥':'♡';
-   const stat=b.closest('.actions')?.querySelector('.eng-like-count');
+   const stat=b.closest('.actions')?.querySelector(`[data-reel-like-total="${id}"]`);
    if(stat)stat.textContent=Math.max(0,Number(stat.textContent||0)+delta);
   }else{
    const count=b.querySelector('.like-count');
@@ -1102,20 +1102,17 @@ async function loadReels(){
  const counts=arr=>arr.reduce((m,x)=>{const k=x.post_id||x.following_id;m[k]=(m[k]||0)+1;return m},{});
  const lc=counts(likeRows),ccount=counts(commentRows),viewCounts=counts(viewRows),fanCounts=counts(followRows);
  // خلط جديد عند كل دخول/تحديث، مع منع تكرار نفس الترتيب السابق مباشرة.
- const orderedReels=mixShuffle([...vids]);
  const orderKey='islamwhite-reels-last-order';
- try{
-  const previous=JSON.parse(sessionStorage.getItem(orderKey)||'[]');
-  const current=orderedReels.map(x=>x.id);
-  if(orderedReels.length>1 && previous.length===current.length && current.every((id,i)=>id===previous[i])){
-   orderedReels.push(orderedReels.shift());
-  }else if(orderedReels.length>1 && previous[0]===current[0]){
-   const different=orderedReels.findIndex(x=>x.id!==previous[0]);
-   if(different>0)orderedReels.unshift(...orderedReels.splice(different,1));
-  }
-  sessionStorage.setItem(orderKey,JSON.stringify(orderedReels.map(x=>x.id)));
- }catch(e){}
- box.innerHTML=orderedReels.map((p,index)=>{const prof=p.profiles||{},ls=likeRows.filter(x=>x.post_id===p.id),liked=!!currentUser&&ls.some(x=>x.user_id===currentUser.id),cc=ccount[p.id]||0;return `<article class="reel" data-reel="${p.id}"><div class="reel-no">#${safeText(p.post_no||String(index+1))}</div><video class="reel-video" src="${safeText(p.media_url)}" playsinline loop preload="metadata" onclick="toggleReelPlayback(this)" ondblclick="event.preventDefault();event.stopPropagation();likeFromDoubleTap('${p.id}',this)"></video><button class="reel-sound-hint hidden" onclick="enableReelSound(this)">اضغط لتشغيل الصوت 🔊</button><div class="reel-info"><div class="row" onclick="openPublicProfile('${p.user_id}')" style="cursor:pointer"><div>${avatarHTML(prof,36)}</div><div><b>${safeText(prof.display_name||'مستخدم')} ${verifiedBadge(prof)}</b><div class="small">${new Date(p.created_at).toLocaleDateString('ar')}</div></div></div><p class="reel-caption">${clampText(p.caption||'')}</p>${currentUser&&p.user_id===currentUser.id?`<div class="reel-owner-actions"><button onclick="editPost('${p.id}')">✏️ تعديل</button><button onclick="deletePost('${p.id}')">🗑 حذف</button></div>`:''}<div class="actions"><button data-like-post="${p.id}" data-liked="${liked}" class="${liked?'liked':''}" onclick="toggleLike('${p.id}')"><strong>${liked?'♥':'♡'}</strong><span>إعجاب</span></button><button class="reel-engagement" type="button" onclick="showPostEngagement('${p.id}')"><span class="eng-line">👁 <b class="eng-view-count">${viewCounts[p.id]||0}</b></span><span class="eng-line">♥ <b class="eng-like-count">${ls.length}</b></span><span class="eng-line">👥 <b>${fanCounts[p.user_id]||0}</b></span></button><button onclick="openComments('${p.id}')"><strong>▢</strong><span id="comment-count-${p.id}">${cc}</span></button><button onclick="shareReel('${p.id}')"><strong>↗</strong><span>مشاركة</span></button><button onclick="toggleReelMute(this)"><strong>♫</strong><span>الصوت</span></button><button data-repost="${p.id}" class="${myReposts.has(p.id)?'liked':''}" onclick="toggleRepost('${p.id}')"><strong>🔁</strong><span>${myReposts.has(p.id)?'أُعيد':'إعادة نشر'}</span></button><button data-save-post="${p.id}" class="${isSaved(p.id)?'liked':''}" onclick="toggleSave('${p.id}')"><strong>🔖</strong><span>${isSaved(p.id)?'محفوظ':'حفظ'}</span></button>${currentUser&&p.user_id===currentUser.id?`<button onclick="openStats('${p.id}')"><strong>📊</strong><span>إحصائيات</span></button>`:''}</div></div></article>`}).join('');
+ let previous=[];
+ try{previous=JSON.parse(sessionStorage.getItem(orderKey)||'[]');if(!Array.isArray(previous))previous=[]}catch(e){previous=[]}
+ // نختار أول ريلز عشوائياً، مع ضمان ألا يكون هو أول ريلز في التحديث السابق.
+ let orderedReels=mixShuffle([...vids]);
+ if(orderedReels.length>1 && previous.length){
+  const choices=orderedReels.filter(x=>x.id!==previous[0]);
+  if(choices.length){const first=choices[Math.floor(Math.random()*choices.length)];orderedReels=[first,...mixShuffle(orderedReels.filter(x=>x.id!==first.id))]}
+ }
+ try{sessionStorage.setItem(orderKey,JSON.stringify(orderedReels.map(x=>x.id)))}catch(e){}
+ box.innerHTML=orderedReels.map((p,index)=>{const prof=p.profiles||{},ls=likeRows.filter(x=>x.post_id===p.id),liked=!!currentUser&&ls.some(x=>x.user_id===currentUser.id),cc=ccount[p.id]||0;return `<article class="reel" data-reel="${p.id}"><div class="reel-no">#${safeText(p.post_no||String(index+1))}</div><video class="reel-video" src="${safeText(p.media_url)}" playsinline loop preload="metadata" onclick="toggleReelPlayback(this)" ondblclick="event.preventDefault();event.stopPropagation();likeFromDoubleTap('${p.id}',this)"></video><button class="reel-sound-hint hidden" onclick="enableReelSound(this)">اضغط لتشغيل الصوت 🔊</button><div class="reel-info"><div class="row" onclick="openPublicProfile('${p.user_id}')" style="cursor:pointer"><div>${avatarHTML(prof,36)}</div><div><b>${safeText(prof.display_name||'مستخدم')} ${verifiedBadge(prof)}</b><div class="small">${new Date(p.created_at).toLocaleDateString('ar')}</div></div></div><p class="reel-caption">${clampText(p.caption||'')}</p>${currentUser&&p.user_id===currentUser.id?`<div class="reel-owner-actions"><button onclick="editPost('${p.id}')">✏️ تعديل</button><button onclick="deletePost('${p.id}')">🗑 حذف</button></div>`:''}<div class="actions"><button data-like-post="${p.id}" data-liked="${liked}" class="${liked?'liked':''}" onclick="toggleLike('${p.id}')"><strong>${liked?'♥':'♡'}</strong><span>إعجاب</span></button><span class="reel-like-total" data-reel-like-total="${p.id}" aria-label="عدد المعجبين">${ls.length}</span><button onclick="openComments('${p.id}')"><strong>▢</strong><span id="comment-count-${p.id}">${cc}</span></button><button onclick="shareReel('${p.id}')"><strong>↗</strong><span>مشاركة</span></button><button onclick="toggleReelMute(this)"><strong>♫</strong><span>الصوت</span></button><button data-repost="${p.id}" class="${myReposts.has(p.id)?'liked':''}" onclick="toggleRepost('${p.id}')"><strong>🔁</strong><span>${myReposts.has(p.id)?'أُعيد':'إعادة نشر'}</span></button><button data-save-post="${p.id}" class="${isSaved(p.id)?'liked':''}" onclick="toggleSave('${p.id}')"><strong>🔖</strong><span>${isSaved(p.id)?'محفوظ':'حفظ'}</span></button>${currentUser&&p.user_id===currentUser.id?`<button onclick="openStats('${p.id}')"><strong>📊</strong><span>إحصائيات</span></button>`:''}</div></div></article>`}).join('');
  const videos=[...box.querySelectorAll('.reel-video')];
  if('IntersectionObserver' in window){reelsObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{const v=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>=.65){recordView(v.closest('.reel')?.dataset.reel)}if(entry.isIntersecting&&entry.intersectionRatio>=.65&&localStorage.getItem('islamwhite-autoplay')!=='off'){videos.forEach(other=>{if(other!==v)other.pause()});v.play().catch(()=>{})}else v.pause()})},{threshold:[0,.35,.65,1]});videos.forEach(v=>reelsObserver.observe(v))}
 }
@@ -2255,7 +2252,7 @@ function subscribeLive(){
    db.from('comments').select('post_id',{count:'exact',head:true}).eq('post_id',id)
   ]);
   document.querySelectorAll(`[data-like-post="${id}"] .like-count`).forEach(el=>el.textContent=likesCount||0);
-  document.querySelectorAll(`[data-reel="${id}"] .eng-like-count`).forEach(el=>el.textContent=likesCount||0);
+  document.querySelectorAll(`[data-reel-like-total="${id}"]`).forEach(el=>el.textContent=likesCount||0);
   const cc=$('comment-count-'+id);if(cc)cc.textContent=commentsCount||0;
  };
  liveChannel=db.channel('islamwhite-live')
