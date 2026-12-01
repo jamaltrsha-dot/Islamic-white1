@@ -57,7 +57,7 @@ input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--lin
 .reel video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,100vh);width:min(100%,100dvh);height:auto;max-height:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;background:#000}
 .reel-info{position:absolute;bottom:0;right:0;left:0;background:linear-gradient(transparent,rgba(0,0,0,.18) 28%,rgba(0,0,0,.86));padding:95px 14px 18px;color:white;z-index:2;pointer-events:none}
 .reel-info>*{pointer-events:auto}.reel-info .actions{display:flex;flex-direction:column;position:absolute;left:12px;right:auto;bottom:30px;gap:16px;margin:0}
-.reel-info>*:not(.actions){margin-left:66px}.reel-info .actions button{color:white;background:#0009;border:1px solid #ffffff35;border-radius:50%;width:50px;height:50px;font-size:11px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;backdrop-filter:blur(5px)}.reel-info .actions button strong{font-size:20px}.reel-caption{max-width:76%;margin-left:65px;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
+.reel-info>*:not(.actions){margin-left:66px}.reel-info .actions button{color:white;background:#0009;border:1px solid #ffffff35;border-radius:50%;width:50px;height:50px;font-size:11px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;backdrop-filter:blur(5px)}.reel-info .actions button strong{font-size:20px}.reel-info .actions .reel-engagement{width:66px;height:auto;min-height:42px;border-radius:12px;padding:5px 3px;display:flex;flex-direction:column;gap:2px;background:#0009;border:1px solid #ffffff35;color:#fff;font-size:10px;line-height:1.35;cursor:pointer}.reel-engagement .eng-line{display:flex;justify-content:center;gap:3px;white-space:nowrap}.reel-engagement .eng-like-count{font-weight:800;color:#ff9bab}.reel-caption{max-width:76%;margin-left:65px;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
 .reel-owner-actions{display:flex;gap:8px;margin-top:10px}.reel-owner-actions button{background:#0008;color:white;border:1px solid #ffffff55;border-radius:10px;padding:7px 11px;font-size:12px}
 .reels-hint{text-align:center;padding:8px;color:var(--muted);font-size:12px}
 .comments-box{width:min(520px,100%);height:min(78vh,680px);display:flex;flex-direction:column;overflow:hidden}
@@ -230,11 +230,11 @@ body{background:radial-gradient(120% 60% at 50% -10%,#15402a 0%,var(--bg) 55%)}
 .post-no{font-size:12px;color:var(--gold);font-family:monospace;margin:4px 0 2px;letter-spacing:.5px}
 .pgcell{position:relative}.pgno{position:absolute;left:5px;top:5px;font-size:12px;background:#000c;color:#fff;border-radius:8px;padding:2px 7px;font-family:monospace;font-weight:700;pointer-events:none;z-index:2}
 .reel{position:relative}.reel-no{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:14px;z-index:6;background:#000b;color:#fff;padding:4px 10px;border-radius:12px;font-family:monospace;font-size:14px;font-weight:700;pointer-events:none}
-.reel-views{position:absolute;top:calc(env(safe-area-inset-top,0px) + 50px);left:14px;z-index:6;background:#000b;color:#fff;padding:3px 9px;border-radius:12px;font-size:12px;pointer-events:none}.pgviews{position:absolute;left:5px;bottom:5px;font-size:11px;background:#000c;color:#fff;border-radius:8px;padding:1px 6px;pointer-events:none;z-index:2}.post-views{font-size:12px;color:var(--muted);margin-inline-start:8px}
+.reel-views{display:none!important}.pgviews{position:absolute;left:5px;bottom:5px;font-size:11px;background:#000c;color:#fff;border-radius:8px;padding:1px 6px;pointer-events:none;z-index:2}.post-views{font-size:12px;color:var(--muted);margin-inline-start:8px}
 #reelsFeed .reel{position:relative;height:100dvh;min-height:100dvh;overflow:hidden}
 #reelsFeed .reel-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .reel-no{top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);font-size:15px;padding:5px 14px}
-.reel-views{top:calc(env(safe-area-inset-top,0px) + 50px);left:50%;transform:translateX(-50%)}
+.reel-views{display:none!important}
 #itemViewer .item-view-media{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;border-radius:0;background:#000;z-index:0}
 #itemViewer .item-view-media video,#itemViewer .item-view-media img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
 </style>
@@ -445,10 +445,10 @@ function safeUrl(u){try{const x=new URL(String(u),location.href);return ['http:'
 function avatarHTML(p,size=''){return `<div class="avatar" ${size?`style="width:${size}px;height:${size}px"`:''}>${p?.avatar_url?`<img src="${safeText(p.avatar_url)}" alt="">`:safeText((p?.display_name||'م')[0])}</div>`}
 function toggleAuth(s){$('loginForm').classList.toggle('hidden',s);$('signupForm').classList.toggle('hidden',!s)}
 function showApp(ok){$('appView').classList.remove('hidden');$('bottomNav').classList.remove('hidden');}
-function showPage(page){if(!currentUser&&['create','messages','profile','settings','search'].includes(page)){page='login';toggleAuth(false)}if(page==='reels'&&history.state?.reels!==true)history.pushState({reels:true},'');if(page==='messages'&&currentUser)setUnread(0);document.body.classList.toggle('reels-mode',page==='reels');['login','home','reels','nasheeds','create','search','profile','messages','settings'].forEach(p=>$('page-'+p)?.classList.toggle('hidden',p!==page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page!=='reels')document.querySelectorAll('#reelsFeed video').forEach(v=>v.pause());if(page==='home'){loadStories();loadFeed()}if(page==='reels')loadReels();if(page==='nasheeds')loadNasheeds();if(page==='profile'&&currentUser)loadProfile();if(page==='messages'&&currentUser){loadChatList();setMsgSeg(localStorage.getItem('islamwhite-msg-seg')||'users')}if(page==='settings'&&currentUser){checkAdmin();renderSettings()}if(page==='search')loadGroups()}
+function showPage(page){try{sessionStorage.setItem('islamwhite-last-page',page)}catch(e){}if(!currentUser&&['create','messages','profile','settings','search'].includes(page)){page='login';toggleAuth(false)}if(page==='reels'&&history.state?.reels!==true)history.pushState({reels:true},'');if(page==='messages'&&currentUser)setUnread(0);document.body.classList.toggle('reels-mode',page==='reels');['login','home','reels','nasheeds','create','search','profile','messages','settings'].forEach(p=>$('page-'+p)?.classList.toggle('hidden',p!==page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page!=='reels')document.querySelectorAll('#reelsFeed video').forEach(v=>v.pause());if(page==='home'){loadStories();loadFeed()}if(page==='reels')loadReels();if(page==='nasheeds')loadNasheeds();if(page==='profile'&&currentUser)loadProfile();if(page==='messages'&&currentUser){loadChatList();setMsgSeg(localStorage.getItem('islamwhite-msg-seg')||'users')}if(page==='settings'&&currentUser){checkAdmin();renderSettings()}if(page==='search')loadGroups()}
 function mediaMarkup(url,type){url=safeUrl(url);if(!url)return '';return type?.startsWith('video/')?`<video class="postmedia" controls playsinline preload="metadata" src="${safeText(url)}"></video>`:`<img class="postmedia" src="${safeText(url)}" alt="وسائط المقطع" loading="lazy">`}
 async function startApp(){const user=currentUser;if(!user){showApp(false);return}showApp(true);await ensureProfile();await checkAdmin();subscribeMessages();subscribeLive();await loadAppSettings();if(lockEnabled())showLock();try{await loadUnread()}catch(e){console.error(e)}checkApkUpdate();setLang(localStorage.getItem('islamwhite-lang')||'ar');handleGroupHash();checkNewReplies();setInterval(checkNewReplies,60000);checkNewNotifications();setInterval(checkNewNotifications,15000);
- await loadMyReposts();showPage('home');
+ await loadMyReposts();let restorePage='home';try{if(sessionStorage.getItem('islamwhite-last-page')==='reels')restorePage='reels'}catch(e){}showPage(restorePage);
  const hash=location.hash.replace(/^#/,'');
  const sharedUser=new URLSearchParams(hash).get('user');
  const reelMatch=hash.match(/^reel[-=]([0-9a-f-]{12,})$/i);
@@ -526,9 +526,22 @@ async function toggleLike(id){
  if(!currentUser)return toast('سجل الدخول أولاً');
  const buttons=[...document.querySelectorAll(`[data-like-post="${id}"]`)];if(!buttons.length)return;
  const liked=buttons[0].dataset.liked==='true',next=!liked;
- buttons.forEach(b=>{b.dataset.liked=String(next);b.classList.toggle('liked',next);const count=b.querySelector('.like-count');if(count)count.textContent=Math.max(0,Number(count.textContent||0)+(next?1:-1));const c=b.querySelector('.like-count')?.textContent??'';b.innerHTML=`<strong>${next?'♥':'♡'}</strong> إعجاب (<span class="like-count">${c}</span>)`});
+ const updateButton=(b,on,delta)=>{
+  b.dataset.liked=String(on);b.classList.toggle('liked',on);
+  if(b.closest('.reel')){
+   const icon=b.querySelector('strong');if(icon)icon.textContent=on?'♥':'♡';
+   const stat=b.closest('.actions')?.querySelector('.eng-like-count');
+   if(stat)stat.textContent=Math.max(0,Number(stat.textContent||0)+delta);
+  }else{
+   const count=b.querySelector('.like-count');
+   if(count)count.textContent=Math.max(0,Number(count.textContent||0)+delta);
+   const c=b.querySelector('.like-count')?.textContent??'';
+   b.innerHTML=`<strong>${on?'♥':'♡'}</strong> إعجاب (<span class="like-count">${c}</span>)`;
+  }
+ };
+ buttons.forEach(b=>updateButton(b,next,next?1:-1));
  const r=next?await db.from('likes').insert({post_id:id,user_id:currentUser.id}):await db.from('likes').delete().eq('post_id',id).eq('user_id',currentUser.id);
- if(r.error){buttons.forEach(b=>{b.dataset.liked=String(liked);b.classList.toggle('liked',liked);const count=b.querySelector('.like-count');if(count)count.textContent=Math.max(0,Number(count.textContent||0)+(next?-1:1));const c=b.querySelector('.like-count')?.textContent??'';b.innerHTML=`<strong>${liked?'♥':'♡'}</strong> إعجاب (<span class="like-count">${c}</span>)`});toast(r.error.message)}
+ if(r.error){buttons.forEach(b=>updateButton(b,liked,next?-1:1));toast(r.error.message)}
 }
 function addComment(id){openComments(id)}
 async function openComments(id){activeCommentPostId=id;$('commentsModal').classList.remove('hidden');$('commentsList').innerHTML='<div class="empty">جارٍ تحميل التعليقات...</div>';$('commentInput').value='';clearCommentAttachment();await loadComments(id);$('commentInput').focus()}
@@ -1078,18 +1091,31 @@ async function loadReels(){
  const {data,error}=await db.from('posts').select('id,user_id,caption,media_url,media_type,created_at,post_no,is_featured,profiles!posts_user_id_fkey(display_name,avatar_url,is_verified)').eq('content_type','reel').is('shared_post_id',null).like('media_type','video/%').limit(1000);
  if(error){box.innerHTML=`<div class="empty">${safeText(error.message)}</div>`;return}
  const vids=(data||[]).filter(p=>p.media_url);if(!vids.length){box.innerHTML='<div class="empty">لا توجد مقاطع فيديو بعد. انشر فيديو ليظهر هنا.</div>';return}
- const ids=vids.map(v=>v.id);const [{data:likes},{data:comments},{data:views},{data:follows}]=await Promise.all([
+ const ids=vids.map(v=>v.id);const ownerIds=[...new Set(vids.map(v=>v.user_id).filter(Boolean))];
+ const [{data:likes},{data:comments},{data:views},{data:follows}]=await Promise.all([
   db.from('likes').select('post_id,user_id').in('post_id',ids),
   db.from('comments').select('post_id').in('post_id',ids),
-  currentUser?db.from('post_views').select('post_id').eq('viewer_id',currentUser.id).in('post_id',ids):Promise.resolve({data:[]}),
-  currentUser?db.from('follows').select('following_id').eq('follower_id',currentUser.id):Promise.resolve({data:[]})
+  db.from('post_views').select('post_id,viewer_id').in('post_id',ids).limit(10000),
+  ownerIds.length?db.from('follows').select('following_id').in('following_id',ownerIds).limit(10000):Promise.resolve({data:[]})
  ]);
- const likeRows=likes||[],commentRows=comments||[],viewed=new Set((views||[]).map(x=>x.post_id)),following=new Set((follows||[]).map(x=>x.following_id));
- const counts=arr=>arr.reduce((m,x)=>{m[x.post_id]=(m[x.post_id]||0)+1;return m},{});
- const lc=counts(likeRows),ccount=counts(commentRows),now=Date.now();
- // اختيار الريلز عشوائياً من المقاطع المحفوظة في Supabase عند كل تحميل أو تحديث.
+ const likeRows=likes||[],commentRows=comments||[],viewRows=views||[],followRows=follows||[];
+ const counts=arr=>arr.reduce((m,x)=>{const k=x.post_id||x.following_id;m[k]=(m[k]||0)+1;return m},{});
+ const lc=counts(likeRows),ccount=counts(commentRows),viewCounts=counts(viewRows),fanCounts=counts(followRows);
+ // خلط جديد عند كل دخول/تحديث، مع منع تكرار نفس الترتيب السابق مباشرة.
  const orderedReels=mixShuffle([...vids]);
- box.innerHTML=orderedReels.map((p,index)=>{const prof=p.profiles||{},ls=likeRows.filter(x=>x.post_id===p.id),liked=!!currentUser&&ls.some(x=>x.user_id===currentUser.id),cc=ccount[p.id]||0;return `<article class="reel" data-reel="${p.id}"><div class="reel-no">#${safeText(p.post_no||String(index+1))}</div><div class="reel-views" data-views-of="${p.id}"></div><video class="reel-video" src="${safeText(p.media_url)}" playsinline loop preload="metadata" onclick="toggleReelPlayback(this)" ondblclick="event.preventDefault();event.stopPropagation();likeFromDoubleTap('${p.id}',this)"></video><button class="reel-sound-hint hidden" onclick="enableReelSound(this)">اضغط لتشغيل الصوت 🔊</button><div class="reel-info"><div class="row" onclick="openPublicProfile('${p.user_id}')" style="cursor:pointer"><div>${avatarHTML(prof,36)}</div><div><b>${safeText(prof.display_name||'مستخدم')} ${verifiedBadge(prof)}</b><div class="small">${new Date(p.created_at).toLocaleDateString('ar')}</div></div></div><p class="reel-caption">${clampText(p.caption||'')}</p>${currentUser&&p.user_id===currentUser.id?`<div class="reel-owner-actions"><button onclick="editPost('${p.id}')">✏️ تعديل</button><button onclick="deletePost('${p.id}')">🗑 حذف</button></div>`:''}<div class="actions"><button data-like-post="${p.id}" data-liked="${liked}" class="${liked?'liked':''}" onclick="toggleLike('${p.id}')"><strong>${liked?'♥':'♡'}</strong><span class="like-count">${ls.length}</span></button><button onclick="openComments('${p.id}')"><strong>▢</strong><span id="comment-count-${p.id}">${cc}</span></button><button onclick="shareReel('${p.id}')"><strong>↗</strong><span>مشاركة</span></button><button onclick="toggleReelMute(this)"><strong>♫</strong><span>الصوت</span></button><button data-repost="${p.id}" class="${myReposts.has(p.id)?'liked':''}" onclick="toggleRepost('${p.id}')"><strong>🔁</strong><span>${myReposts.has(p.id)?'أُعيد':'إعادة نشر'}</span></button><button data-save-post="${p.id}" class="${isSaved(p.id)?'liked':''}" onclick="toggleSave('${p.id}')"><strong>🔖</strong><span>${isSaved(p.id)?'محفوظ':'حفظ'}</span></button>${currentUser&&p.user_id===currentUser.id?`<button onclick="openStats('${p.id}')"><strong>📊</strong><span>إحصائيات</span></button>`:''}</div></div></article>`}).join('');
+ const orderKey='islamwhite-reels-last-order';
+ try{
+  const previous=JSON.parse(sessionStorage.getItem(orderKey)||'[]');
+  const current=orderedReels.map(x=>x.id);
+  if(orderedReels.length>1 && previous.length===current.length && current.every((id,i)=>id===previous[i])){
+   orderedReels.push(orderedReels.shift());
+  }else if(orderedReels.length>1 && previous[0]===current[0]){
+   const different=orderedReels.findIndex(x=>x.id!==previous[0]);
+   if(different>0)orderedReels.unshift(...orderedReels.splice(different,1));
+  }
+  sessionStorage.setItem(orderKey,JSON.stringify(orderedReels.map(x=>x.id)));
+ }catch(e){}
+ box.innerHTML=orderedReels.map((p,index)=>{const prof=p.profiles||{},ls=likeRows.filter(x=>x.post_id===p.id),liked=!!currentUser&&ls.some(x=>x.user_id===currentUser.id),cc=ccount[p.id]||0;return `<article class="reel" data-reel="${p.id}"><div class="reel-no">#${safeText(p.post_no||String(index+1))}</div><video class="reel-video" src="${safeText(p.media_url)}" playsinline loop preload="metadata" onclick="toggleReelPlayback(this)" ondblclick="event.preventDefault();event.stopPropagation();likeFromDoubleTap('${p.id}',this)"></video><button class="reel-sound-hint hidden" onclick="enableReelSound(this)">اضغط لتشغيل الصوت 🔊</button><div class="reel-info"><div class="row" onclick="openPublicProfile('${p.user_id}')" style="cursor:pointer"><div>${avatarHTML(prof,36)}</div><div><b>${safeText(prof.display_name||'مستخدم')} ${verifiedBadge(prof)}</b><div class="small">${new Date(p.created_at).toLocaleDateString('ar')}</div></div></div><p class="reel-caption">${clampText(p.caption||'')}</p>${currentUser&&p.user_id===currentUser.id?`<div class="reel-owner-actions"><button onclick="editPost('${p.id}')">✏️ تعديل</button><button onclick="deletePost('${p.id}')">🗑 حذف</button></div>`:''}<div class="actions"><button data-like-post="${p.id}" data-liked="${liked}" class="${liked?'liked':''}" onclick="toggleLike('${p.id}')"><strong>${liked?'♥':'♡'}</strong><span>إعجاب</span></button><button class="reel-engagement" type="button" onclick="showPostEngagement('${p.id}')"><span class="eng-line">👁 <b class="eng-view-count">${viewCounts[p.id]||0}</b></span><span class="eng-line">♥ <b class="eng-like-count">${ls.length}</b></span><span class="eng-line">👥 <b>${fanCounts[p.user_id]||0}</b></span></button><button onclick="openComments('${p.id}')"><strong>▢</strong><span id="comment-count-${p.id}">${cc}</span></button><button onclick="shareReel('${p.id}')"><strong>↗</strong><span>مشاركة</span></button><button onclick="toggleReelMute(this)"><strong>♫</strong><span>الصوت</span></button><button data-repost="${p.id}" class="${myReposts.has(p.id)?'liked':''}" onclick="toggleRepost('${p.id}')"><strong>🔁</strong><span>${myReposts.has(p.id)?'أُعيد':'إعادة نشر'}</span></button><button data-save-post="${p.id}" class="${isSaved(p.id)?'liked':''}" onclick="toggleSave('${p.id}')"><strong>🔖</strong><span>${isSaved(p.id)?'محفوظ':'حفظ'}</span></button>${currentUser&&p.user_id===currentUser.id?`<button onclick="openStats('${p.id}')"><strong>📊</strong><span>إحصائيات</span></button>`:''}</div></div></article>`}).join('');
  const videos=[...box.querySelectorAll('.reel-video')];
  if('IntersectionObserver' in window){reelsObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{const v=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>=.65){recordView(v.closest('.reel')?.dataset.reel)}if(entry.isIntersecting&&entry.intersectionRatio>=.65&&localStorage.getItem('islamwhite-autoplay')!=='off'){videos.forEach(other=>{if(other!==v)other.pause()});v.play().catch(()=>{})}else v.pause()})},{threshold:[0,.35,.65,1]});videos.forEach(v=>reelsObserver.observe(v))}
 }
@@ -2229,6 +2255,7 @@ function subscribeLive(){
    db.from('comments').select('post_id',{count:'exact',head:true}).eq('post_id',id)
   ]);
   document.querySelectorAll(`[data-like-post="${id}"] .like-count`).forEach(el=>el.textContent=likesCount||0);
+  document.querySelectorAll(`[data-reel="${id}"] .eng-like-count`).forEach(el=>el.textContent=likesCount||0);
   const cc=$('comment-count-'+id);if(cc)cc.textContent=commentsCount||0;
  };
  liveChannel=db.channel('islamwhite-live')
