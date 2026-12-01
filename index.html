@@ -1332,6 +1332,10 @@ async function checkNewNotifications(){
 }
 
 /* ===== عدد المشاهدات لكل مقطع (يتعبّى تلقائياً لأي عنصر ظاهر) ===== */
+document.addEventListener('loadedmetadata',e=>{
+  const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.videoWidth)return;
+  v.style.objectFit=v.videoWidth>v.videoHeight?'contain':'cover';
+},true);
 let viewsTimer=null;
 async function fillViewCounts(){
   const els=[...document.querySelectorAll('[data-views-of]:not([data-vdone])')];
@@ -1367,8 +1371,10 @@ async function showPostEngagement(postId){
   const {data:profs}=all.length?await db.from('profiles').select('id,display_name,avatar_url,is_verified').in('id',all):{data:[]};
   const pm=new Map((profs||[]).map(p=>[p.id,p]));
   const row=id=>{const p=pm.get(id)||{};return `<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="$('engageOverlay')?.remove();openPublicProfile('${id}')"><span style="display:flex;align-items:center;gap:8px">${avatarHTML(p,32)}<b>${safeText(p.display_name||'مستخدم')}</b></span></div>`};
-  $('engageBody').innerHTML=`<div class="section-title" style="font-size:15px">❤️ من أعجب (${likeIds.length})</div>${likeIds.map(row).join('')||'<div class="empty">لا أحد بعد</div>'}
-    <div class="section-title" style="font-size:15px;margin-top:14px">👁 المشاهدات (${viewCount??viewIds.length})</div>${viewIds.map(row).join('')||'<div class="empty">لا مشاهدات بعد</div>'}`;
+  $('engageBody').innerHTML=`<div class="row" style="gap:10px;margin-bottom:10px">
+      <div class="card" style="flex:1;text-align:center"><b style="font-size:24px">${likeIds.length}</b><div class="small muted">❤️ إعجاب</div></div>
+      <div class="card" style="flex:1;text-align:center"><b style="font-size:24px">${viewCount??viewIds.length}</b><div class="small muted">👁 مشاهدة</div></div></div>
+    <div class="section-title" style="font-size:15px">المعجبون</div>${likeIds.map(row).join('')||'<div class="empty">لا أحد بعد</div>'}`;
 }
 document.addEventListener('click',e=>{
   const c=e.target.closest&&e.target.closest('.like-count');
