@@ -243,6 +243,49 @@ body{background:radial-gradient(120% 60% at 50% -10%,#15402a 0%,var(--bg) 55%)}
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 
+
+<style id="reels-fullscreen-final-fix">
+/* إصلاح عرض الفيديو داخل شاشة الريلز */
+#page-reels,
+body.reels-mode #page-reels{
+  position:fixed!important;inset:0!important;width:100vw!important;
+  height:100vh!important;height:100dvh!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;background:#000!important;
+}
+#page-reels .reels-page,
+body.reels-mode #page-reels .reels-page,
+#reelsFeed,
+body.reels-mode #reelsFeed{
+  display:block!important;width:100vw!important;height:100%!important;
+  min-width:0!important;min-height:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+}
+#reelsFeed .reel,
+body.reels-mode #reelsFeed .reel{
+  position:relative!important;display:block!important;box-sizing:border-box!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  min-width:100vw!important;min-height:100vh!important;min-height:100dvh!important;
+  max-width:100vw!important;max-height:none!important;flex:0 0 100vh!important;flex-basis:100dvh!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;border-radius:0!important;
+  background:#000!important;
+}
+#reelsFeed .reel-video,
+body.reels-mode #reelsFeed .reel-video{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
+  max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
+  transform:none!important;object-fit:contain!important;object-position:center center!important;
+  background:#000!important;
+}
+#reelsFeed .reel-no,#reelsFeed .reel-views{z-index:8!important}
+#reelsFeed .reel-info{z-index:5!important}
+@supports(height:100svh){
+  #page-reels,body.reels-mode #page-reels,
+  #reelsFeed .reel,body.reels-mode #reelsFeed .reel{
+    height:100svh!important;min-height:100svh!important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="top"><div class="brand-wrap"><img class="brand-logo" src="icon-192.png" alt="Islam White" style="object-fit:cover;padding:0"><div><div class="brand">Islam <span>White</span></div><div class="brand-ar">إسلام وايت</div></div></div><div class="row top-actions"><button class="iconbtn" onclick="openNotifs()" aria-label="الإشعارات">🔔<i class="badge hidden" id="notifBadge"></i></button><button class="iconbtn" onclick="showPage('search')" aria-label="بحث">⌕</button><button class="iconbtn" onclick="showPage('settings')" aria-label="الإعدادات">⚙</button><button class="iconbtn" onclick="showPage(currentUser?'profile':'login')" aria-label="حسابي أو تسجيل الدخول">♙</button></div></div>
@@ -2703,23 +2746,4 @@ setTimeout(()=>{const b=document.getElementById('loginButton');if(b&&!b.dataset.
 
 </body>
 </html>
-<style id="reels-fullscreen-fix">
-/* عرض الريلز على كامل الشاشة مع الحفاظ على كامل أبعاد الفيديو دون قص */
-#page-reels{height:calc(100dvh - 132px);min-height:0}
-#page-reels .reels-page,#reelsFeed{height:100%;min-height:0}
-#reelsFeed .reel{height:100dvh;min-height:100dvh;max-height:100dvh;width:100%;flex:0 0 100dvh}
-#reelsFeed .reel-video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:#000}
-body.reels-mode #page-reels{inset:0;height:100dvh;min-height:100dvh}
-body.reels-mode #page-reels .reels-page,
-body.reels-mode #reelsFeed{height:100dvh;min-height:0}
-body.reels-mode #reelsFeed .reel{height:100dvh;min-height:100dvh;max-height:100dvh;flex:0 0 100dvh}
-body.reels-mode #reelsFeed .reel-video{object-fit:contain}
-@supports(height:100svh){
-  #page-reels{height:calc(100svh - 132px)}
-  #reelsFeed .reel{height:100svh;min-height:100svh;max-height:100svh;flex-basis:100svh}
-  body.reels-mode #page-reels,
-  body.reels-mode #page-reels .reels-page,
-  body.reels-mode #reelsFeed{height:100svh}
-  body.reels-mode #reelsFeed .reel{height:100svh;min-height:100svh;max-height:100svh;flex-basis:100svh}
-}
-</style>
+
