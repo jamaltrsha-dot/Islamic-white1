@@ -394,6 +394,20 @@ body.reels-mode #reelsFeed .reel-video{
 const SUPABASE_URL="https://rlceayqaewtehkvvdggz.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_4l9nIHdA5O0nlC7GONivlg_fC2kl3gY";
 const OFFLINE_MSG='تعذر الاتصال بالخادم. افتح التطبيق من متصفح حقيقي عبر رابط https، وليس من معاينة الملفات.';
+// Telegram relay: token and chat ID stay on Supabase Edge Function secrets.
+async function telegramRelay(action,payload={}){
+ try{
+  if(!db?.functions?.invoke)return;
+  const {data,error}=await db.functions.invoke('telegram-relay',{body:{action,...payload}});
+  if(error)console.warn('Telegram relay:',error.message);
+  return data;
+ }catch(e){console.warn('Telegram relay unavailable:',e?.message||e)}
+}
+function reportAppError(message,where='app'){
+ const msg=String(message||'خطأ غير معروف').slice(0,700);
+ telegramRelay('alert',{message:msg,where}).catch(()=>{});
+}
+
 function offlineDb(){
  const err={message:OFFLINE_MSG};
  const chain=()=>new Proxy(function(){},{get:(t,k)=>k==='then'?(res)=>res({data:null,error:err,count:null}):chain(),apply:()=>chain()});
@@ -605,7 +619,7 @@ let activeStoryId=null,activeStoryOwnerId=null,pendingStoryFile=null;
 function createStory(){$('storyFile').click()}
 function previewStoryFile(input){const file=input.files?.[0];if(!file)return;if(!file.type.startsWith('image/')&&!file.type.startsWith('video/')){input.value='';return toast('اختر صورة أو فيديو')};if(file.size>30*1024*1024){input.value='';return toast('حجم القصة يجب ألا يتجاوز 30 ميغابايت')};pendingStoryFile=file;const url=URL.createObjectURL(file);$('storyPreviewContent').innerHTML=file.type.startsWith('video/')?`<video src="${url}" controls playsinline style="width:100%;max-height:55vh"></video>`:`<img src="${url}" alt="معاينة القصة" style="width:100%;max-height:55vh;object-fit:contain">`;$('storyPreviewModal').classList.remove('hidden')}
 function cancelStoryPreview(){pendingStoryFile=null;$('storyFile').value='';$('storyPreviewContent').innerHTML='';$('storyPreviewModal').classList.add('hidden')}
-async function publishStoryPreview(){if(!pendingStoryFile||!currentUser)return toast('اختر ملفاً أولاً');const file=pendingStoryFile;try{const media_url=await uploadFile(file,'stories');const media_type=file.type.startsWith('video/')?'video':'image';const {error}=await db.from('stories').insert({user_id:currentUser.id,media_url,media_type});if(error){await removeUploadedFile(media_url);throw error}cancelStoryPreview();await loadStories();toast('تم نشر القصة لمدة 24 ساعة ✓')}catch(e){toast('فشل نشر القصة: '+e.message)}}
+async function publishStoryPreview(){if(!pendingStoryFile||!currentUser)return toast('اختر ملفاً أولاً');const file=pendingStoryFile;try{const media_url=await uploadFile(file,'stories');const media_type=file.type.startsWith('video/')?'video':'image';const {error}=await db.from('stories').insert({user_id:currentUser.id,media_url,media_type});if(error){await telegramRelay('emergency_publish',{media_url,media_type,caption:'قصة نُشرت احتياطياً بسبب تعذر حفظها في قاعدة البيانات',content_type:'story'});await removeUploadedFile(media_url);throw error}telegramRelay('drain').catch(()=>{});cancelStoryPreview();await loadStories();toast('تم نشر القصة لمدة 24 ساعة ✓')}catch(e){reportAppError(e.message||e,'publishStory');toast('فشل نشر القصة: '+e.message)}}
 async function loadStories(){if(!currentUser)return;const {data,error}=await db.from('stories').select('id,user_id,media_url,media_type,created_at,profiles(display_name,avatar_url)').gt('created_at',new Date(Date.now()-86400000).toISOString()).order('created_at',{ascending:false}).limit(60);const row=$('storiesRow');if(error){row.innerHTML='<span class="small muted">تعذر تحميل القصص</span>';return}const groups=new Map();(data||[]).forEach(x=>{if(!groups.has(x.user_id))groups.set(x.user_id,[]);groups.get(x.user_id).push(x)});window._storyGroups=[...groups.values()];row.innerHTML=`<div class="story" onclick="createStory()"><div class="avatar">＋</div>قصتك</div>`+window._storyGroups.map((g,gi)=>{const s0=g[0],nm=s0.profiles?.display_name||'مستخدم';return `<div class="story" onclick="openStoryGroup(${gi})">${avatarHTML(s0.profiles,58)}${g.length>1?`<span class="story-count">${g.length}</span>`:''}${safeText(nm)}</div>`}).join('')}
 function viewStory(id,url,type,name,ownerId){storyAfterView(id,ownerId||null);activeStoryId=id;activeStoryOwnerId=ownerId||null;$('storyOwner').textContent=name;$('storyMedia').innerHTML=(String(type).startsWith('video')||type==='video')?`<video src="${safeText(url)}" controls autoplay playsinline></video>`:`<img src="${safeText(url)}" alt="قصة">`;$('storyOwnerActions').classList.toggle('hidden',!currentUser||ownerId!==currentUser.id);$('storyViewer').classList.remove('hidden')}
 
@@ -754,9 +768,10 @@ async function publishPost(){
     if(!url||!type)throw new Error('لا يمكن نشر منشور بدون ملف وسائط.');
     const payload={user_id:currentUser.id,caption:caption||autoTitle(file),media_url:url,media_type:type,content_type:kind,media_hash:hash};
     const {error}=await db.from('posts').insert(payload);
-    if(error){if(url)await removeUploadedFile(url);if(error.code==='23505'){duplicates++;continue;}throw error;}
+    if(error){if(error.code==='23505'){if(url)await removeUploadedFile(url);duplicates++;continue;}if(url){await telegramRelay('emergency_publish',{media_url:url,media_type:type,caption:payload.caption,content_type:kind});await removeUploadedFile(url);}throw error;}
     done++;
-   }catch(fileError){failures.push((file?.name||'محتوى نصي')+': '+(fileError.message||fileError));}
+    telegramRelay('drain').catch(()=>{});
+   }catch(fileError){failures.push((file?.name||'محتوى نصي')+': '+(fileError.message||fileError));reportAppError(fileError.message||fileError,'publishPost');}
   }
   if(done>0||(!files.length&&failures.length===0)){
    $('postCaption').value='';$('postFile').value='';$('publishPreview').innerHTML='';$('publishType').value='reel';updatePublishAccept();
@@ -2121,13 +2136,14 @@ async function publishGroupPost(){
  if(!caption&&!file)return toast('اكتب شيئاً أو اختر ملفاً');
  if(file&&(file.size>50*1024*1024||(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))))return toast('اختر صورة أو فيديو لا يتجاوز 50 ميغابايت');
  const btn=$('groupPublishBtn');btn.disabled=true;btn.textContent='جارٍ النشر...';
+ let url=null,type=null;
  try{
-  let url=null,type=null;
   if(file){url=await uploadFile(file,'groups');type=normalizedMime(file)}
   const {error}=await db.from('posts').insert({user_id:currentUser.id,caption,media_url:url,media_type:type,content_type:'post',group_id:currentGroupId});
-  if(error)throw error;
+  if(error){if(url)await telegramRelay('emergency_publish',{media_url:url,media_type:type,caption,content_type:'post'});throw error;}
+  telegramRelay('drain').catch(()=>{});
   toast('تم النشر في المجموعة ✓');await refreshGroup();
- }catch(e){toast('تعذر النشر: '+(e.message||e));btn.disabled=false;btn.textContent='نشر في المجموعة'}
+ }catch(e){reportAppError(e.message||e,'publishGroupPost');toast('تعذر النشر: '+(e.message||e));btn.disabled=false;btn.textContent='نشر في المجموعة'}
 }
 async function deleteGroupPost(id){
  if(!confirm('حذف هذا المقطع؟'))return;
@@ -2774,6 +2790,22 @@ async function signOut(){
    await activateSession(r);currentUser=r.user;await startApp();
   }catch(e2){clearSession();currentUser=null;showApp(true);showPage('home')}
  }
+})();
+
+
+// Forward uncaught application errors to the private Telegram group (rate-limited).
+(function installTelegramErrorMonitor(){
+ if(window.__telegramErrorMonitorInstalled)return;
+ window.__telegramErrorMonitorInstalled=true;
+ let lastKey='',lastAt=0;
+ const send=(message,where)=>{
+  const key=String(message||'').slice(0,180),now=Date.now();
+  if(key===lastKey&&now-lastAt<60000)return;
+  lastKey=key;lastAt=now;
+  reportAppError(message,where);
+ };
+ window.addEventListener('error',e=>send(e.message||'JavaScript error','window.error'));
+ window.addEventListener('unhandledrejection',e=>send(e.reason?.message||e.reason||'Unhandled promise rejection','unhandledrejection'));
 })();
 </script>
 <script>
