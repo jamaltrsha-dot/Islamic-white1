@@ -1,17 +1,16 @@
-// Service Worker: إشعارات الجهاز وفتح التطبيق عند الضغط على الإشعار
+// Service Worker: يستقبل إشعارات Push حتى والموقع مغلق، ويفتح التطبيق عند الضغط
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 
-// إشعارات من الخادم (Push) إذا فعّلتها لاحقاً
 self.addEventListener('push', (e) => {
   let d = {};
-  try { d = e.data ? e.data.json() : {}; } catch (_) {}
+  try { d = e.data ? e.data.json() : {}; } catch (_) { d = { title: 'Islamic White', body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Islamic White', {
     body: d.body || '',
-    icon: d.icon,
-    badge: d.icon,
     tag: d.tag || 'iw',
-    vibrate: [200, 100, 200],
+    renotify: true,
+    requireInteraction: true,
+    vibrate: [300, 150, 300, 150, 300],
     data: { url: d.url || self.registration.scope },
   }));
 });
